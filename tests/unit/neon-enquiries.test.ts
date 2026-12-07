@@ -1,11 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  computeDedupBucket,
   computeSubmissionHash,
   insertEnquiry,
   listEnquiries,
   updateEnquiryStatus,
 } from "@/lib/db/enquiries";
-import { DatabaseNotConfiguredError, getNeonSql, isDatabaseConfigured } from "@/lib/db/neon";
+import {
+  DatabaseNotConfiguredError,
+  getNeonSql,
+  isDatabaseConfigured,
+} from "@/lib/db/neon";
 
 describe("Neon PostgreSQL Enquiry Persistence Layer (Unit Tests with Mocked Driver)", () => {
   const originalDbUrl = process.env.DATABASE_URL;
@@ -32,7 +37,7 @@ describe("Neon PostgreSQL Enquiry Persistence Layer (Unit Tests with Mocked Driv
     expect(isDatabaseConfigured()).toBe(true);
   });
 
-  it("computes consistent SHA-256 deduplication hashes across whitespace and case differences", () => {
+  it("computes consistent SHA-256 deduplication hashes and 10-minute dedup buckets", () => {
     const hashA = computeSubmissionHash({
       email: "  Lead@Business.Example ",
       phone: "+91 98765-43210",
@@ -45,23 +50,26 @@ describe("Neon PostgreSQL Enquiry Persistence Layer (Unit Tests with Mocked Driv
     });
     expect(hashA).toBe(hashB);
     expect(hashA).toHaveLength(64);
+
+    const t0 = Date.UTC(2026, 11, 7, 10, 0, 0);
+    const t5m = Date.UTC(2026, 11, 7, 10, 5, 0);
+    const t12m = Date.UTC(2026, 11, 7, 10, 12, 0);
+    expect(computeDedupBucket(t0)).toBe(computeDedupBucket(t5m));
+    expect(computeDedupBucket(t12m)).toBe(computeDedupBucket(t0) + 1);
   });
 
-  it("inserts a new enquiry via parameterised queries when no recent duplicate exists", async () => {
-    const mockSql = vi
-      .fn()
-      .mockResolvedValueOnce([])
-      .mockResolvedValueOnce([
-        {
-          id: "11111111-1111-4111-8111-111111111111",
-          reference_id: "NK-UNIT1",
-          created_at: "2026-12-07T08:00:00.000Z",
-        },
-      ]);
+  it("inserts atomically via ON CONFLICT DO NOTHING in a single query when unique", async () => {
+    const mockSql = vi.fn().mockResolvedValueOnce([
+      {
+        id: "11111111-1111-4111-8111-111111111111",
+        reference_id: "NK-UNIT1-ABC",
+        created_at: "2026-12-07T08:00:00.000Z",
+      },
+    ]);
 
     const result = await insertEnquiry(
       {
-        referenceId: "NK-UNIT1",
+        referenceId: "NK-UNIT1-ABC",
         fullName: "Aarav Patel",
         companyName: "Vapi Polymers",
         email: "aarav@vapipolymers.example",
@@ -76,27 +84,30 @@ describe("Neon PostgreSQL Enquiry Persistence Layer (Unit Tests with Mocked Driv
       mockSql as never
     );
 
-    expect(mockSql).toHaveBeenCalledTimes(2);
+    expect(mockSql).toHaveBeenCalledTimes(1);
     expect(result).toEqual({
       id: "11111111-1111-4111-8111-111111111111",
-      referenceId: "NK-UNIT1",
+      referenceId: "NK-UNIT1-ABC",
       createdAt: "2026-12-07T08:00:00.000Z",
       deduplicated: false,
     });
   });
 
-  it("returns deduplicated existing record within the idempotency window without inserting duplicates", async () => {
-    const mockSql = vi.fn().mockResolvedValueOnce([
-      {
-        id: "22222222-2222-4222-8222-222222222222",
-        reference_id: "NK-EXISTING",
-        created_at: "2026-12-07T07:55:00.000Z",
-      },
-    ]);
+  it("recovers winning enquiry record when atomic unique constraint triggers ON CONFLICT DO NOTHING", async () => {
+    const mockSql = vi
+      .fn()
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([
+        {
+          id: "22222222-2222-4222-8222-222222222222",
+          reference_id: "NK-EXISTING-123",
+          created_at: "2026-12-07T07:55:00.000Z",
+        },
+      ]);
 
     const result = await insertEnquiry(
       {
-        referenceId: "NK-RETRY",
+        referenceId: "NK-RETRY-999",
         fullName: "Aarav Patel",
         companyName: "Vapi Polymers",
         email: "aarav@vapipolymers.example",
@@ -108,9 +119,9 @@ describe("Neon PostgreSQL Enquiry Persistence Layer (Unit Tests with Mocked Driv
       mockSql as never
     );
 
-    expect(mockSql).toHaveBeenCalledTimes(1);
+    expect(mockSql).toHaveBeenCalledTimes(2);
     expect(result.deduplicated).toBe(true);
-    expect(result.referenceId).toBe("NK-EXISTING");
+    expect(result.referenceId).toBe("NK-EXISTING-123");
   });
 
   it("supports parameterised owner enquiry retrieval and strict status validation", async () => {

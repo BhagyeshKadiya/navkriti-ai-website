@@ -155,10 +155,24 @@ test.describe("Verified NAP, click-to-call, Contact compliance, SEO & headers", 
     }
   });
 
-  test("404 page renders cleanly", async ({ page }) => {
+  test("404 page renders cleanly and unauthenticated admin/enquiry paths are unavailable publicly", async ({
+    page,
+    request,
+  }) => {
     const response = await page.goto("/non-existent-route-check");
     expect(response?.status()).toBe(404);
     await expect(page.getByText(/This page does not exist/i)).toBeVisible();
+
+    const adminRes = await request.get("/admin/enquiries");
+    expect(adminRes.status()).toBe(404);
+    const apiEnqRes = await request.get("/api/enquiries");
+    expect(apiEnqRes.status()).toBe(404);
+
+    const indexNowRes = await request.get("/7c9e4b2a1f8d3e60a5b2c9d4e8f1a3b7.txt");
+    expect(indexNowRes.status()).toBe(200);
+    expect((await indexNowRes.text()).trim()).toBe(
+      "7c9e4b2a1f8d3e60a5b2c9d4e8f1a3b7"
+    );
   });
 
   test("Organization JSON-LD, OG image, icons, sitemap (all 67 routes), robots, and security headers", async ({

@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "seo:indexnow": "node scripts/submit-indexnow.mjs"
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs,json,css,md}": [

@@ -41,6 +41,17 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "navkriti-ai-website.vercel.app",
+          },
+        ],
+        destination: "https://www.navkritiai.com/:path*",
+        permanent: true,
+      },
+      {
         source: "/services/custom-business-solutions",
         destination: "/services/erp-business-management-solutions",
         permanent: true,

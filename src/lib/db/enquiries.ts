@@ -72,6 +72,10 @@ export function computeSubmissionHash(input: {
     .digest("hex");
 }
 
+export function computeDedupBucket(timestampMs = Date.now()): number {
+  return Math.floor(timestampMs / (10 * 60 * 1000));
+}
+
 export async function insertEnquiry(
   input: CreateEnquiryInput,
   sqlClient?: NeonQueryFunction<false, false>
@@ -82,24 +86,7 @@ export async function insertEnquiry(
     phone: input.phone,
     requirements: input.requirements,
   });
-
-  const existing = (await sql`
-    SELECT id, reference_id, created_at
-    FROM enquiries
-    WHERE submission_hash = ${submissionHash}
-      AND created_at >= now() - interval '10 minutes'
-    ORDER BY created_at DESC
-    LIMIT 1
-  `) as Array<{ id: string; reference_id: string; created_at: string | Date }>;
-
-  if (existing[0]) {
-    return {
-      id: existing[0].id,
-      referenceId: existing[0].reference_id,
-      createdAt: new Date(existing[0].created_at).toISOString(),
-      deduplicated: true,
-    };
-  }
+  const dedupBucket = computeDedupBucket();
 
   const inserted = (await sql`
     INSERT INTO enquiries (
@@ -118,6 +105,7 @@ export async function insertEnquiry(
       utm_medium,
       utm_campaign,
       submission_hash,
+      dedup_bucket,
       status
     ) VALUES (
       ${input.referenceId},
@@ -135,20 +123,40 @@ export async function insertEnquiry(
       ${input.utmMedium ?? null},
       ${input.utmCampaign ?? null},
       ${submissionHash},
+      ${dedupBucket},
       'new'
     )
+    ON CONFLICT (submission_hash, dedup_bucket) DO NOTHING
     RETURNING id, reference_id, created_at
   `) as Array<{ id: string; reference_id: string; created_at: string | Date }>;
 
-  if (!inserted[0]) {
+  if (inserted[0]) {
+    return {
+      id: inserted[0].id,
+      referenceId: inserted[0].reference_id,
+      createdAt: new Date(inserted[0].created_at).toISOString(),
+      deduplicated: false,
+    };
+  }
+
+  // Concurrent duplicate hit unique constraint: fetch winning record cleanly
+  const existing = (await sql`
+    SELECT id, reference_id, created_at
+    FROM enquiries
+    WHERE submission_hash = ${submissionHash}
+      AND dedup_bucket = ${dedupBucket}
+    LIMIT 1
+  `) as Array<{ id: string; reference_id: string; created_at: string | Date }>;
+
+  if (!existing[0]) {
     throw new Error("Enquiry persistence returned no confirmation record.");
   }
 
   return {
-    id: inserted[0].id,
-    referenceId: inserted[0].reference_id,
-    createdAt: new Date(inserted[0].created_at).toISOString(),
-    deduplicated: false,
+    id: existing[0].id,
+    referenceId: existing[0].reference_id,
+    createdAt: new Date(existing[0].created_at).toISOString(),
+    deduplicated: true,
   };
 }
 

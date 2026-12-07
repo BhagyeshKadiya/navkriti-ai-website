@@ -20,9 +20,11 @@ CREATE TABLE IF NOT EXISTS enquiries (
   utm_medium TEXT CHECK (utm_medium IS NULL OR char_length(utm_medium) <= 100),
   utm_campaign TEXT CHECK (utm_campaign IS NULL OR char_length(utm_campaign) <= 100),
   submission_hash TEXT NOT NULL,
+  dedup_bucket BIGINT NOT NULL,
   status TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'contacted', 'qualified', 'in_progress', 'closed', 'spam')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  CONSTRAINT uq_enquiries_submission_bucket UNIQUE (submission_hash, dedup_bucket)
 );
 
 CREATE INDEX IF NOT EXISTS idx_enquiries_created_at
