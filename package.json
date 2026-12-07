@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "format": "prettier --write .",
-    "seo:indexnow": "node scripts/submit-indexnow.mjs"
+    "seo:indexnow": "node scripts/submit-indexnow.mjs",
+    "db:migrate:dev": "node scripts/db-migrate-dev.mjs"
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs,json,css,md}": [

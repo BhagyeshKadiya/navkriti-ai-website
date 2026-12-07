@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { neon } from "@neondatabase/serverless";
 import {
@@ -6,13 +8,38 @@ import {
   updateEnquiryStatus,
 } from "@/lib/db/enquiries";
 
-const testDbUrl = process.env.TEST_DATABASE_URL?.trim();
+function resolveDevDbUrl(): string {
+  const fromEnv =
+    process.env.TEST_DATABASE_URL?.trim() ||
+    (process.env.RUN_DB_INTEGRATION_TESTS === "true"
+      ? process.env.DATABASE_URL?.trim()
+      : "");
+  if (fromEnv && !fromEnv.includes("USER:PASSWORD@HOST")) {
+    return fromEnv;
+  }
+
+  if (process.env.RUN_DB_INTEGRATION_TESTS === "true") {
+    const envPath = resolve(process.cwd(), ".env.local");
+    if (existsSync(envPath)) {
+      for (const line of readFileSync(envPath, "utf8").split(/\r?\n/)) {
+        const match = line.match(/^\s*DATABASE_URL\s*=\s*(.+)\s*$/);
+        const val = match?.[1]?.trim().replace(/^['"]|['"]$/g, "") ?? "";
+        if (val && !val.includes("USER:PASSWORD@HOST")) {
+          return val;
+        }
+      }
+    }
+  }
+  return "";
+}
+
+const testDbUrl = resolveDevDbUrl();
 
 describe.runIf(Boolean(testDbUrl))(
   "Neon Development Database Integration Tests (Real PostgreSQL)",
   () => {
     it("persists synthetically, enforces atomic concurrent deduplication, retrieves by reference, and updates status", async () => {
-      const sql = neon(testDbUrl!);
+      const sql = neon(testDbUrl);
       const uniqueSuffix = Date.now().toString(36).toUpperCase();
       const basePayload = {
         fullName: "Synthetic QA User",
