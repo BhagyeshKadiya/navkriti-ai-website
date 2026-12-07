@@ -1,20 +1,17 @@
-# 12 — Neon PostgreSQL Database & Security Review (Phase 15 Updated)
+# 12 — Neon PostgreSQL Database & Security Review (Phase 16)
 
-## Repository & Environment Findings
-- **Installed Dependencies (`package.json`):** Zero PostgreSQL/Neon drivers (`@neondatabase/serverless`, `pg`, `drizzle-orm`, or `prisma`) are installed.
-- **Environment Variables (`.env.local` & Vercel `env ls`):** Zero `DATABASE_URL` or Neon credentials exist in the project.
-- **Current Enquiry Flow (`src/lib/lead-delivery.ts`, `src/actions/contact.ts`, `src/components/shared/ContactForm.tsx`):** Uses a validated Next.js Server Action (`zod` schema + honeypot `website` trap + IP rate limit). Because neither email delivery (`RESEND_API_KEY`) nor `WEBHOOK_LEAD_URL` nor Neon storage is configured yet, `isLeadDeliveryConfigured()` returns `false` and `/contact` displays an honest notice pointing visitors to Call (`+91 92135 60608`) and WhatsApp (`+91 90231 00608`).
-- **Database Safety:** **Zero production database writes, schema changes, or migrations were executed.** Zero secrets appear in client components or `NEXT_PUBLIC_` variables.
-- **Security Headers (`next.config.ts`):** Verified live on Playwright requests: `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and strict `Content-Security-Policy` (`default-src 'self' ...`).
-- **Privacy-Safe Conversion Tracking (`src/lib/analytics.ts`):** Dispatches non-PII `navkriti:conversion` DOM events (`phone_click`, `whatsapp_click`, `discuss_project_click`, `contact_form_submit_success`, `contact_form_submit_error`) containing only `{ event, location, pagePath }` with zero form fields, phone numbers, emails, or external trackers.
+## Implemented Components (Verified in Repo & Unit Tests)
+- **Driver Installed:** `@neondatabase/serverless` (`1.2.2`) in `package.json` — zero unnecessary ORMs added.
+- **Migration SQL (`db/migrations/001_create_enquiries.sql`):** Creates `enquiries` table with UUID primary key, `reference_id`, `full_name`, `company_name`, `email`, `phone`, `industry`, `service_interest`, `business_location`, `requirements`, `source_path`, `referral_source`, `utm_source`, `utm_medium`, `utm_campaign`, `submission_hash`, `status` constraint (`new`, `contacted`, `qualified`, `in_progress`, `closed`, `spam`), `created_at`, `updated_at`, and 5 indexes (`created_at`, `(status, created_at)`, `industry`, `service_interest`, `(submission_hash, created_at)`).
+- **Database Access (`src/lib/db/neon.ts`, `src/lib/db/enquiries.ts`):** Uses parameterised Neon HTTP tagged-template queries (`sql\`...\``) — zero untrusted SQL string concatenation. Enforces SHA-256 `submission_hash` idempotency across a 10-minute duplicate window. Exposes `listEnquiries(...)` and `updateEnquiryStatus(...)` for future authenticated server routes.
+- **Server Action (`src/actions/contact.ts`) & Lead Delivery (`src/lib/lead-delivery.ts`):** Enforces `zod` validation, honeypot (`website`), same-origin header verification, per-instance rate limiting paired with database idempotency, safe error messages without stack traces/secrets, and non-blocking optional email/webhook delivery so persisted enquiries never fail due to email outages.
 
-## Complete Neon PostgreSQL Enquiry Storage Architecture Proposal (Pending Approval — APR-04)
-1. **Isolated Neon Development Branch First:** Provision schema on a separate `dev/enquiries` Neon branch (zero production impact during testing).
-2. **Server-Only Client:** Add `@neondatabase/serverless` used strictly in server actions/route handlers via server-only `DATABASE_URL`.
-3. **Minimal Parameterised Schema (`enquiries` table):**
-   - `id uuid PRIMARY KEY DEFAULT gen_random_uuid()`
-   - `reference_id text UNIQUE NOT NULL`
-   - `full_name text NOT NULL`, `company text NOT NULL`, `email text NOT NULL`, `phone text NOT NULL`
-   - `industry text NOT NULL`, `service text NOT NULL`, `location text`, `requirements text NOT NULL`
-   - `source_path text`, `status text NOT NULL DEFAULT 'new'`, `created_at timestamptz NOT NULL DEFAULT now()`
-4. **Access Controls & Privacy:** Zero unauthenticated public read endpoints; protect any future triage view behind authenticated admin sessions; add input length caps, CSRF/same-origin checks, honeypot + rate limiting, and retention cleanup policy.
+## Production Database & Auth Gate Status
+- **Environment Inspection:** `vercel env ls` and `vercel integration list` confirmed no Neon integration or `DATABASE_URL` is linked yet, and no existing authentication system exists in the repository.
+- **Safety Enforcement:** Zero unapproved Neon resources or billing changes were created, and zero unauthenticated `/admin/enquiries` routes were deployed. Because `DATABASE_URL` is unset in Production, `isLeadDeliveryConfigured()` returns `false` and `https://www.navkritiai.com/contact` renders an honest notice with verified Calling (`+91 92135 60608`) and WhatsApp (`+91 90231 00608`) channels.
+- **Honest Verification Boundary:** `tests/unit/neon-enquiries.test.ts` and `tests/unit/contact-action.test.ts` verify SQL helper logic with a mocked SQL driver only; live Neon PostgreSQL integration testing remains **BLOCKED** until the owner provides an authorised development `DATABASE_URL`.
+
+## Owner Activation & Retrieval Procedure
+1. Create or connect an authorised Neon project on free/approved tier, create a development branch first, run `db/migrations/001_create_enquiries.sql`, and test synthetically with local `DATABASE_URL`.
+2. Approve production migration, run `db/migrations/001_create_enquiries.sql` on the production Neon branch, and set server-only `DATABASE_URL` (never `NEXT_PUBLIC_DATABASE_URL`) in Vercel Production.
+3. **Temporary Owner Enquiry Retrieval (Until Authenticated `/admin/enquiries` Is Approved):** Query the authorised Neon SQL Editor (`SELECT id, reference_id, full_name, company_name, email, phone, industry, service_interest, business_location, status, created_at FROM enquiries ORDER BY created_at DESC LIMIT 100;`) or approve adding Auth.js / protected admin authentication for a built-in `/admin/enquiries` UI.

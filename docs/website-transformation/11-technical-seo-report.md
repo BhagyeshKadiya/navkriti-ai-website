@@ -1,9 +1,18 @@
-# 11 — Technical SEO Report (Phase 15 Updated)
+# 11 — Technical SEO Report (Phase 16 Production Verified)
 
-- **Canonical Production Domain Policy:** Codebase defaults to `https://www.navkritiai.com` across `metadataBase`, page `alternates.canonical`, `sitemap.xml`, `robots.txt`, and Schema.org `@id` references.
-- **Production Canonical Mismatch Risk Identified:** Vercel Production environment variables currently contain `NEXT_PUBLIC_SITE_URL=https://navkritiai.com` (observed via `pnpm.cmd dlx vercel env ls`), whereas live HTTP check confirmed `https://navkritiai.com/` issues `308 Permanent Redirect` -> `https://www.navkritiai.com/`. Updating `NEXT_PUBLIC_SITE_URL` to `https://www.navkritiai.com` before production deployment is logged under **APR-02**.
-- **Preview Environment Indexing Protection (Fixed in Phase 15):** When `isPreviewDeployment()` returns `true` (`VERCEL_ENV === "preview"`), `src/app/layout.tsx` emits `<meta name="robots" content="noindex, nofollow" />` and `src/app/robots.ts` returns `Allow: /` so crawlers can fetch preview pages and honour the HTML `noindex` directive instead of being blocked from reading it by `robots.txt`.
-- **Sitemap (`src/app/sitemap.ts`):** Lists all **67** canonical, indexable URLs with a stable `LAST_MODIFIED_DATE` (`2026-12-07`), excluding draft/redirected/private paths.
-- **Production Robots (`src/app/robots.ts`):** Allows `*`, `Googlebot`, `Bingbot`, and `OAI-SearchBot` on `/`, disallows `/_next/` and `/api/`, and declares `Sitemap: https://www.navkritiai.com/sitemap.xml`. (`GPTBot` / training crawler policy remains awaiting explicit owner approval under APR-10.)
-- **Structured Data (`application/ld+json`):** Validated `Organization` (`@id: https://www.navkritiai.com/#organization`, `telephone: +919213560608`, `contactPoint` entries for Calling sales & WhatsApp support, zero unapproved `email`), `WebSite`, `CollectionPage`, `BreadcrumbList`, `Service`, `WebPage`, `AboutPage`, `ContactPage`, `Article`, and visible-only `FAQPage`.
-- **Rendering:** Server Components by default (`FloatingWhatsAppButton`, `MobileNav`, `ContactForm`, `DesktopNavMenu`, `TrackedLink` are isolated small Client Components); full commercial copy and AEO FAQs render in initial HTML across all 67 routes.
+- **Canonical Production Domain (`PASS`):** `NEXT_PUBLIC_SITE_URL` updated to `https://www.navkritiai.com` in Vercel Production (`dpl_E9FPA5y8aLE7F7y77vARyPR6q14C`). Every inspected page and JSON-LD `@id` resolves to `https://www.navkritiai.com`.
+- **HTTPS & Redirect Chains (`PASS`):** Verified live on `2026-12-07`:
+  - `http://navkritiai.com/` -> `308` -> `https://navkritiai.com/` -> `308` -> `https://www.navkritiai.com/` (`200`)
+  - `https://navkritiai.com/` -> `308` -> `https://www.navkritiai.com/` (`200`)
+  - `http://www.navkritiai.com/` -> `308` -> `https://www.navkritiai.com/` (`200`)
+  - `https://navkritiai.com/locations/gujarat` -> `308` -> `https://www.navkritiai.com/locations/gujarat` (path preserved)
+  - `https://navkriti-ai-website.vercel.app/` -> `200` with `<link rel="canonical" href="https://www.navkritiai.com">`
+- **Live Sitemap Validation (`PASS`):** Verified `https://www.navkritiai.com/sitemap.xml` (`200`) contains **`67` total URLs**: **`67` valid (`200`, matching canonical, indexable meta robots, zero `X-Robots-Tag: noindex`)**, `0` redirecting, `0` duplicates, `0` non-indexable, `0` failed.
+- **Permissive Production `robots.txt` (`PASS`):** Live `https://www.navkritiai.com/robots.txt` (`200`) serves:
+  - `User-Agent: *`
+  - `Allow: /`
+  - `Disallow: /admin/`
+  - `Disallow: /api/`
+  - `Sitemap: https://www.navkritiai.com/sitemap.xml`
+  - Removing `Disallow: /_next/` ensures search and AI bots are never blocked from JS/CSS/font/image rendering assets, while permitting `Googlebot`, `Googlebot-Image`, `Googlebot-Video`, `Bingbot`, `Applebot`, `DuckDuckBot`, `YandexBot`, `Baiduspider`, `OAI-SearchBot`, `GPTBot`, `ChatGPT-User`, `Google-Extended`, `PerplexityBot`, `Perplexity-User`, `ClaudeBot`, `Claude-SearchBot`, `Claude-User`, `Applebot-Extended`, and `CCBot`.
+- **Preview Protection:** Preview builds (`VERCEL_ENV === "preview"`) continue serving `<meta name="robots" content="noindex, nofollow" />` while allowing `robots.ts` fetches (`Allow: /`, `Disallow: /admin/`, `/api/`) so crawlers can read the `noindex` directive.
