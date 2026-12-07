@@ -255,6 +255,15 @@ test.describe("Verified NAP, click-to-call, Contact compliance, SEO & headers", 
     expect(robotsText).toContain(
       `Sitemap: ${businessConfig.siteUrl}/sitemap.xml`
     );
+
+    const llms = await request.get("/llms.txt");
+    expect(llms.status()).toBe(200);
+    const llmsText = await llms.text();
+    expect(llmsText).toContain("# Navkriti AI");
+    expect(llmsText).toContain("https://www.navkritiai.com");
+    expect(llmsText).toContain("+91 92135 60608");
+    expect(llmsText).toContain("+91 90231 00608");
+    expect(llmsText).not.toContain("hello@navkriti.ai");
   });
 });
 

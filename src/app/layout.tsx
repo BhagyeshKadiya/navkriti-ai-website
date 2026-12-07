@@ -97,6 +97,8 @@ const organizationSchema = {
     },
   ],
   areaServed: businessConfig.serviceAreas,
+  // Populate businessConfig.socialLinks in business-config.ts once owner approves
+  // verified profile URLs (e.g., LinkedIn, GitHub, Instagram, Google Business Profile).
   ...(businessConfig.socialLinks.length > 0
     ? { sameAs: businessConfig.socialLinks }
     : {}),
