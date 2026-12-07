@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | **TypeScript Strict** | `pnpm.cmd run typecheck` | `0` | `tsc --noEmit` — **0 errors** |
 | **ESLint** | `pnpm.cmd run lint` | `0` | `eslint` — **0 errors, 0 warnings** |
-| **Unit, Compliance & Mocked DB Tests** | `pnpm.cmd run test` | `0` | `vitest run` — **6 files, 30/30 passed** (`content-compliance` 5, `neon-enquiries` 5 mocked-driver unit tests, `contact-schema` 3, `whatsapp` 4, `contact-action` 9, `contact-form` 4) |
+| **Unit, Compliance & Mocked DB Tests** | `pnpm.cmd run test` | `0` | `vitest run` — **6 files, 33/33 passed** (`neon-enquiries` 5 mocked-driver tests, `content-compliance` 5, `contact-schema` 3, `whatsapp` 5 incl. post-submission non-PII message/URL builder, `contact-action` 9, `contact-form` 6 covering `"Send Enquiry & Continue to WhatsApp"`, persistence-gated redirect, fallback, `sessionStorage` no-re-redirect guard, and DB error preservation) |
 | **Production Build** | `pnpm.cmd run build` | `0` | Next.js `16.5.0` — **75/75 static/SSG routes built** |
 | **Browser E2E, Visual & Axe A11y** | `pnpm.cmd run test:e2e` | `0` | `playwright test` (`318` total) — **288 passed, 30 skipped, 0 failed** (`30` visual baseline checks intentionally skipped on `webkit` & `mobile-chrome` per `tests/e2e/visual.spec.ts`) |
 

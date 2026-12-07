@@ -1,5 +1,6 @@
 "use server";
 
+import { randomBytes } from "node:crypto";
 import { headers } from "next/headers";
 import { businessConfig } from "@/lib/business-config";
 import {
@@ -16,6 +17,7 @@ export type ActionResult<T> =
 export interface ContactSubmissionResult {
   referenceId: string;
   receivedAt: string;
+  serviceInterest: string;
   persistedToDatabase: boolean;
   deduplicated: boolean;
 }
@@ -93,7 +95,7 @@ export async function submitConsultationRequest(
       };
     }
 
-    const referenceId = `NK-${Date.now().toString(36).toUpperCase()}`;
+    const referenceId = `NK-${Date.now().toString(36).toUpperCase()}-${randomBytes(3).toString("hex").toUpperCase()}`;
     const receivedAt = new Date().toISOString();
 
     const outcome = await deliverLead({
@@ -119,6 +121,7 @@ export async function submitConsultationRequest(
       data: {
         referenceId: outcome.referenceId,
         receivedAt: outcome.receivedAt,
+        serviceInterest: parsed.data.service,
         persistedToDatabase: outcome.persistedToDatabase,
         deduplicated: outcome.deduplicated,
       },

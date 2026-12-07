@@ -105,3 +105,35 @@ export function buildWhatsAppUrl(message?: string): string {
 export function getContextualWhatsAppUrl(pathname?: string | null): string {
   return buildWhatsAppUrl(getContextualWhatsAppMessage(pathname));
 }
+
+export function buildEnquiryWhatsAppMessage(params: {
+  referenceId: string;
+  serviceInterest: string;
+}): string {
+  const safeRef = params.referenceId.replace(/[\r\n]+/g, " ").trim().slice(0, 64);
+  const safeService = params.serviceInterest
+    .replace(/[\r\n]+/g, " ")
+    .trim()
+    .slice(0, 120);
+
+  return [
+    "Hello Navkriti AI,",
+    "",
+    "I have submitted an enquiry through your website and would like to discuss my business requirements.",
+    "",
+    `Enquiry Reference: ${safeRef}`,
+    "",
+    `Service Interested In: ${safeService}`,
+    "",
+    "I would like to continue the conversation here.",
+    "",
+    "Thank you.",
+  ].join("\n");
+}
+
+export function buildEnquiryWhatsAppUrl(params: {
+  referenceId: string;
+  serviceInterest: string;
+}): string {
+  return buildWhatsAppUrl(buildEnquiryWhatsAppMessage(params));
+}

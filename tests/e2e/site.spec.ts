@@ -103,6 +103,13 @@ test.describe("Verified NAP, click-to-call, Contact compliance, SEO & headers", 
     await expect(footer).toContainText("WhatsApp: +91 90231 00608");
     await expect(footer).toContainText("Address: Nava Faliya, Naroli, Silvassa, India");
 
+    // Visiting /contact must never auto-redirect crawlers or visitors away from the page
+    expect(page.url()).toContain("/contact");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `${businessConfig.siteUrl}/contact`
+    );
+
     // Honest paused enquiry panel when no backend email/webhook is configured
     await expect(
       page.getByText(/Direct Telephone & WhatsApp Enquiries Active/i)

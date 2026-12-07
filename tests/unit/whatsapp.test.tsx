@@ -2,6 +2,8 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { FloatingWhatsAppButton } from "@/components/shared/FloatingWhatsAppButton";
 import {
+  buildEnquiryWhatsAppMessage,
+  buildEnquiryWhatsAppUrl,
   buildWhatsAppUrl,
   getContextualWhatsAppMessage,
   getContextualWhatsAppUrl,
@@ -67,5 +69,25 @@ describe("WhatsApp URL helpers & contact separation", () => {
     );
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
+  it("builds safe non-sensitive post-submission enquiry WhatsApp message and encoded URL", () => {
+    const msg = buildEnquiryWhatsAppMessage({
+      referenceId: "NK-TEST-991",
+      serviceInterest: "Custom CRM Development",
+    });
+
+    expect(msg).toContain("Hello Navkriti AI,");
+    expect(msg).toContain("Enquiry Reference: NK-TEST-991");
+    expect(msg).toContain("Service Interested In: Custom CRM Development");
+    expect(msg).toContain("I would like to continue the conversation here.");
+
+    const url = buildEnquiryWhatsAppUrl({
+      referenceId: "NK-TEST-991",
+      serviceInterest: "Custom CRM Development",
+    });
+    expect(url).toMatch(/^https:\/\/wa\.me\/919023100608\?text=/);
+    expect(url).not.toContain("9213560608");
+    expect(decodeURIComponent(url.split("?text=")[1] ?? "")).toBe(msg);
   });
 });

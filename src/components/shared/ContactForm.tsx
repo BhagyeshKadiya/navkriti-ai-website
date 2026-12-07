@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { trackConversionEvent } from "@/lib/analytics";
 import { businessConfig } from "@/lib/business-config";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { buildEnquiryWhatsAppUrl, buildWhatsAppUrl } from "@/lib/whatsapp";
 import {
   contactSchema,
   INDUSTRY_OPTIONS,
@@ -19,13 +19,28 @@ import {
   type ContactFormValues,
 } from "@/lib/schemas/contact";
 
+const WA_REDIRECT_STORAGE_KEY = "navkriti_wa_redirected_ref";
+
 interface ContactFormProps {
   isBackendConfigured?: boolean;
+  onNavigateToWhatsApp?: (url: string) => void;
 }
 
-export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
+interface SubmittedEnquiryState {
+  referenceId: string;
+  serviceInterest: string;
+  persistedToDatabase: boolean;
+  whatsappUrl: string;
+}
+
+export function ContactForm({
+  isBackendConfigured = true,
+  onNavigateToWhatsApp,
+}: ContactFormProps) {
   const [serverError, setServerError] = useState<string | null>(null);
-  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [isLocked, setIsLocked] = useState(false);
+  const [submittedState, setSubmittedState] =
+    useState<SubmittedEnquiryState | null>(null);
 
   const {
     register,
@@ -48,39 +63,94 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
   });
 
   async function onSubmit(values: ContactFormValues) {
-    setServerError(null);
-    const searchParams =
-      typeof window !== "undefined"
-        ? new URLSearchParams(window.location.search)
-        : null;
-    const payload: ContactFormValues = {
-      ...values,
-      sourcePath:
-        typeof window !== "undefined" ? window.location.pathname : "/contact",
-      referralSource:
-        typeof document !== "undefined" && document.referrer
-          ? document.referrer.slice(0, 200)
-          : "",
-      utmSource: searchParams?.get("utm_source")?.slice(0, 100) ?? "",
-      utmMedium: searchParams?.get("utm_medium")?.slice(0, 100) ?? "",
-      utmCampaign: searchParams?.get("utm_campaign")?.slice(0, 100) ?? "",
-    };
-
-    const result = await submitConsultationRequest(payload);
-    if (!result.success) {
-      trackConversionEvent("contact_form_submit_error", {
-        location: "contact_form",
-        pagePath: "/contact",
-      });
-      setServerError(result.error);
+    if (isLocked) {
       return;
     }
-    trackConversionEvent("contact_form_submit_success", {
-      location: "contact_form",
-      pagePath: "/contact",
-    });
-    setSubmittedRef(result.data.referenceId);
-    reset();
+    setIsLocked(true);
+    setServerError(null);
+
+    try {
+      const searchParams =
+        typeof window !== "undefined"
+          ? new URLSearchParams(window.location.search)
+          : null;
+      const payload: ContactFormValues = {
+        ...values,
+        sourcePath:
+          typeof window !== "undefined" ? window.location.pathname : "/contact",
+        referralSource:
+          typeof document !== "undefined" && document.referrer
+            ? document.referrer.slice(0, 200)
+            : "",
+        utmSource: searchParams?.get("utm_source")?.slice(0, 100) ?? "",
+        utmMedium: searchParams?.get("utm_medium")?.slice(0, 100) ?? "",
+        utmCampaign: searchParams?.get("utm_campaign")?.slice(0, 100) ?? "",
+      };
+
+      const result = await submitConsultationRequest(payload);
+      if (!result.success) {
+        trackConversionEvent("contact_form_submit_error", {
+          location: "contact_form",
+          pagePath: "/contact",
+          serviceCategory: values.service,
+          industryCategory: values.industry,
+        });
+        setServerError(result.error);
+        return;
+      }
+
+      const whatsappUrl = buildEnquiryWhatsAppUrl({
+        referenceId: result.data.referenceId,
+        serviceInterest: result.data.serviceInterest,
+      });
+
+      trackConversionEvent("contact_form_submit_success", {
+        location: "contact_form",
+        pagePath: "/contact",
+        serviceCategory: result.data.serviceInterest,
+        industryCategory: values.industry,
+      });
+
+      setSubmittedState({
+        referenceId: result.data.referenceId,
+        serviceInterest: result.data.serviceInterest,
+        persistedToDatabase: result.data.persistedToDatabase,
+        whatsappUrl,
+      });
+      reset();
+
+      if (result.data.persistedToDatabase && typeof window !== "undefined") {
+        let alreadyRedirected = false;
+        try {
+          alreadyRedirected =
+            window.sessionStorage.getItem(WA_REDIRECT_STORAGE_KEY) ===
+            result.data.referenceId;
+          if (!alreadyRedirected) {
+            window.sessionStorage.setItem(
+              WA_REDIRECT_STORAGE_KEY,
+              result.data.referenceId
+            );
+          }
+        } catch {
+          alreadyRedirected = false;
+        }
+
+        if (!alreadyRedirected) {
+          trackConversionEvent("whatsapp_redirect_attempt", {
+            location: "contact_form",
+            pagePath: "/contact",
+            serviceCategory: result.data.serviceInterest,
+          });
+          if (onNavigateToWhatsApp) {
+            onNavigateToWhatsApp(whatsappUrl);
+          } else {
+            window.location.assign(whatsappUrl);
+          }
+        }
+      }
+    } finally {
+      setIsLocked(false);
+    }
   }
 
   if (!isBackendConfigured) {
@@ -150,7 +220,7 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
     );
   }
 
-  if (submittedRef) {
+  if (submittedState) {
     return (
       <div
         role="status"
@@ -162,24 +232,56 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
             aria-hidden="true"
           />
           <h2 className="font-display text-xl font-semibold text-brand-primary">
-            Enquiry received
+            Thank you! Your enquiry has been received.
           </h2>
         </div>
         <p className="mt-3 text-sm leading-6 text-ink-primary">
-          Thank you for sharing your requirements. Your enquiry has been
-          received.
+          {submittedState.persistedToDatabase
+            ? "You are being redirected to WhatsApp to continue the conversation."
+            : "Your enquiry has been recorded. You may continue the conversation on WhatsApp or call us directly."}
         </p>
         <p className="mt-4 font-mono text-xs text-brand-primary">
-          REFERENCE ID: {submittedRef}
+          REFERENCE ID: {submittedState.referenceId}
         </p>
-        <Button
-          type="button"
-          variant="outline"
-          className="mt-6"
-          onClick={() => setSubmittedRef(null)}
-        >
-          Send another enquiry
-        </Button>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href={submittedState.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackConversionEvent("whatsapp_fallback_click", {
+                location: "contact_form_success",
+                pagePath: "/contact",
+                serviceCategory: submittedState.serviceInterest,
+              })
+            }
+            className="btn-modern inline-flex h-11 items-center gap-2 rounded-sm bg-[#15803d] px-5 text-sm font-medium text-white shadow-xs hover:bg-[#166534] focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2"
+          >
+            <WhatsAppIcon className="size-4 shrink-0" />
+            <span>Continue on WhatsApp</span>
+          </a>
+          <a
+            href={businessConfig.contact.phoneHref}
+            onClick={() =>
+              trackConversionEvent("phone_click", {
+                location: "contact_form_success",
+                pagePath: "/contact",
+                serviceCategory: submittedState.serviceInterest,
+              })
+            }
+            className="btn-modern inline-flex h-11 items-center gap-2 rounded-sm border border-border bg-surface-white px-5 text-sm font-medium text-ink-primary hover:border-brand-primary/40"
+          >
+            <Phone className="size-4 text-brand-secondary" aria-hidden="true" />
+            <span>Call {businessConfig.contact.phoneDisplay}</span>
+          </a>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => setSubmittedState(null)}
+          >
+            Send another enquiry
+          </Button>
+        </div>
       </div>
     );
   }
@@ -461,33 +563,42 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-ink-muted">
-          Your contact details are used solely to respond to your enquiry. See
-          our{" "}
-          <a href="/privacy-policy" className="underline hover:text-brand-primary">
-            Privacy Policy
-          </a>
-          .
+      <div className="flex flex-col gap-4 border-t border-border pt-4">
+        <p className="text-xs leading-5 text-slate-700">
+          After submitting your enquiry, you will be redirected to WhatsApp to
+          continue your conversation with Navkriti AI.
         </p>
-        <Button
-          type="submit"
-          variant="accent"
-          size="lg"
-          disabled={isSubmitting}
-        >
-          {isSubmitting ? (
-            <>
-              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-              <span>Submitting...</span>
-            </>
-          ) : (
-            <>
-              <span>Discuss My Project</span>
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </>
-          )}
-        </Button>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-ink-muted">
+            Your contact details are used solely to respond to your enquiry. See
+            our{" "}
+            <a
+              href="/privacy-policy"
+              className="underline hover:text-brand-primary"
+            >
+              Privacy Policy
+            </a>
+            .
+          </p>
+          <Button
+            type="submit"
+            variant="accent"
+            size="lg"
+            disabled={isSubmitting || isLocked}
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                <span>Submitting...</span>
+              </>
+            ) : (
+              <>
+                <span>Send Enquiry &amp; Continue to WhatsApp</span>
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </>
+            )}
+          </Button>
+        </div>
       </div>
     </form>
   );

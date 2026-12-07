@@ -86,4 +86,12 @@ When Google Search Console & Bing Webmaster Tools access is connected (and witho
 - **Charges Incurred:** `$0` (zero paid plans, emails, CAPTCHA, SEO subscriptions, or external rate-limit SaaS added).
 - **New Billable Resources Created:** `0` (`@neondatabase/serverless` is an open-source npm client dependency only; no Neon project was provisioned without owner approval).
 - **Database Writes Performed:** `0` production database writes.
-- **Unapproved Actions Not Performed:** No GoDaddy DNS edits, no production DB provisioning/migration without credentials, no unauthenticated admin dashboard deployed, no unapproved email/pricing/claims introduced.
+- **Unapproved Actions Not Performed:** No GoDaddy DNS edits, no production DB provisioning/migration without credentials, no unauthenticated admin dashboard deployed, no paid WhatsApp Business/Cloud API added, no unapproved email/pricing/claims introduced.
+
+---
+
+## 8. Phase 16 Addendum — Post-Persistence WhatsApp Redirection Workflow
+- **Submit CTA & Supporting Disclosure (`ContactForm.tsx`):** Button renders `"Send Enquiry & Continue to WhatsApp"` with pre-submit supporting text explaining WhatsApp continuation after submission (remaining hidden under the honest paused-form fallback while `DATABASE_URL` is unset).
+- **Non-Sensitive Dynamic WhatsApp Message (`whatsapp.ts`):** `buildEnquiryWhatsAppUrl` encodes only the opaque public `referenceId` (`NK-<timestamp>-<6hex>`) and selected `serviceInterest` onto `https://wa.me/919023100608?text=...` — zero customer email, phone, full requirements, or database UUID.
+- **Strict Persistence Gate & Guards:** Client initiates same-tab navigation only when `result.success && result.data.persistedToDatabase === true`, prevents double clicks (`isLocked`), prevents Back-navigation repeat redirects via `sessionStorage` (`navkriti_wa_redirected_ref`), and tracks non-PII `whatsapp_redirect_attempt` and `whatsapp_fallback_click` events.
+- **Honest Block Disclosure (Section 66):** Live database persistence + live post-submission redirection remain **BLOCKED** in production until an authorised Neon `DATABASE_URL` and production migration approval (`APR-04`) are supplied. All offline logic, validation, fallback, error preservation, and no-PII checks pass (`33/33` Vitest unit tests; `288` passed, `30` skipped, `0` failed Playwright E2E).
