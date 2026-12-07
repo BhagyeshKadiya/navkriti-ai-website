@@ -6,8 +6,11 @@ import { Badge } from "@/components/ui/badge";
 import { CtaBanner } from "@/components/shared/CtaBanner";
 import { FaqSection } from "@/components/shared/FaqSection";
 import { JsonLd } from "@/components/shared/JsonLd";
+import { TrackedAnchor } from "@/components/shared/TrackedLink";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { businessConfig } from "@/lib/business-config";
 import { isLeadDeliveryConfigured } from "@/lib/lead-delivery";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const ContactForm = dynamic(
   () =>
@@ -24,19 +27,22 @@ export const metadata: Metadata = {
     absolute: "Contact Navkriti AI | AI & Software Development in Silvassa",
   },
   description:
-    "Contact Navkriti AI in Nava Faliya, Naroli, Silvassa. Call +91 92135 60608 to discuss custom software, AI solutions and technology consulting.",
+    "Contact Navkriti AI in Nava Faliya, Naroli, Silvassa. Call +91 92135 60608 or message on WhatsApp +91 90231 00608 to discuss websites, mobile apps, custom software and AI solutions.",
   alternates: { canonical: `${businessConfig.siteUrl}/contact` },
 };
 
 export default function ContactPage() {
   const backendReady = isLeadDeliveryConfigured();
+  const contactWhatsAppUrl = buildWhatsAppUrl(
+    "Hello Navkriti AI, I visited your contact page and would like to discuss a project requirement."
+  );
 
   const contactSchema = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     name: `Contact ${businessConfig.name}`,
     description:
-      "Contact Navkriti AI in Nava Faliya, Naroli, Silvassa. Call +91 92135 60608 to discuss custom software, AI solutions and technology consulting.",
+      "Contact Navkriti AI in Nava Faliya, Naroli, Silvassa. Call +91 92135 60608 or WhatsApp +91 90231 00608 to discuss custom software, AI solutions and technology consulting.",
     url: `${businessConfig.siteUrl}/contact`,
     mainEntity: {
       "@type": "Organization",
@@ -46,6 +52,19 @@ export default function ContactPage() {
       ...(businessConfig.contact.email
         ? { email: businessConfig.contact.email }
         : {}),
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          telephone: businessConfig.contact.phoneE164,
+          contactType: "sales",
+        },
+        {
+          "@type": "ContactPoint",
+          telephone: businessConfig.contact.whatsappE164,
+          contactType: "customer support",
+          url: businessConfig.contact.whatsappHref,
+        },
+      ],
       address: {
         "@type": "PostalAddress",
         streetAddress: businessConfig.address.streetAddress,
@@ -89,35 +108,75 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             {/* Confirmed Contact Cards */}
             <div className="flex flex-col gap-6 lg:col-span-5">
-              {/* Telephone Contact Card */}
-              <div className="card-elevate rounded-lg border border-border bg-surface-white p-6 sm:p-8">
+              {/* Calling Contact Card */}
+              <div
+                data-testid="contact-card-call"
+                className="card-elevate rounded-lg border border-border bg-surface-white p-6 sm:p-8"
+              >
                 <div className="flex items-center gap-2.5 text-brand-secondary">
                   <Phone className="size-5" aria-hidden="true" />
                   <h2 className="font-display text-xl font-semibold text-ink-primary">
-                    Speak With Us
+                    Call Us
                   </h2>
                 </div>
                 <p className="mt-3 text-sm leading-6 text-slate-600">
-                  Get in touch to discuss your business requirements, explore AI
-                  opportunities or understand how a custom software solution
-                  could fit your operations.
+                  Speak with our team directly to discuss your website, mobile
+                  app, custom software or AI project requirements.
                 </p>
                 <div className="mt-5 font-display text-2xl font-bold tracking-tight text-brand-primary">
                   {businessConfig.contact.phoneDisplay}
                 </div>
                 <div className="mt-5">
-                  <a
+                  <TrackedAnchor
                     href={businessConfig.contact.phoneHref}
+                    eventName="phone_click"
+                    location="contact_card"
                     className="btn-modern inline-flex h-11 items-center gap-2 rounded-sm bg-brand-secondary px-5 text-sm font-medium text-white shadow-xs hover:bg-brand-secondary-hover"
                   >
                     <Phone className="size-4" aria-hidden="true" />
                     <span>Call Us</span>
-                  </a>
+                  </TrackedAnchor>
+                </div>
+              </div>
+
+              {/* WhatsApp Contact Card */}
+              <div
+                data-testid="contact-card-whatsapp"
+                className="card-elevate rounded-lg border border-border bg-surface-white p-6 sm:p-8"
+              >
+                <div className="flex items-center gap-2.5 text-[#15803d]">
+                  <WhatsAppIcon className="size-5" />
+                  <h2 className="font-display text-xl font-semibold text-ink-primary">
+                    Connect on WhatsApp
+                  </h2>
+                </div>
+                <p className="mt-3 text-sm leading-6 text-slate-600">
+                  Prefer messaging? Send a brief note about your website, app,
+                  software or AI idea on our dedicated WhatsApp number.
+                </p>
+                <div className="mt-5 font-display text-2xl font-bold tracking-tight text-[#15803d]">
+                  {businessConfig.contact.whatsappDisplay}
+                </div>
+                <div className="mt-5">
+                  <TrackedAnchor
+                    href={contactWhatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    eventName="whatsapp_click"
+                    location="contact_card"
+                    className="btn-modern inline-flex h-11 items-center gap-2 rounded-sm bg-[#15803d] px-5 text-sm font-medium text-white shadow-xs hover:bg-[#166534]"
+                  >
+                    <WhatsAppIcon className="size-4 shrink-0" />
+                    <span>WhatsApp Us</span>
+                  </TrackedAnchor>
                 </div>
               </div>
 
               {/* Location Card */}
-              <div className="card-elevate rounded-lg border border-border bg-surface-white p-6 sm:p-8">
+              <div
+                data-testid="contact-card-location"
+                className="card-elevate rounded-lg border border-border bg-surface-white p-6 sm:p-8"
+              >
                 <div className="flex items-center gap-2.5 text-brand-primary">
                   <MapPin className="size-5" aria-hidden="true" />
                   <h2 className="font-display text-xl font-semibold text-ink-primary">
@@ -128,8 +187,8 @@ export default function ContactPage() {
                   {businessConfig.address.formattedAddress}
                 </p>
                 <p className="mt-2 text-sm leading-6 text-slate-600">
-                  We work with businesses across India and international
-                  markets.
+                  Serving businesses in Silvassa, Dadra &amp; Nagar Haveli,
+                  Gujarat, Mumbai, India and international markets.
                 </p>
                 {businessConfig.address.googleMapsUrl ? (
                   <div className="mt-4">
@@ -181,8 +240,12 @@ export default function ContactPage() {
       <FaqSection
         items={[
           {
-            question: "What is Navkriti AI's contact number?",
-            answer: `You can contact Navkriti AI at ${businessConfig.contact.phoneDisplay}.`,
+            question: "How can I contact Navkriti AI?",
+            answer: `You can call Navkriti AI at ${businessConfig.contact.phoneDisplay}, message us on WhatsApp at ${businessConfig.contact.whatsappDisplay}, or use our project enquiry options on the contact page.`,
+          },
+          {
+            question: "Can I discuss my project through WhatsApp?",
+            answer: `Yes. You can message Navkriti AI on WhatsApp at ${businessConfig.contact.whatsappDisplay} to discuss website, mobile app, custom software, or AI project requirements.`,
           },
           {
             question: "Where is Navkriti AI located?",

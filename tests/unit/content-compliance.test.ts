@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
-import { businessConfig } from "@/lib/business-config";
+import { afterEach, describe, expect, it } from "vitest";
+import { businessConfig, isPreviewDeployment } from "@/lib/business-config";
 import { ALL_PUBLIC_ROUTES } from "@/lib/navigation";
 
 function collectFiles(dir: string): string[] {
@@ -17,25 +17,55 @@ function collectFiles(dir: string): string[] {
   return results;
 }
 
-describe("Site-wide Business Context, No-Claims & Tech-Stack Policy", () => {
-  it("enforces verified NAP and null pending email/WhatsApp in businessConfig", () => {
+describe("Site-wide Business Context, No-Claims, No-Pricing & Tech-Stack Policy", () => {
+  const originalVercelEnv = process.env.VERCEL_ENV;
+  const originalPublicVercelEnv = process.env.NEXT_PUBLIC_VERCEL_ENV;
+
+  afterEach(() => {
+    process.env.VERCEL_ENV = originalVercelEnv;
+    process.env.NEXT_PUBLIC_VERCEL_ENV = originalPublicVercelEnv;
+  });
+
+  it("enforces verified NAP, https://www.navkritiai.com, and null unconfirmed fields in businessConfig", () => {
     expect(businessConfig.name).toBe("Navkriti AI");
     expect(businessConfig.brandMeaning).toBe("New Creation");
     expect(businessConfig.tagline).toBe("Innovate. Automate. Transform.");
+    expect(businessConfig.siteUrl).toBe("https://www.navkritiai.com");
     expect(businessConfig.contact.phoneDisplay).toBe("+91 92135 60608");
     expect(businessConfig.contact.phoneE164).toBe("+919213560608");
     expect(businessConfig.contact.phoneHref).toBe("tel:+919213560608");
+    expect(businessConfig.contact.whatsappDisplay).toBe("+91 90231 00608");
+    expect(businessConfig.contact.whatsappE164).toBe("+919023100608");
+    expect(businessConfig.contact.whatsappHref).toBe("https://wa.me/919023100608");
     expect(businessConfig.contact.email).toBeNull();
-    expect(businessConfig.contact.whatsappNumber).toBeNull();
+    expect(businessConfig.contact.whatsappNumber).toBe("+919023100608");
     expect(businessConfig.address.formattedAddress).toBe(
       "Nava Faliya, Naroli, Silvassa, India"
     );
     expect(businessConfig.address.postalCode).toBeNull();
     expect(businessConfig.address.region).toBeNull();
     expect(businessConfig.address.googleMapsUrl).toBeNull();
+    expect(businessConfig.primaryMarkets).toEqual([
+      "Dadra & Nagar Haveli",
+      "Silvassa",
+      "Gujarat",
+      "Mumbai",
+    ]);
   });
 
-  it("has zero unsupported numerical claims, fake emails, old phones, or legacy cities across all content modules", () => {
+  it("detects Vercel preview deployments accurately for noindex protection", () => {
+    delete process.env.VERCEL_ENV;
+    delete process.env.NEXT_PUBLIC_VERCEL_ENV;
+    expect(isPreviewDeployment()).toBe(false);
+
+    process.env.VERCEL_ENV = "preview";
+    expect(isPreviewDeployment()).toBe(true);
+
+    process.env.VERCEL_ENV = "production";
+    expect(isPreviewDeployment()).toBe(false);
+  });
+
+  it("has zero unsupported numerical claims, pricing/budget FAQs, fake emails, old phones, or legacy cities", () => {
     const contentDirs = [
       join(process.cwd(), "src/lib/data"),
       join(process.cwd(), "src/components/home"),
@@ -49,7 +79,8 @@ describe("Site-wide Business Context, No-Claims & Tech-Stack Policy", () => {
       { label: "latency/SLA figure", regex: /\b(\d+\s*ms|99\.9|SLA)\b/ },
       {
         label: "fixed delivery timeline claim",
-        regex: /\b(\d+[-\s]*(week|weeks|wks|day|days|month|months)\s+(audit|sprint|pilot|roadmap|ROI))\b/i,
+        regex:
+          /\b(\d+[-\s]*(week|weeks|wks|day|days|month|months)\s+(audit|sprint|pilot|roadmap|ROI))\b/i,
       },
       { label: "Lighthouse score claim", regex: /Lighthouse/i },
       {
@@ -58,19 +89,30 @@ describe("Site-wide Business Context, No-Claims & Tech-Stack Policy", () => {
           /\b(zero data leakage|hallucination-free|error-free|India's leading|best AI company|guaranteed)\b/i,
       },
       {
+        label: "unapproved pricing/free/ROI claim",
+        regex:
+          /\b(free consultation|free trial|financial savings|committing budget|software pricing|solution pricing|how is.*pricing|and costs|estimated ROI|hourly rate|starting price)\b/i,
+      },
+      {
         label: "unapproved company email",
         regex: /\b(hello|info|leads|contact|sales)@navkriti\.ai\b/i,
       },
       { label: "legacy fake phone", regex: /98765\s*43210/ },
       { label: "legacy unconfirmed city", regex: /\b(Jaipur|Bengaluru)\b/i },
-      { label: "unconfirmed WhatsApp mention", regex: /WhatsApp/i },
+      {
+        label: "calling number mistakenly used in WhatsApp URL",
+        regex: /wa\.me\/919213560608/i,
+      },
+      {
+        label: "WhatsApp number mistakenly used in tel link",
+        regex: /tel:\+?919023100608/i,
+      },
     ];
 
     const violations: string[] = [];
 
     for (const file of files) {
       const content = readFileSync(file, "utf8");
-      // Strip Tailwind arbitrary width/height/opacity utility classes before checking percentages
       const proseOnly = content
         .replace(/max-h-\[\d+vh\]/g, "")
         .replace(/w-full|h-full|min-h-\[\d+vh\]/g, "")
@@ -103,7 +145,7 @@ describe("Site-wide Business Context, No-Claims & Tech-Stack Policy", () => {
     });
 
     const forbiddenTechRegex =
-      /\b(Next\.js|React Native|PostgreSQL|SQLite|Prisma|Drizzle|Playwright|Vitest|Tailwind|OpenAI|Anthropic|ChatGPT|Perplexity|AWS|GCP|Azure|Shopify|SharePoint|Confluence|Notion|SAP|Tally|Zoho|RAGAS|Fastlane|Sentry)\b/;
+      /\b(Next\.js|React Native|PostgreSQL|Neon|SQLite|Prisma|Drizzle|Playwright|Vitest|Tailwind|OpenAI|Anthropic|ChatGPT|Perplexity|AWS|GCP|Azure|Vercel|Shopify|SharePoint|Confluence|Notion|SAP|Tally|Zoho|RAGAS|Fastlane|Sentry)\b/;
 
     const violations: string[] = [];
 
@@ -126,9 +168,9 @@ describe("Site-wide Business Context, No-Claims & Tech-Stack Policy", () => {
     expect(violations).toEqual([]);
   });
 
-  it("registers all 63 expected public routes cleanly without duplicates", () => {
+  it("registers all 67 expected public routes cleanly without duplicates", () => {
     const unique = new Set(ALL_PUBLIC_ROUTES);
     expect(unique.size).toBe(ALL_PUBLIC_ROUTES.length);
-    expect(ALL_PUBLIC_ROUTES.length).toBe(63);
+    expect(ALL_PUBLIC_ROUTES.length).toBe(67);
   });
 });

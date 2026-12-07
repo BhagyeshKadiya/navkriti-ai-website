@@ -1,38 +1,38 @@
 import { z } from "zod";
 
 export const INDUSTRY_OPTIONS = [
-  "Marble, Stone & Tiles",
-  "IVF & Fertility Centres",
-  "Homeopathy Clinics",
-  "Dental Clinics",
-  "Dermatology & Skincare Clinics",
-  "Healthcare & Medical Practices",
-  "Architecture & Interior Design",
-  "Real Estate",
-  "Salons & Beauty",
-  "E-commerce & Retail",
+  "Enterprise",
   "Manufacturing & Distribution",
-  "Enterprises",
-  "Other Business / Custom Requirement",
+  "Marble, Stone & Tiles",
+  "IVF & Fertility",
+  "Homeopathy",
+  "Dental",
+  "Dermatology & Skincare",
+  "Healthcare",
+  "Architecture & Interior Design",
+  "E-commerce & Retail",
+  "Real Estate",
+  "Salon & Beauty",
+  "Other",
 ] as const;
 
 export const SERVICE_INTEREST_OPTIONS = [
-  "Custom Software Development",
+  "Website Development",
+  "Mobile App Development",
   "Web Application Development",
-  "Mobile Application Development",
-  "Custom CRM Development",
-  "ERP & Business Management Solutions",
-  "AI-Powered Application Development",
-  "Agentic AI & AI Agents",
-  "RAG & Business Knowledge Assistants",
-  "AI Visualizers / Visual Similarity Search",
-  "Conversational AI / AI Voice Agents",
-  "Intelligent Document Processing",
-  "Business Process Automation",
-  "E-commerce / Website Development",
-  "SEO, AEO & GEO Website Optimisation",
-  "Application Modernisation / API Integration",
-  "AI & Business Technology Consulting",
+  "Custom Software Development",
+  "CRM Development",
+  "ERP & Business Management",
+  "AI Solutions",
+  "Agentic AI",
+  "RAG Knowledge Assistants",
+  "AI Visualizer",
+  "Visual Similarity Search",
+  "Business Automation",
+  "E-commerce Development",
+  "Technology Consulting",
+  "Custom Solution",
+  "Not Sure — Need Consultation",
 ] as const;
 
 export const contactSchema = z.object({
@@ -49,7 +49,7 @@ export const contactSchema = z.object({
   email: z
     .string()
     .trim()
-    .email("Please enter a valid email address so we can reply when configured.")
+    .email("Please enter a valid email address so we can reply to your enquiry.")
     .max(150, "Email must be 150 characters or fewer."),
   phone: z
     .string()
@@ -66,6 +66,12 @@ export const contactSchema = z.object({
   service: z.enum(SERVICE_INTEREST_OPTIONS, {
     error: "Please select a service or solution of interest.",
   }),
+  location: z
+    .string()
+    .trim()
+    .max(120, "Location must be 120 characters or fewer.")
+    .optional()
+    .default(""),
   requirements: z
     .string()
     .trim()
@@ -74,6 +80,16 @@ export const contactSchema = z.object({
       "Please share at least 15 characters describing your business challenge or requirement."
     )
     .max(2000, "Requirements must be 2,000 characters or fewer."),
+  sourcePath: z
+    .string()
+    .trim()
+    .max(200)
+    .optional()
+    .default("/contact"),
+  referralSource: z.string().trim().max(200).optional().default(""),
+  utmSource: z.string().trim().max(100).optional().default(""),
+  utmMedium: z.string().trim().max(100).optional().default(""),
+  utmCampaign: z.string().trim().max(100).optional().default(""),
   // Honeypot field: must remain empty for legitimate human submissions
   website: z.string().max(200).optional().default(""),
 });

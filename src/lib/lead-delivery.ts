@@ -1,3 +1,6 @@
+import { insertEnquiry } from "@/lib/db/enquiries";
+import { isDatabaseConfigured } from "@/lib/db/neon";
+
 export interface LeadPayload {
   referenceId: string;
   receivedAt: string;
@@ -7,11 +10,21 @@ export interface LeadPayload {
   phone: string;
   industry: string;
   service: string;
+  location?: string;
   requirements: string;
+  sourcePath?: string;
+  referralSource?: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
 }
 
 export interface DeliveryOutcome {
+  referenceId: string;
+  receivedAt: string;
   providersAttempted: string[];
+  persistedToDatabase: boolean;
+  deduplicated: boolean;
 }
 
 export class LeadDeliveryNotConfiguredError extends Error {
@@ -21,14 +34,22 @@ export class LeadDeliveryNotConfiguredError extends Error {
   }
 }
 
-export function isLeadDeliveryConfigured(): boolean {
-  const hasResend = Boolean(
+function hasResendConfigured(): boolean {
+  return Boolean(
     process.env.RESEND_API_KEY?.trim() &&
       process.env.CONTACT_TO_EMAIL?.trim() &&
       process.env.CONTACT_FROM_EMAIL?.trim()
   );
-  const hasWebhook = Boolean(process.env.WEBHOOK_LEAD_URL?.trim());
-  return hasResend || hasWebhook;
+}
+
+function hasWebhookConfigured(): boolean {
+  return Boolean(process.env.WEBHOOK_LEAD_URL?.trim());
+}
+
+export function isLeadDeliveryConfigured(): boolean {
+  return (
+    isDatabaseConfigured() || hasResendConfigured() || hasWebhookConfigured()
+  );
 }
 
 async function sendViaResend(payload: LeadPayload): Promise<void> {
@@ -56,6 +77,8 @@ async function sendViaResend(payload: LeadPayload): Promise<void> {
         `Customer Phone: ${payload.phone}`,
         `Industry: ${payload.industry}`,
         `Service of Interest: ${payload.service}`,
+        ...(payload.location ? [`Business Location: ${payload.location}`] : []),
+        ...(payload.sourcePath ? [`Source Path: ${payload.sourcePath}`] : []),
         `Received: ${payload.receivedAt}`,
         "",
         "Project or Business Requirements:",
@@ -87,27 +110,74 @@ async function sendViaWebhook(payload: LeadPayload): Promise<void> {
 export async function deliverLead(
   payload: LeadPayload
 ): Promise<DeliveryOutcome> {
-  const tasks: Promise<void>[] = [];
-  const providersAttempted: string[] = [];
+  const dbConfigured = isDatabaseConfigured();
+  const resendConfigured = hasResendConfigured();
+  const webhookConfigured = hasWebhookConfigured();
 
-  if (
-    process.env.RESEND_API_KEY?.trim() &&
-    process.env.CONTACT_TO_EMAIL?.trim() &&
-    process.env.CONTACT_FROM_EMAIL?.trim()
-  ) {
-    providersAttempted.push("resend");
-    tasks.push(sendViaResend(payload));
-  }
-
-  if (process.env.WEBHOOK_LEAD_URL?.trim()) {
-    providersAttempted.push("webhook");
-    tasks.push(sendViaWebhook(payload));
-  }
-
-  if (providersAttempted.length === 0) {
+  if (!dbConfigured && !resendConfigured && !webhookConfigured) {
     throw new LeadDeliveryNotConfiguredError();
   }
 
-  await Promise.all(tasks);
-  return { providersAttempted };
+  const providersAttempted: string[] = [];
+  let persistedToDatabase = false;
+  let deduplicated = false;
+  let finalReferenceId = payload.referenceId;
+  let finalReceivedAt = payload.receivedAt;
+
+  if (dbConfigured) {
+    providersAttempted.push("neon_postgresql");
+    const dbResult = await insertEnquiry({
+      referenceId: payload.referenceId,
+      fullName: payload.fullName,
+      companyName: payload.company,
+      email: payload.email,
+      phone: payload.phone,
+      industry: payload.industry,
+      serviceInterest: payload.service,
+      businessLocation: payload.location || undefined,
+      requirements: payload.requirements,
+      sourcePath: payload.sourcePath || undefined,
+      referralSource: payload.referralSource || undefined,
+      utmSource: payload.utmSource || undefined,
+      utmMedium: payload.utmMedium || undefined,
+      utmCampaign: payload.utmCampaign || undefined,
+    });
+    persistedToDatabase = true;
+    deduplicated = dbResult.deduplicated;
+    finalReferenceId = dbResult.referenceId;
+    finalReceivedAt = dbResult.createdAt;
+  }
+
+  const notificationPayload: LeadPayload = {
+    ...payload,
+    referenceId: finalReferenceId,
+    receivedAt: finalReceivedAt,
+  };
+
+  const notificationTasks: Promise<void>[] = [];
+  if (resendConfigured) {
+    providersAttempted.push("resend");
+    notificationTasks.push(sendViaResend(notificationPayload));
+  }
+  if (webhookConfigured) {
+    providersAttempted.push("webhook");
+    notificationTasks.push(sendViaWebhook(notificationPayload));
+  }
+
+  if (notificationTasks.length > 0) {
+    if (persistedToDatabase) {
+      // Optional notifications must never fail a successfully persisted enquiry
+      await Promise.allSettled(notificationTasks);
+    } else {
+      await Promise.all(notificationTasks);
+    }
+  }
+
+  return {
+    referenceId: finalReferenceId,
+    receivedAt: finalReceivedAt,
+    providersAttempted,
+    persistedToDatabase,
+    deduplicated,
+  };
 }

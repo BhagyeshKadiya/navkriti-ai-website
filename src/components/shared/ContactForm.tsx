@@ -5,10 +5,13 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, CheckCircle2, Info, Loader2, Phone } from "lucide-react";
 import { submitConsultationRequest } from "@/actions/contact";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { trackConversionEvent } from "@/lib/analytics";
 import { businessConfig } from "@/lib/business-config";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import {
   contactSchema,
   INDUSTRY_OPTIONS,
@@ -38,6 +41,7 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
       phone: "",
       industry: INDUSTRY_OPTIONS[0],
       service: SERVICE_INTEREST_OPTIONS[0],
+      location: "",
       requirements: "",
       website: "",
     },
@@ -45,11 +49,36 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
 
   async function onSubmit(values: ContactFormValues) {
     setServerError(null);
-    const result = await submitConsultationRequest(values);
+    const searchParams =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search)
+        : null;
+    const payload: ContactFormValues = {
+      ...values,
+      sourcePath:
+        typeof window !== "undefined" ? window.location.pathname : "/contact",
+      referralSource:
+        typeof document !== "undefined" && document.referrer
+          ? document.referrer.slice(0, 200)
+          : "",
+      utmSource: searchParams?.get("utm_source")?.slice(0, 100) ?? "",
+      utmMedium: searchParams?.get("utm_medium")?.slice(0, 100) ?? "",
+      utmCampaign: searchParams?.get("utm_campaign")?.slice(0, 100) ?? "",
+    };
+
+    const result = await submitConsultationRequest(payload);
     if (!result.success) {
+      trackConversionEvent("contact_form_submit_error", {
+        location: "contact_form",
+        pagePath: "/contact",
+      });
       setServerError(result.error);
       return;
     }
+    trackConversionEvent("contact_form_submit_success", {
+      location: "contact_form",
+      pagePath: "/contact",
+    });
     setSubmittedRef(result.data.referenceId);
     reset();
   }
@@ -64,21 +93,44 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
           />
           <div>
             <h2 className="font-display text-lg font-semibold text-brand-primary">
-              Direct Telephone Enquiries Active
+              Direct Telephone &amp; WhatsApp Enquiries Active
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate-700">
               Our online enquiry form is temporarily paused while our official
-              company email and notification inbox are being configured. To
-              ensure your message reaches us immediately, please call us
-              directly to discuss your requirements.
+              company email inbox and enquiry storage are being finalised. To
+              reach us immediately, please call us or message us on WhatsApp to
+              discuss your requirements.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
                 href={businessConfig.contact.phoneHref}
+                onClick={() =>
+                  trackConversionEvent("phone_click", {
+                    location: "contact_form_paused",
+                    pagePath: "/contact",
+                  })
+                }
                 className="btn-modern inline-flex h-11 items-center gap-2 rounded-sm bg-brand-secondary px-5 text-sm font-medium text-white shadow-xs hover:bg-brand-secondary-hover"
               >
                 <Phone className="size-4" aria-hidden="true" />
                 <span>Call {businessConfig.contact.phoneDisplay}</span>
+              </a>
+              <a
+                href={buildWhatsAppUrl(
+                  "Hello Navkriti AI, I visited your contact page and would like to discuss a project requirement."
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackConversionEvent("whatsapp_click", {
+                    location: "contact_form_paused",
+                    pagePath: "/contact",
+                  })
+                }
+                className="btn-modern inline-flex h-11 items-center gap-2 rounded-sm bg-[#15803d] px-5 text-sm font-medium text-white shadow-xs hover:bg-[#166534]"
+              >
+                <WhatsAppIcon className="size-4 shrink-0" />
+                <span>WhatsApp {businessConfig.contact.whatsappDisplay}</span>
               </a>
             </div>
           </div>
@@ -86,7 +138,9 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
 
         <div className="mt-6 border-t border-border pt-5 text-xs leading-5 text-ink-muted">
           <p>
-            <strong className="text-ink-primary">When you call: </strong>
+            <strong className="text-ink-primary">
+              When you call or message:{" "}
+            </strong>
             Feel free to share a brief overview of your business, industry and
             the challenge or idea you would like to explore. Please avoid
             sharing patient medical records or confidential passwords.
@@ -112,9 +166,8 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
           </h2>
         </div>
         <p className="mt-3 text-sm leading-6 text-ink-primary">
-          Thank you for sharing your requirements with {businessConfig.name}.
-          Your enquiry has been recorded and our team will get in touch to
-          discuss suitable options.
+          Thank you for sharing your requirements. Your enquiry has been
+          received.
         </p>
         <p className="mt-4 font-mono text-xs text-brand-primary">
           REFERENCE ID: {submittedRef}
@@ -142,8 +195,9 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
           Share Your Project or Business Requirements
         </h2>
         <p className="mt-1 text-xs leading-5 text-ink-muted">
-          All fields marked with * are required. Please do not submit patient
-          medical records, passwords or confidential documents.
+          All fields marked with * are required. Please do not include
+          confidential business records or sensitive patient information in your
+          enquiry.
         </p>
       </div>
 
@@ -311,6 +365,30 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
             ))}
           </select>
         </div>
+        <div className="sm:col-span-2">
+          <label
+            htmlFor="location"
+            className="mb-1.5 block text-sm font-medium text-ink-primary"
+          >
+            Business Location (Optional)
+          </label>
+          <Input
+            id="location"
+            placeholder="e.g. Silvassa, Vapi, Ahmedabad, Mumbai or International"
+            aria-invalid={Boolean(errors.location)}
+            aria-describedby={errors.location ? "location-error" : undefined}
+            {...register("location")}
+          />
+          {errors.location ? (
+            <p
+              id="location-error"
+              role="alert"
+              className="mt-1.5 text-xs text-destructive"
+            >
+              {errors.location.message}
+            </p>
+          ) : null}
+        </div>
       </div>
 
       <div>
@@ -347,7 +425,39 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
           role="alert"
           className="rounded-sm border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"
         >
-          {serverError}
+          <p>{serverError}</p>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <a
+              href={businessConfig.contact.phoneHref}
+              onClick={() =>
+                trackConversionEvent("phone_click", {
+                  location: "contact_form_error",
+                  pagePath: "/contact",
+                })
+              }
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-primary underline hover:text-brand-secondary"
+            >
+              <Phone className="size-3.5" aria-hidden="true" />
+              <span>Call {businessConfig.contact.phoneDisplay}</span>
+            </a>
+            <a
+              href={buildWhatsAppUrl(
+                "Hello Navkriti AI, I would like to discuss a project requirement."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackConversionEvent("whatsapp_click", {
+                  location: "contact_form_error",
+                  pagePath: "/contact",
+                })
+              }
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#15803d] underline hover:text-[#166534]"
+            >
+              <WhatsAppIcon className="size-3.5 shrink-0" />
+              <span>WhatsApp {businessConfig.contact.whatsappDisplay}</span>
+            </a>
+          </div>
         </div>
       ) : null}
 
@@ -373,7 +483,7 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
             </>
           ) : (
             <>
-              <span>Submit Enquiry</span>
+              <span>Discuss My Project</span>
               <ArrowRight className="size-4" aria-hidden="true" />
             </>
           )}

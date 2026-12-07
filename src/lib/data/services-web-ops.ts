@@ -571,7 +571,7 @@ export const SERVICES_WEB_OPS_PAGES: Record<string, SolutionPageData> = {
       },
       {
         title: "Choose Rebuild vs Incremental Upgrade",
-        detail: "Recommend the most practical path based on risk, budget and operational priorities.",
+        detail: "Recommend the most practical path based on operational priorities and technical risk.",
       },
       {
         title: "Develop & Verify Data Migration",
@@ -892,7 +892,7 @@ export const SERVICES_WEB_OPS_PAGES: Record<string, SolutionPageData> = {
         answer: "Often, yes—provided we first review the existing codebase and hosting setup. That review lets us tell you honestly whether ongoing maintenance is straightforward or whether targeted modernisation is safer.",
       },
       {
-        question: "How are maintenance scope and costs decided?",
+        question: "How is ongoing software maintenance structured?",
         answer: "Support plans depend on the complexity of your application, connected integrations and whether you want routine upkeep only or regular new feature development.",
       },
     ],

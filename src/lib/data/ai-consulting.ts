@@ -146,7 +146,7 @@ export const AI_CONSULTING_PAGES: Record<string, SolutionPageData> = {
       "Uncertainty about whether AI will genuinely help your team or simply add another tool to manage.",
       "Important product, customer or operational data scattered across unorganised files and messages.",
       "Unclear boundaries around privacy, staff permissions and human review when considering AI.",
-      "Wanting objective advice before committing budget to custom development.",
+      "Wanting objective advice before starting custom development.",
     ],
     capabilities: [
       {
@@ -341,7 +341,7 @@ export const AI_CONSULTING_PAGES: Record<string, SolutionPageData> = {
       },
     ],
     integrationNotes: [
-      "Every business operates at its own pace; scope, costs and implementation stages depend on your specific requirements rather than fixed calendar promises.",
+      "Every business operates at its own pace; scope and implementation stages depend on your specific requirements rather than fixed calendar promises.",
       "Designed to leave you with clear, practical decisions whether you implement all stages at once or one step at a time.",
     ],
     approachSteps: [
@@ -364,8 +364,8 @@ export const AI_CONSULTING_PAGES: Record<string, SolutionPageData> = {
     ],
     faqs: [
       {
-        question: "How are scope and costs determined for roadmap implementation?",
-        answer: "Scope and cost depend on the specific applications, integrations, data preparation and customisation your business requires. Planning in phases lets you start with a well-defined first project and evaluate next steps clearly.",
+        question: "How is roadmap scope structured for different businesses?",
+        answer: "Scope depends on the specific applications, integrations, data preparation and customisation your business requires. Planning in phases lets you start with a well-defined first project and evaluate next steps clearly.",
       },
       {
         question: "Can Navkriti AI also develop the software and AI solutions in the roadmap?",

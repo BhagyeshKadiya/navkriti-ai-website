@@ -60,17 +60,18 @@ export function HeroSection() {
           <div className="lg:col-span-6">
             <div className="animate-hero-in">
               <Badge variant="orange">
-                AI Solutions &middot; Custom Software &middot; Business Consulting
+                AI Solutions &middot; Websites &middot; Mobile Apps &middot;
+                Custom Software &middot; Consulting
               </Badge>
             </div>
             <h1 className="animate-hero-in animate-hero-delay-1 mt-5 text-display-lg text-ink-primary">
-              AI Solutions &amp; Custom Software Built Around Your Business
+              AI, Software &amp; Digital Solutions Built Around Your Business
             </h1>
             <p className="animate-hero-in animate-hero-delay-2 mt-5 max-w-xl text-base leading-7 text-ink-muted md:text-lg md:leading-8">
-              Every business works differently. At Navkriti AI, we understand
-              your challenges and develop custom software, AI-powered
-              applications and automation solutions around the way your business
-              operates.
+              Every business has different requirements. At Navkriti AI, we
+              understand your challenges and develop custom websites, mobile
+              apps, business software and AI solutions around the way your
+              business works.
             </p>
 
             <div className="animate-hero-in animate-hero-delay-3 mt-8 flex flex-wrap items-center gap-4">
@@ -85,10 +86,10 @@ export function HeroSection() {
                 />
               </Link>
               <Link
-                href="/products-solutions"
+                href="/services"
                 className="btn-modern inline-flex h-12 items-center rounded-sm border border-border bg-surface-white px-6 text-sm font-medium text-ink-primary hover:border-brand-primary/40 hover:bg-surface-light focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2"
               >
-                Explore Our Solutions
+                Explore Our Services
               </Link>
               <a
                 href={businessConfig.contact.phoneHref}

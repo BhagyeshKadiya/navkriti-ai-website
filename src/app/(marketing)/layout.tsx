@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { FloatingWhatsAppButton } from "@/components/shared/FloatingWhatsAppButton";
 import { Footer } from "@/components/shared/Footer";
 import { Navbar } from "@/components/shared/Navbar";
 
@@ -10,6 +11,7 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
+      <FloatingWhatsAppButton />
     </div>
   );
 }

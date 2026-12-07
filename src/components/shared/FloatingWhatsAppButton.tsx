@@ -1,0 +1,32 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
+import { trackConversionEvent } from "@/lib/analytics";
+import { getContextualWhatsAppUrl } from "@/lib/whatsapp";
+
+export function FloatingWhatsAppButton() {
+  const pathname = usePathname() || "/";
+  const whatsappUrl = getContextualWhatsAppUrl(pathname);
+
+  return (
+    <a
+      href={whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with Navkriti AI on WhatsApp"
+      title="Chat with Navkriti AI on WhatsApp"
+      data-testid="floating-whatsapp-button"
+      onClick={() =>
+        trackConversionEvent("whatsapp_click", {
+          location: "floating_button",
+          pagePath: pathname,
+        })
+      }
+      className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#15803d] text-white shadow-lg ring-1 ring-black/10 transition-colors duration-150 hover:bg-[#166534] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 motion-reduce:transition-none sm:right-6 sm:bottom-[max(1.5rem,env(safe-area-inset-bottom))] sm:w-auto sm:gap-2 sm:px-4"
+    >
+      <WhatsAppIcon className="h-5 w-5 shrink-0" />
+      <span className="hidden text-sm font-semibold sm:inline">WhatsApp</span>
+    </a>
+  );
+}

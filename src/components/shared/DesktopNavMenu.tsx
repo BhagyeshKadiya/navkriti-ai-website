@@ -68,7 +68,9 @@ export function DesktopNavMenu() {
               <div
                 className={`absolute top-full z-50 pt-2 ${
                   isMega
-                    ? "left-1/2 w-[680px] -translate-x-1/2 xl:w-[740px]"
+                    ? alignRight
+                      ? "right-0 w-[640px] xl:w-[680px]"
+                      : "left-1/2 w-[680px] -translate-x-1/2 xl:w-[740px]"
                     : alignRight
                       ? "right-0 w-[340px]"
                       : "left-0 w-[340px]"

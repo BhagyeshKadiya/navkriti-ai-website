@@ -5,6 +5,8 @@ import {
   Code2,
   Compass,
   Database,
+  Globe,
+  LayoutGrid,
   Smartphone,
   Workflow,
 } from "lucide-react";
@@ -21,50 +23,66 @@ import { SectionHeader } from "@/components/shared/SectionHeader";
 
 const OFFERINGS = [
   {
-    icon: Code2,
-    title: "Custom Software Development",
+    icon: Globe,
+    title: "Website Design & Development",
     description:
-      "Applications designed specifically around your business processes, user roles, approvals and operational workflows rather than rigid templates.",
-    href: "/services/custom-software-development",
-    cta: "Explore Custom Software",
-  },
-  {
-    icon: Bot,
-    title: "AI Solutions & Applications",
-    description:
-      "Practical AI agents, RAG knowledge assistants, surface visualizers, visual similarity search and document tools built with clear oversight.",
-    href: "/ai-solutions",
-    cta: "Explore AI Solutions",
+      "Business websites, corporate portals, product catalogues and e-commerce stores—built cleanly for search visibility, whether conventional or AI-enabled.",
+    href: "/services/website-development",
+    cta: "Explore Website Development",
   },
   {
     icon: Smartphone,
-    title: "Web & Mobile App Development",
+    title: "Android & iOS Mobile App Development",
     description:
-      "Clean, responsive browser portals, booking applications, showroom tablet experiences and mobile apps for customers and field teams.",
+      "Custom mobile applications for customers, clinic visitors, salon members, field sales executives, inventory teams and dealer networks.",
+    href: "/services/mobile-application-development",
+    cta: "Explore Mobile Apps",
+  },
+  {
+    icon: LayoutGrid,
+    title: "Web Application Development",
+    description:
+      "Browser-based portals, customer dashboards, booking platforms and interactive visual tools accessible smoothly on any screen size.",
     href: "/services/web-application-development",
-    cta: "Explore Web & Mobile Apps",
+    cta: "Explore Web Applications",
+  },
+  {
+    icon: Code2,
+    title: "Custom Software Development",
+    description:
+      "Tailored software engineered around your exact operational rules, team roles and approval steps rather than rigid templates.",
+    href: "/services/custom-software-development",
+    cta: "Explore Custom Software",
   },
   {
     icon: Database,
     title: "CRM & Business Management Systems",
     description:
-      "Tailored CRM pipelines, slab/batch inventory trackers, dealer portals and multi-branch management modules shaped around daily work.",
+      "Custom CRM pipelines, ERP-related modules, lot/slab inventory tracking and multi-branch management portals built around daily work.",
     href: "/services/custom-crm-development",
     cta: "Explore CRM & ERP Systems",
+  },
+  {
+    icon: Bot,
+    title: "AI Solutions & Applications",
+    description:
+      "Practical AI agents, RAG knowledge assistants, surface visualizers, visual similarity search and document extraction with human oversight.",
+    href: "/ai-solutions",
+    cta: "Explore AI Solutions",
   },
   {
     icon: Workflow,
     title: "Business Process Automation",
     description:
-      "Streamline repetitive enquiry routing, reminders, internal approvals, document handovers and recurring operational summaries.",
+      "Streamline repetitive enquiry routing, reminders, internal approvals, document handovers and system-to-system integrations.",
     href: "/services/business-process-automation",
     cta: "Explore Process Automation",
   },
   {
     icon: Compass,
-    title: "AI & Technology Consulting",
+    title: "Technology Consulting",
     description:
-      "Not sure what software or AI your business actually needs? We start by understanding your workflows and exploring sensible options together.",
+      "Unsure what your business needs? We understand your workflows and challenges first, recommending AI only where it fits genuinely.",
     href: "/ai-consulting",
     cta: "Explore Consulting",
   },
@@ -79,26 +97,25 @@ export function CapabilitiesGrid() {
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <span className="text-label-mono text-brand-secondary-accessible">
-                About Navkriti AI &middot; New Creation
+                Navkriti AI &middot; New Creation
               </span>
               <h2 className="mt-3 text-headline-lg text-ink-primary">
-                Technology That Fits the Way You Work
+                Technology That Fits the Way Your Business Works
               </h2>
             </div>
             <div className="flex flex-col gap-4 text-base leading-7 text-slate-600 lg:col-span-7">
               <p>
-                Many businesses struggle because generic software forces their
-                staff into awkward workarounds, while standalone AI tools sit
-                disconnected from everyday records. At Navkriti AI, we take a
-                consultancy-led approach: first listening to how your business
-                operates, what slows your team down, and what your customers
-                need.
+                Navkriti AI starts by understanding your business requirements,
+                existing tools and operational challenges before proposing a
+                solution. We undertake both conventional website, mobile app and
+                business software projects without unnecessary AI complexity, as
+                well as AI-powered applications where AI genuinely helps.
               </p>
               <p>
-                Whether you want to adapt an industry-specific solution for your
-                clinic, showroom or real estate desk—or develop custom software,
-                CRM systems and AI capabilities from the ground up—we recommend
-                practical technology built around your real requirements.
+                Whether you need a corporate or catalogue website, an Android and
+                iOS app, a custom CRM or ERP module, or practical AI agents and
+                visualizers, every system is designed around how your team and
+                customers actually work.
               </p>
             </div>
           </div>
@@ -110,15 +127,15 @@ export function CapabilitiesGrid() {
         <div className="container-editorial">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <SectionHeader
-              eyebrow="Core Offerings"
+              eyebrow="Core Services & Capabilities"
               title="How We Can Help Your Business"
-              description="From custom operational applications and CRM systems to practical AI assistants and workflow automation."
+              description="Websites, mobile applications, custom business software, CRM/ERP systems, automation and practical AI solutions."
             />
             <Link
               href="/services"
               className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-brand-primary hover:underline"
             >
-              <span>View all services</span>
+              <span>View all 13 services</span>
               <ArrowRight
                 className="size-4 transition-transform duration-200 group-hover:translate-x-1"
                 aria-hidden="true"
@@ -126,7 +143,7 @@ export function CapabilitiesGrid() {
             </Link>
           </div>
 
-          <StaggerList className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <StaggerList className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {OFFERINGS.map((item) => {
               const Icon = item.icon;
               return (

@@ -142,6 +142,101 @@ export function ProcessAndProof() {
           </div>
         </div>
 
+        {/* Geographic Coverage Section */}
+        <div className="mt-20 border-t border-border pt-16">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <SectionHeader
+              eyebrow="Regional &amp; Global Presence"
+              title="Supporting Businesses Across Silvassa, Gujarat and Mumbai"
+              description="Based in Nava Faliya, Naroli, Silvassa, India, Navkriti AI serves businesses across Dadra & Nagar Haveli, Gujarat, Mumbai, wider India and international markets."
+            />
+            <Link
+              href="/locations"
+              className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-brand-primary hover:underline"
+            >
+              <span>All locations served</span>
+              <ArrowRight
+                className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <Link
+              href="/locations/silvassa"
+              className="card-elevate group flex flex-col justify-between rounded-lg border border-border bg-surface-light p-6 hover:border-brand-primary"
+            >
+              <div>
+                <Badge variant="default">Base Location</Badge>
+                <h3 className="mt-3 font-display text-lg font-semibold text-ink-primary group-hover:text-brand-primary">
+                  Silvassa &amp; Dadra Nagar Haveli
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  Serving Naroli, Dadra, Rakholi, Amli, Masat and Khanvel with
+                  manufacturing software, inventory systems, corporate websites,
+                  mobile apps and AI solutions.
+                </p>
+              </div>
+              <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-brand-primary">
+                <span>Silvassa services</span>
+                <ArrowRight
+                  className="size-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </div>
+            </Link>
+
+            <Link
+              href="/locations/gujarat"
+              className="card-elevate group flex flex-col justify-between rounded-lg border border-border bg-surface-light p-6 hover:border-brand-primary"
+            >
+              <div>
+                <Badge variant="orange">Service Market</Badge>
+                <h3 className="mt-3 font-display text-lg font-semibold text-ink-primary group-hover:text-brand-primary">
+                  Gujarat Businesses
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  Supporting Vapi, Valsad, Ahmedabad, Surat, Vadodara, Morbi,
+                  Rajkot, Anand and Bharuch across stone, ceramics, clinics,
+                  retail, real estate and manufacturing.
+                </p>
+              </div>
+              <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-brand-primary">
+                <span>Gujarat solutions</span>
+                <ArrowRight
+                  className="size-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </div>
+            </Link>
+
+            <Link
+              href="/locations/mumbai"
+              className="card-elevate group flex flex-col justify-between rounded-lg border border-border bg-surface-light p-6 hover:border-brand-primary"
+            >
+              <div>
+                <Badge variant="orange">Service Market</Badge>
+                <h3 className="mt-3 font-display text-lg font-semibold text-ink-primary group-hover:text-brand-primary">
+                  Mumbai, Navi Mumbai &amp; Thane
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  Supporting enterprises, real estate developers, healthcare
+                  practices and e-commerce brands with AI agents, custom CRM,
+                  corporate websites and mobile apps.
+                </p>
+              </div>
+              <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-brand-primary">
+                <span>Mumbai services</span>
+                <ArrowRight
+                  className="size-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </div>
+            </Link>
+          </div>
+        </div>
+
         {/* Illustrative Use Cases */}
         <div className="mt-20 border-t border-border pt-16">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">

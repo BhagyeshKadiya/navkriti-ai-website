@@ -10,10 +10,10 @@ import { businessConfig } from "@/lib/business-config";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "AI Solutions & Custom Software Development | Navkriti AI",
+    absolute: "AI, Websites, Mobile Apps & Custom Software | Navkriti AI",
   },
   description:
-    "Navkriti AI develops custom software, web and mobile apps, CRM systems, AI agents and automation solutions for businesses in India and internationally.",
+    "Based in Naroli, Silvassa, Navkriti AI develops custom websites, Android and iOS mobile apps, business software, CRM systems and AI solutions across India and internationally.",
   alternates: {
     canonical: businessConfig.siteUrl,
   },
@@ -23,46 +23,55 @@ const HOME_FAQS: FaqItem[] = [
   {
     question: "What does Navkriti AI do?",
     answer:
-      "Navkriti AI is an AI solutions, custom software development, business automation and technology consulting company that develops applications around individual business requirements.",
+      "Navkriti AI is an AI solutions, website development, mobile application development, custom software development, business automation and technology consulting company that builds applications around individual business requirements.",
   },
   {
-    question: "Can Navkriti AI develop custom software for my business?",
+    question: "Where is Navkriti AI located?",
     answer:
-      "Yes. We consult with you to understand your operations, team responsibilities and daily challenges, then design and develop custom web applications, mobile apps, CRM systems or management tools tailored to your workflow.",
+      "Navkriti AI is based in Nava Faliya, Naroli, Silvassa, India.",
   },
   {
-    question: "Can AI be integrated into existing business software?",
+    question: "Which locations does Navkriti AI serve?",
     answer:
-      "In many cases, yes. Where your existing software supports APIs or structured data exchange, we can integrate AI capabilities such as knowledge search, document extraction or task assistance—or build a connected companion application.",
+      "Based in Naroli, Silvassa, Navkriti AI works with businesses across Dadra & Nagar Haveli, Gujarat, Mumbai, India and international markets.",
+  },
+  {
+    question: "Does Navkriti AI develop websites?",
+    answer:
+      "Yes. Navkriti AI develops business websites, corporate websites, industrial and product catalogue websites, e-commerce websites and web portals—including both conventional websites without AI and AI-enabled websites.",
+  },
+  {
+    question: "Does Navkriti AI develop Android and iOS apps?",
+    answer:
+      "Yes. We develop custom Android and iOS mobile applications for customers, clinic visitors, salon members, field staff, inventory teams and dealer networks, connected cleanly to your website or CRM where needed.",
+  },
+  {
+    question: "Does Navkriti AI develop custom business software?",
+    answer:
+      "Yes. We consult with you to understand your operations, team responsibilities and daily challenges, then design and develop custom web applications, CRM systems, ERP-related modules or management software tailored to your workflow.",
   },
   {
     question: "Which industries does Navkriti AI serve?",
     answer:
-      "We work across enterprises, marble, stone and tiles, architecture and interior design, IVF and fertility centres, homeopathy clinics, dental clinics, dermatology and skincare clinics, general healthcare practices, real estate, salons and beauty, e-commerce and retail, manufacturing and distribution, and other specialised businesses.",
+      "We serve enterprises, manufacturing and distribution, marble, stone and tiles, architecture and interior design, IVF and fertility centres, homeopathy clinics, dental clinics, dermatology and skincare clinics, healthcare practices, e-commerce and retail, real estate, salons and beauty, and specialised businesses.",
   },
   {
-    question: "Does Navkriti AI work with small businesses and enterprises?",
+    question: "Can Navkriti AI integrate AI into existing applications?",
     answer:
-      "Yes. We work with clinic owners, studio practices, showrooms and growing small or mid-sized businesses as well as larger multi-department enterprises, scoping each solution appropriately.",
+      "In many cases, yes. Where your existing software or website supports APIs or structured data exchange, we can integrate AI capabilities such as knowledge search, document extraction or enquiry assistance—or build a connected companion application.",
   },
   {
-    question: "Where is Navkriti AI based?",
+    question: "Does Navkriti AI work with small businesses?",
     answer:
-      "Navkriti AI is based in Nava Faliya, Naroli, Silvassa, India, and works with businesses across India and international markets.",
-  },
-  {
-    question: "Does Navkriti AI work with international clients?",
-    answer:
-      "Yes. Navkriti AI works with businesses in India and international markets, conducting consultations, collaborative planning and ongoing support remotely.",
+      "Yes. We work with clinic owners, studio practices, showrooms and growing small or mid-sized businesses as well as larger multi-department enterprises, scoping each solution around your team's practical needs.",
   },
   {
     question: "How can I contact Navkriti AI?",
-    answer: `You can contact Navkriti AI by calling ${businessConfig.contact.phoneDisplay} to discuss your software development, AI or business automation requirements.`,
+    answer: `You can call Navkriti AI at ${businessConfig.contact.phoneDisplay}, message us on WhatsApp at ${businessConfig.contact.whatsappDisplay}, or use our project enquiry options on the contact page.`,
   },
   {
-    question: "How is custom software pricing determined?",
-    answer:
-      "Pricing depends on the scope of your requirements—including user roles, features, integrations, data preparation and ongoing support needs. After understanding your business challenge, we discuss sensible options and phased scope openly.",
+    question: "Can I discuss my project through WhatsApp?",
+    answer: `Yes. You can message Navkriti AI on WhatsApp at ${businessConfig.contact.whatsappDisplay} to discuss website, mobile app, custom software, or AI project requirements.`,
   },
 ];
 
@@ -76,13 +85,13 @@ export default function HomePage() {
       <ProcessAndProof />
       <FaqSection
         title="Questions Businesses Ask Before Getting Started"
-        description="Direct answers about our services, consultancy approach, location and how to reach us."
+        description="Direct answers about our website, mobile app, software and AI capabilities, service regions and how to reach us."
         items={HOME_FAQS}
       />
       <CtaBanner
-        title="Let's Build Something That Works for Your Business"
-        description="Tell us about your business, your current challenges or an idea you would like to explore. We can discuss suitable software and AI solutions based on your requirements."
-        primaryLabel="Start a Conversation"
+        title="Let's Discuss What Your Business Needs"
+        description="Tell us about your business, your current challenges or an idea you would like to explore. We can discuss suitable website, mobile app, custom software or AI options based on your requirements."
+        primaryLabel="Discuss Your Project"
         secondaryLabel={`Call ${businessConfig.contact.phoneDisplay}`}
         secondaryHref={businessConfig.contact.phoneHref}
       />

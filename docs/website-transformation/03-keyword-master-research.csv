@@ -1,0 +1,34 @@
+Keyword,Cluster,Intent,Persona,Target Geography,Classification,Target URL,Page Status,Priority,Research Source,Search Volume,Organic Difficulty,Validation Status,Content Approval Status
+AI development company in India,AI & Software,Commercial,Enterprise CTO / Founder,India,Primary,/,Existing,P1,Seed Brief,,,Unverified,Approved
+Custom software development company,AI & Software,Commercial,Business Owner / Operations Head,India & International,Primary,/services/custom-software-development,Existing,P1,Seed Brief,,,Unverified,Approved
+Website development company,Website Development,Commercial,SME / Corporate Decision-Maker,India & International,Primary,/services/website-development,Existing,P1,Seed Brief,,,Unverified,Approved
+Website design company,Website Development,Commercial,Business Owner,India & International,Secondary,/services/website-development,Existing,P1,Seed Brief,,,Unverified,Approved
+Mobile app development company,Mobile App Development,Commercial,Founder / Operations Manager,India & International,Primary,/services/mobile-application-development,Existing,P1,Seed Brief,,,Unverified,Approved
+Android and iOS app development,Mobile App Development,Commercial,Clinic / Salon / Retail Owner,India & International,Secondary,/services/mobile-application-development,Existing,P1,Seed Brief,,,Unverified,Approved
+Custom web application development,Web Applications,Commercial,Operations Director,India & International,Primary,/services/web-application-development,Existing,P1,Seed Brief,,,Unverified,Approved
+Custom CRM development company,CRM Software,Commercial,Sales Head / Builder / Showroom Owner,India & International,Primary,/services/custom-crm-development,Existing,P1,Seed Brief,,,Unverified,Approved
+Custom ERP software development,ERP & Business Management,Commercial,Manufacturer / Distributor,India & International,Primary,/services/erp-business-management-solutions,Existing,P1,Seed Brief,,,Unverified,Approved
+Business process automation services,Automation,Commercial,Operations Lead,India & International,Primary,/services/business-process-automation,Existing,P1,Seed Brief,,,Unverified,Approved
+SEO AEO GEO website optimisation,Search Readiness,Commercial,Marketing / Business Owner,India & International,Secondary,/services/seo-aeo-geo-website-development,Existing,P2,Seed Brief,,,Unverified,Approved
+Agentic AI development company,Agentic AI,Commercial,Enterprise / Tech Leader,India & International,Primary,/ai-solutions/agentic-ai-workflow-automation,Existing,P1,Seed Brief,,,Unverified,Approved
+RAG development services,RAG Knowledge Assistants,Commercial,Enterprise / Operations Lead,India & International,Primary,/ai-solutions/rag-knowledge-assistants,Existing,P1,Seed Brief,,,Unverified,Approved
+AI chatbot for company documents,RAG Knowledge Assistants,Informational/Commercial,Non-Technical Manager,India & International,Secondary,/ai-solutions/rag-knowledge-assistants,Existing,P1,Seed Brief,,,Unverified,Approved
+AI visualizer development,Visual AI,Commercial,Marble / Stone / Tile Brand,India & International,Primary,/ai-solutions/ai-visualizers,Existing,P1,Seed Brief,,,Unverified,Approved
+AI visual similarity search,Visual Search,Commercial,Stone Exporter / Retailer / Architect,India & International,Primary,/ai-solutions/ai-visual-similarity-search,Existing,P1,Seed Brief,,,Unverified,Approved
+AI voice agent development,Voice AI,Commercial,Clinic / Showroom / Sales Lead,India & International,Primary,/ai-solutions/ai-voice-agents,Existing,P2,Seed Brief,,,Unverified,Approved
+Intelligent document processing,Document AI,Commercial,Manufacturing / Enterprise Ops,India & International,Primary,/ai-solutions/intelligent-document-processing,Existing,P2,Seed Brief,,,Unverified,Approved
+AI development company Silvassa,Local Silvassa,Commercial Local,Silvassa Industrial / Business Owner,Silvassa & DNH,Primary,/locations/silvassa,New,P1,Local Brief,,,Unverified,Approved
+Website development company Silvassa,Local Silvassa,Commercial Local,Silvassa Business Owner,Silvassa & DNH,Secondary,/locations/silvassa,New,P1,Local Brief,,,Unverified,Approved
+Mobile app development company Silvassa,Local Silvassa,Commercial Local,Silvassa Business Owner,Silvassa & DNH,Secondary,/locations/silvassa,New,P1,Local Brief,,,Unverified,Approved
+Software development Dadra and Nagar Haveli,Local Silvassa,Commercial Local,Factory / Trading Owner,Dadra & Nagar Haveli,Secondary,/locations/silvassa,New,P1,Local Brief,,,Unverified,Approved
+Custom software development Gujarat,Regional Gujarat,Commercial Regional,Gujarat Business Leader,Gujarat,Primary,/locations/gujarat,New,P1,Local Brief,,,Unverified,Approved
+AI solutions company Gujarat,Regional Gujarat,Commercial Regional,Gujarat Enterprise / Showroom Owner,Gujarat,Secondary,/locations/gujarat,New,P1,Local Brief,,,Unverified,Approved
+AI development company Mumbai,Regional Mumbai,Commercial Regional,Mumbai Enterprise / Real Estate Lead,Mumbai,Primary,/locations/mumbai,New,P1,Local Brief,,,Unverified,Approved
+Real estate CRM development Mumbai,Regional Mumbai,Commercial Regional,Developer / Brokerage Head,Mumbai,Secondary,/locations/mumbai,New,P1,Local Brief,,,Unverified,Approved
+AI solutions for marble companies,Industry Marble,Commercial,Marble / Granite / Tile Owner,India & International,Primary,/industries/marble-stone-tiles,Existing,P1,Seed Brief,,,Unverified,Approved
+IVF clinic management software,Industry Healthcare,Commercial,Fertility Centre Director,India & International,Primary,/industries/ivf-fertility-centres,Existing,P1,Seed Brief,,,Unverified,Approved
+Homeopathy clinic management software,Industry Healthcare,Commercial,Homeopathy Practitioner,India & International,Primary,/industries/homeopathy-clinics,Existing,P1,Seed Brief,,,Unverified,Approved
+Dental clinic management software,Industry Healthcare,Commercial,Dental Clinic Owner,India & International,Primary,/industries/dental-clinics,Existing,P1,Seed Brief,,,Unverified,Approved
+Real estate CRM software,Industry Real Estate,Commercial,Property Developer / Broker,India & International,Primary,/industries/real-estate,Existing,P1,Seed Brief,,,Unverified,Approved
+Salon management software,Industry Salons,Commercial,Salon / Beauty Studio Owner,India & International,Primary,/industries/salons-beauty,Existing,P1,Seed Brief,,,Unverified,Approved
+Custom software development cost India,Pricing Draft,Commercial Investigation,Prospective Buyer,India,Draft Unassigned,UNPUBLISHED-DRAFT,Draft Held,Hold,Seed Brief,,,Unverified,Pending Owner Approval
