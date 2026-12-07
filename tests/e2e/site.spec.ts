@@ -1,10 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { businessConfig } from "../../src/lib/business-config";
 import { ALL_PUBLIC_ROUTES } from "../../src/lib/navigation";
 
-test.describe("All 26 public routes health & semantics", () => {
+test.describe("All public routes health, unique metadata & semantics", () => {
   for (const route of ALL_PUBLIC_ROUTES) {
-    test(`route ${route} returns 200 with one h1 and zero console errors`, async ({
+    test(`route ${route} returns 200 with Navkriti AI title, one h1, and zero console errors`, async ({
       page,
     }) => {
       const consoleErrors: string[] = [];
@@ -23,6 +24,35 @@ test.describe("All 26 public routes health & semantics", () => {
   }
 });
 
+test.describe("Permanent redirects for legacy and alias URLs", () => {
+  const redirectPairs: [string, string][] = [
+    [
+      "/services/custom-business-solutions",
+      "/services/erp-business-management-solutions",
+    ],
+    [
+      "/services/seo-aeo-geo-website-optimisation",
+      "/services/seo-aeo-geo-website-development",
+    ],
+    [
+      "/ai-solutions/ai-visualizers-product-discovery",
+      "/ai-solutions/ai-visualizers",
+    ],
+    ["/consulting", "/ai-consulting"],
+    ["/products", "/products-solutions"],
+  ];
+
+  for (const [fromPath, toPath] of redirectPairs) {
+    test(`redirects ${fromPath} permanently to ${toPath}`, async ({
+      request,
+    }) => {
+      const res = await request.get(fromPath, { maxRedirects: 0 });
+      expect(res.status()).toBe(308);
+      expect(res.headers()["location"]).toContain(toPath);
+    });
+  }
+});
+
 test.describe("Responsive layout & zero horizontal overflow", () => {
   for (const width of [375, 768, 1024, 1440]) {
     test(`Homepage has no horizontal scroll at ${width}px`, async ({ page }) => {
@@ -36,44 +66,33 @@ test.describe("Responsive layout & zero horizontal overflow", () => {
   }
 });
 
-test.describe("Contact form, 404, OG/icons, SEO endpoints & security headers", () => {
-  test("Contact form validates empty submit, handles honeypot error state, and succeeds on valid input", async ({
+test.describe("Verified NAP, click-to-call, Contact compliance, SEO & headers", () => {
+  test("Contact page displays verified Silvassa NAP, tel:+919213560608, zero fake emails, and honest form state", async ({
     page,
   }) => {
     await page.goto("/contact", { waitUntil: "networkidle" });
 
-    // Empty submit shows inline validation errors
-    await page
-      .getByRole("button", { name: /Request AI Consultation/i })
-      .click();
     await expect(
-      page.getByText(/Please enter your full name/i)
+      page.getByRole("heading", { level: 1, name: "Tell Us About Your Business" })
     ).toBeVisible();
 
-    // Fill valid fields + honeypot to verify server error state in UI
-    await page.getByLabel(/Full Name/i).fill("Vikram Patel");
-    await page.getByLabel(/Work Email/i).fill("vikram@enterprise.co");
-    await page.getByLabel(/Company \/ Organization/i).fill("Enterprise Co");
-    await page
-      .getByLabel(/Project Scope & Objectives/i)
-      .fill("Interested in a 2-week AI readiness assessment for ERP ops.");
-    await page.locator("#website").fill("https://bot.example");
-    await page
-      .getByRole("button", { name: /Request AI Consultation/i })
-      .click();
-
     await expect(
-      page.getByText(/Unable to process this request/i)
+      page
+        .locator("main")
+        .getByText("Nava Faliya, Naroli, Silvassa, India")
+        .first()
     ).toBeVisible();
 
-    // Clear honeypot and verify success state
-    await page.locator("#website").fill("");
-    await page
-      .getByRole("button", { name: /Request AI Consultation/i })
-      .click();
+    const telLinks = page.locator('a[href="tel:+919213560608"]');
+    expect(await telLinks.count()).toBeGreaterThanOrEqual(2);
 
+    // Zero mailto or WhatsApp links when unconfigured
+    expect(await page.locator('a[href^="mailto:"]').count()).toBe(0);
+    expect(await page.locator('a[href*="wa.me"], a[href*="whatsapp"]').count()).toBe(0);
+
+    // Honest paused enquiry panel when no backend email/webhook is configured
     await expect(
-      page.getByText(/Consultation request received/i)
+      page.getByText(/Direct Telephone Enquiries Active/i)
     ).toBeVisible();
   });
 
@@ -83,7 +102,7 @@ test.describe("Contact form, 404, OG/icons, SEO endpoints & security headers", (
     await expect(page.getByText(/This page does not exist/i)).toBeVisible();
   });
 
-  test("OG metadata, favicon, apple-touch-icon, sitemap (all 26 routes), robots, and security headers", async ({
+  test("Organization JSON-LD, OG image, icons, sitemap (all 63 routes), robots, and security headers", async ({
     page,
     request,
   }) => {
@@ -100,6 +119,18 @@ test.describe("Contact form, 404, OG/icons, SEO endpoints & security headers", (
     expect(
       await page.locator('link[rel="apple-touch-icon"]').count()
     ).toBeGreaterThan(0);
+
+    // Verify Organization JSON-LD matches confirmed NAP and omits unconfigured email
+    const jsonLdScripts = await page
+      .locator('script[type="application/ld+json"]')
+      .allTextContents();
+    const orgJson = jsonLdScripts
+      .map((raw) => JSON.parse(raw) as Record<string, unknown>)
+      .find((entry) => entry["@type"] === "Organization");
+    expect(orgJson).toBeDefined();
+    expect(orgJson?.["name"]).toBe("Navkriti AI");
+    expect(orgJson?.["telephone"]).toBe("+919213560608");
+    expect(orgJson?.["email"]).toBeUndefined();
 
     const ogRes = await request.get("/opengraph-image");
     expect(ogRes.status()).toBe(200);
@@ -119,21 +150,32 @@ test.describe("Contact form, 404, OG/icons, SEO endpoints & security headers", (
     expect(sitemap.status()).toBe(200);
     const xml = await sitemap.text();
     for (const route of ALL_PUBLIC_ROUTES) {
-      const expected = `https://navkriti.ai${route === "/" ? "" : route}`;
+      const expected = `${businessConfig.siteUrl}${route === "/" ? "" : route}`;
       expect(xml).toContain(`<loc>${expected}</loc>`);
     }
 
     const robots = await request.get("/robots.txt");
     expect(robots.status()).toBe(200);
     expect(await robots.text()).toContain(
-      "Sitemap: https://navkriti.ai/sitemap.xml"
+      `Sitemap: ${businessConfig.siteUrl}/sitemap.xml`
     );
   });
 });
 
 test.describe("Accessibility (axe-core zero serious/critical violations)", () => {
-  for (const route of ["/", "/services", "/ai-solutions", "/work", "/contact"]) {
+  for (const route of [
+    "/",
+    "/services",
+    "/ai-solutions",
+    "/products-solutions",
+    "/industries",
+    "/work",
+    "/about",
+    "/insights",
+    "/contact",
+  ]) {
     test(`axe accessibility audit passes on ${route}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(route, { waitUntil: "networkidle" });
       const results = await new AxeBuilder({ page }).analyze();
       const seriousOrCritical = results.violations.filter(

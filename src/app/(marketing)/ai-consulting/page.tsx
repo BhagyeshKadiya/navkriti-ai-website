@@ -1,51 +1,205 @@
 import type { Metadata } from "next";
-import { OverviewPageTemplate } from "@/components/shared/OverviewPageTemplate";
-import { SITE_CONFIG } from "@/lib/navigation";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { CtaBanner } from "@/components/shared/CtaBanner";
+import { FaqSection } from "@/components/shared/FaqSection";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { SectionHeader } from "@/components/shared/SectionHeader";
+import { businessConfig } from "@/lib/business-config";
+import {
+  AI_CONSULTING_OVERVIEW_ITEMS,
+  CONSULTING_AREAS,
+} from "@/lib/data/ai-consulting";
 
 export const metadata: Metadata = {
-  title: "AI Consulting Overview — Readiness Assessments & Enterprise Roadmaps",
+  title: {
+    absolute: "AI & Business Technology Consulting | Navkriti AI",
+  },
   description:
-    "Executive AI consulting led by principal engineers: 2-week AI Readiness Assessments and 12-month phased AI Strategy & Roadmaps.",
-  alternates: { canonical: `${SITE_CONFIG.url}/ai-consulting` },
+    "Explore AI opportunities, understand software requirements and plan custom technology solutions around your business challenges.",
+  alternates: { canonical: `${businessConfig.siteUrl}/ai-consulting` },
 };
 
 export default function AiConsultingOverviewPage() {
+  const pageUrl = `${businessConfig.siteUrl}/ai-consulting`;
+
+  const consultingSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "AI & Business Technology Consulting | Navkriti AI",
+    description:
+      "Explore AI opportunities, understand software requirements and plan custom technology solutions around your business challenges.",
+    url: pageUrl,
+  };
+
   return (
-    <OverviewPageTemplate
-      routePath="/ai-consulting"
-      eyebrow="AI Consulting Overview"
-      headline="Principal-engineer advisory from opportunity sizing to governance."
-      subheadline="Cut through vendor hype with objective technical due diligence. We help CTOs and founders identify bankable AI use cases, audit data readiness, and sequence execution."
-      sectionEyebrow="Advisory Engagements"
-      sectionTitle="Two structured consulting tracks"
-      sectionDescription="Designed to deliver concrete technical artifacts and executive clarity in weeks—not quarters."
-      items={[
-        {
-          code: "01",
-          title: "AI Readiness Assessment",
-          description: "A fixed-scope 2-week audit of your data pipelines, security posture, and top 12–18 candidate AI workflows ranked by payback.",
-          href: "/ai-consulting/ai-readiness-assessment",
-          metric: "10-Day Sprint",
-          highlights: ["5-Pillar Scorecard", "Data Audit", "Build vs Buy", "Top 3 Pilots"],
-        },
-        {
-          code: "02",
-          title: "AI Strategy & Roadmap",
-          description: "A 90-day and 12-month transformation blueprint covering target architecture, AI governance, unit economics, and team enablement.",
-          href: "/ai-consulting/ai-strategy-roadmap",
-          metric: "90-Day First ROI",
-          highlights: ["Reference Arch", "Risk Governance", "Budget Model", "Hiring Plan"],
-        },
-      ]}
-      principles={[
-        { title: "Builders, Not Slide Makers", detail: "Your advisors are the same principal engineers who ship production RAG and agent systems." },
-        { title: "Unit-Economics First", detail: "Every recommendation models real inference cost, latency, and human-review overhead." },
-        { title: "Governance Built In", detail: "Practical data-privacy, approval, and evaluation policies ready for enterprise security reviews." },
-      ]}
-      faqs={[
-        { question: "Should we start with an AI Readiness Assessment or jump straight into a build?", answer: "If you already have one well-scoped use case with accessible data, we can start directly with an evaluated pilot. If you have multiple competing ideas or unclear data readiness, the 2-week assessment saves months of misdirected spend." },
-        { question: "Can consulting fees be credited toward implementation?", answer: "Yes—when you proceed directly from an AI Readiness Assessment into Phase 1 engineering with Navkriti AI, we structure seamless continuity with zero re-discovery." },
-      ]}
-    />
+    <>
+      <JsonLd data={consultingSchema} />
+
+      <section className="hero-ambient border-b border-border bg-surface-white py-16 lg:py-24">
+        <div className="container-editorial">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-6 flex items-center gap-2 font-mono text-xs text-ink-muted"
+          >
+            <Link href="/" className="hover:text-brand-primary">
+              Home
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span className="text-brand-primary">Consulting</span>
+          </nav>
+
+          <div className="max-w-3xl">
+            <Badge variant="default">AI &amp; Technology Consulting</Badge>
+            <h1 className="mt-5 text-display-lg text-ink-primary">
+              Let&apos;s Find the Right Technology for Your Business
+            </h1>
+            <p className="mt-5 text-base leading-7 text-ink-muted md:text-lg md:leading-8">
+              Businesses do not always know beforehand which software,
+              automation or AI solution they require—and they should not have
+              to. Navkriti AI begins by understanding your business, your daily
+              operations, your existing tools and the practical challenges you
+              want to address.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link
+                href="/contact"
+                className="btn-modern group inline-flex h-12 items-center gap-2 rounded-sm bg-brand-secondary px-6 text-sm font-medium text-white shadow-xs hover:bg-brand-secondary-hover"
+              >
+                <span>Discuss Your Business Requirements</span>
+                <ArrowRight
+                  className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+              <a
+                href={businessConfig.contact.phoneHref}
+                className="btn-modern inline-flex h-12 items-center gap-2 rounded-sm border border-border bg-surface-white px-6 text-sm font-medium text-ink-primary hover:border-brand-primary/40 hover:bg-surface-light"
+              >
+                <Phone
+                  className="size-4 text-brand-secondary"
+                  aria-hidden="true"
+                />
+                <span>Call {businessConfig.contact.phoneDisplay}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Ten Consulting Capabilities */}
+      <section className="border-b border-border bg-surface-light py-20 lg:py-24">
+        <div className="container-editorial">
+          <SectionHeader
+            eyebrow="What We Help You Explore"
+            title="Consultancy-Led Guidance Before Development"
+            description="Every engagement is shaped around your individual project—without fixed calendar promises, predetermined slide packages or exaggerated projections."
+          />
+
+          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {CONSULTING_AREAS.map((area) => (
+              <div
+                key={area.title}
+                className="flex items-start gap-3.5 rounded-lg border border-border bg-surface-white p-6"
+              >
+                <CheckCircle2
+                  className="mt-0.5 size-5 shrink-0 text-brand-primary"
+                  aria-hidden="true"
+                />
+                <div>
+                  <h2 className="font-display text-lg font-semibold text-ink-primary">
+                    {area.title}
+                  </h2>
+                  <p className="mt-1.5 text-sm leading-6 text-slate-600">
+                    {area.detail}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Focused Consulting Tracks */}
+      <section className="bg-surface-white py-20 lg:py-24">
+        <div className="container-editorial">
+          <SectionHeader
+            eyebrow="Focused Consulting Tracks"
+            title="Explore Our Dedicated Consulting Guides"
+            description="Scope, costs and implementation requirements depend on the individual project and existing software landscape."
+          />
+
+          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {AI_CONSULTING_OVERVIEW_ITEMS.map((item) => (
+              <Card key={item.href} interactive className="card-elevate h-full">
+                <CardHeader>
+                  <Badge variant="orange">{item.categoryTag}</Badge>
+                  <CardTitle className="mt-3">{item.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-4 pt-2">
+                  <CardDescription>{item.description}</CardDescription>
+                  <ul className="flex flex-wrap gap-2">
+                    {item.highlights.map((hl) => (
+                      <li
+                        key={hl}
+                        className="rounded-sm border border-border bg-surface-light px-2.5 py-1 text-xs text-ink-muted"
+                      >
+                        {hl}
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+                <CardFooter>
+                  <Link
+                    href={item.href}
+                    className="group inline-flex items-center gap-1.5 text-sm font-medium text-brand-primary hover:underline"
+                  >
+                    <span>Explore {item.title}</span>
+                    <ArrowRight
+                      className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <FaqSection
+        items={[
+          {
+            question: "What does a consultancy-led development approach mean?",
+            answer:
+              "It means we never jump straight into building software or forcing AI onto a problem. First we listen to how your business operates, identify the real bottleneck, review existing tools and data, and recommend the simplest practical solution.",
+          },
+          {
+            question: "Do you guarantee consulting timelines or financial savings?",
+            answer:
+              "No. Every business has different workflows, data readiness and team structures, so scope, costs and outcomes depend on the individual project. We discuss realistic expectations openly before any work begins.",
+          },
+          {
+            question: "Can we speak with Navkriti AI even if we only have an early idea?",
+            answer: `Yes. Many conversations begin with a business challenge rather than a finished specification. Call us on ${businessConfig.contact.phoneDisplay} to talk through what you have in mind.`,
+          },
+        ]}
+      />
+
+      <CtaBanner
+        primaryLabel="Discuss Your Business Requirements"
+        secondaryLabel={`Call ${businessConfig.contact.phoneDisplay}`}
+        secondaryHref={businessConfig.contact.phoneHref}
+      />
+    </>
   );
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { businessConfig } from "@/lib/business-config";
 
 interface CtaBannerProps {
   eyebrow?: string;
@@ -13,14 +14,16 @@ interface CtaBannerProps {
 }
 
 export function CtaBanner({
-  eyebrow = "Start With Architecture",
-  title = "Ready to move from AI pilots to production systems?",
-  description = "Book a 45-minute technical consultation with our principal engineers. You leave with an architectural blueprint, realistic timeline, and clear ROI model.",
-  primaryLabel = "Book AI Consultation",
+  eyebrow = "Discuss Your Requirements",
+  title = "Let's Build Something That Works for Your Business",
+  description = "Tell us about your business, your current challenges or an idea you would like to explore. We can discuss suitable software and AI solutions based on your requirements.",
+  primaryLabel = "Start a Conversation",
   primaryHref = "/contact",
-  secondaryLabel = "Explore Case Studies",
-  secondaryHref = "/work",
+  secondaryLabel = `Call ${businessConfig.contact.phoneDisplay}`,
+  secondaryHref = businessConfig.contact.phoneHref,
 }: CtaBannerProps) {
+  const isPhoneLink = secondaryHref.startsWith("tel:");
+
   return (
     <section className="dark-grid-bg border-t border-border-dark bg-brand-primary py-20 text-white lg:py-24">
       <div className="container-editorial">
@@ -28,7 +31,7 @@ export function CtaBanner({
           <div className="max-w-2xl">
             <Badge variant="dark">{eyebrow}</Badge>
             <h2 className="mt-4 text-headline-lg text-white">{title}</h2>
-            <p className="mt-4 text-base leading-7 text-indigo-100/85">
+            <p className="mt-4 text-base leading-7 text-indigo-100/90">
               {description}
             </p>
           </div>
@@ -43,12 +46,22 @@ export function CtaBanner({
                 aria-hidden="true"
               />
             </Link>
-            <Link
-              href={secondaryHref}
-              className="btn-modern inline-flex h-12 items-center rounded-sm border border-white/25 px-6 text-sm font-medium text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-primary"
-            >
-              {secondaryLabel}
-            </Link>
+            {isPhoneLink ? (
+              <a
+                href={secondaryHref}
+                className="btn-modern inline-flex h-12 items-center gap-2 rounded-sm border border-white/25 px-6 text-sm font-medium text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-primary"
+              >
+                <Phone className="size-4" aria-hidden="true" />
+                <span>{secondaryLabel}</span>
+              </a>
+            ) : (
+              <Link
+                href={secondaryHref}
+                className="btn-modern inline-flex h-12 items-center rounded-sm border border-white/25 px-6 text-sm font-medium text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-primary"
+              >
+                {secondaryLabel}
+              </Link>
+            )}
           </div>
         </div>
       </div>

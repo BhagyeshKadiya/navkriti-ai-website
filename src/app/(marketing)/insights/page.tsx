@@ -12,103 +12,85 @@ import {
 } from "@/components/ui/card";
 import { CtaBanner } from "@/components/shared/CtaBanner";
 import { JsonLd } from "@/components/shared/JsonLd";
-import { SITE_CONFIG } from "@/lib/navigation";
+import { businessConfig } from "@/lib/business-config";
+import { INSIGHT_ARTICLES } from "@/lib/data/insights";
 
 export const metadata: Metadata = {
-  title: "Insights & Thought Leadership — Production AI Architecture",
+  title: {
+    absolute: "Insights & Business Technology Guides | Navkriti AI",
+  },
   description:
-    "Engineering briefings from Navkriti AI on hybrid RAG architecture, agentic guardrails, AEO/GEO search strategy, and enterprise AI governance.",
-  alternates: { canonical: `${SITE_CONFIG.url}/insights` },
+    "Plain-English educational guides from Navkriti AI answering practical questions on Agentic AI, RAG knowledge assistants, custom software, visual search and search optimisation.",
+  alternates: { canonical: `${businessConfig.siteUrl}/insights` },
 };
-
-const ARTICLES = [
-  {
-    category: "RAG Architecture",
-    readTime: "7 min read",
-    date: "2026-11",
-    title: "Why 80% of Enterprise RAG Prototypes Fail in Production—and How Hybrid Retrieval Fixes Them",
-    excerpt:
-      "Fixed-size chunking breaks pricing tables, SKU codes, and document permissions. Here is the layout-aware hybrid pipeline we deploy instead.",
-    href: "/ai-solutions/rag-knowledge-assistants",
-  },
-  {
-    category: "Agentic Systems",
-    readTime: "6 min read",
-    date: "2026-11",
-    title: "Deterministic Guardrails for Autonomous Agents: Designing Safe ERP & CRM Tool Calls",
-    excerpt:
-      "How strict Zod tool schemas, idempotency keys, and human-in-the-loop approval queues eliminate runaway agent risk.",
-    href: "/ai-solutions/agentic-ai-workflow-automation",
-  },
-  {
-    category: "Search & Growth",
-    readTime: "5 min read",
-    date: "2026-10",
-    title: "Beyond SEO: Architecting Enterprise Websites for AEO and Generative Engine Citations",
-    excerpt:
-      "Why semantic HTML, validated JSON-LD entity graphs, and question-led technical pages determine visibility in ChatGPT, Perplexity, and AI Overviews.",
-    href: "/services/seo-aeo-geo-website-development",
-  },
-  {
-    category: "Executive Strategy",
-    readTime: "8 min read",
-    date: "2026-10",
-    title: "The 90-Day AI ROI Framework: Selecting First Pilots That Pay for Your Platform",
-    excerpt:
-      "A practical rubric for CTOs and COOs evaluating build-vs-buy economics, inference budgets, and data readiness before signing multi-quarter budgets.",
-    href: "/ai-consulting/ai-readiness-assessment",
-  },
-];
 
 export default function InsightsPage() {
   const blogSchema = {
     "@context": "https://schema.org",
-    "@type": "Blog",
-    name: "Navkriti AI Insights & Thought Leadership",
-    url: `${SITE_CONFIG.url}/insights`,
+    "@type": "CollectionPage",
+    name: "Insights & Business Technology Guides | Navkriti AI",
+    description:
+      "Educational guides answering practical business questions on custom software, AI applications and digital visibility.",
+    url: `${businessConfig.siteUrl}/insights`,
   };
 
   return (
     <>
       <JsonLd data={blogSchema} />
 
-      <section className="border-b border-border bg-surface-white py-16 lg:py-24">
+      <section className="hero-ambient border-b border-border bg-surface-white py-16 lg:py-24">
         <div className="container-editorial max-w-3xl">
-          <Badge variant="default">Insights &amp; Thought Leadership</Badge>
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-6 flex items-center gap-2 font-mono text-xs text-ink-muted"
+          >
+            <Link href="/" className="hover:text-brand-primary">
+              Home
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span className="text-brand-primary">Insights</span>
+          </nav>
+
+          <Badge variant="default">Educational Guides</Badge>
           <h1 className="mt-5 text-display-lg text-ink-primary">
-            Technical briefings from the front lines of production AI.
+            Clear Answers to Practical Software &amp; AI Questions
           </h1>
           <p className="mt-5 text-base leading-7 text-ink-muted md:text-lg md:leading-8">
-            Zero-fluff architecture notes, evaluation benchmarks, and executive
-            playbooks authored by our principal engineers.
+            Straightforward guides written for business owners, clinic
+            directors, showroom leaders and operations managers exploring custom
+            software, AI assistants and automation.
           </p>
         </div>
       </section>
 
       <section className="bg-surface-light py-16 lg:py-20">
         <div className="container-editorial">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {ARTICLES.map((article) => (
-              <Card key={article.title} interactive className="h-full">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {INSIGHT_ARTICLES.map((article) => (
+              <Card
+                key={article.slug}
+                interactive
+                className="card-elevate h-full"
+              >
                 <CardHeader>
                   <div className="flex items-center justify-between gap-2">
-                    <Badge variant="default">{article.category}</Badge>
-                    <span className="font-mono text-xs text-ink-muted">
-                      {article.date} &middot; {article.readTime}
-                    </span>
+                    <Badge variant="orange">{article.category}</Badge>
                   </div>
-                  <CardTitle className="mt-4">{article.title}</CardTitle>
+                  <CardTitle className="mt-3">{article.title}</CardTitle>
                 </CardHeader>
-                <CardContent className="pt-3">
+                <CardContent className="pt-2">
                   <CardDescription>{article.excerpt}</CardDescription>
                 </CardContent>
                 <CardFooter>
                   <Link
-                    href={article.href}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-primary hover:underline"
+                    href={`/insights/${article.slug}`}
+                    className="group inline-flex items-center gap-1.5 text-sm font-medium text-brand-primary hover:underline"
                   >
-                    <span>Explore related capability</span>
-                    <ArrowRight className="size-4" aria-hidden="true" />
+                    <span>Read complete guide</span>
+                    <ArrowRight
+                      className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
                   </Link>
                 </CardFooter>
               </Card>

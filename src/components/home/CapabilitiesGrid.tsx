@@ -1,5 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, Bot, Code2, Compass } from "lucide-react";
+import {
+  ArrowRight,
+  Bot,
+  Code2,
+  Compass,
+  Database,
+  Smartphone,
+  Workflow,
+} from "lucide-react";
 import {
   Card,
   CardContent,
@@ -8,142 +16,150 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { SectionHeader } from "@/components/shared/SectionHeader";
 import { StaggerItem, StaggerList } from "@/components/motion/StaggerList";
+import { SectionHeader } from "@/components/shared/SectionHeader";
 
-const PILLARS = [
+const OFFERINGS = [
   {
-    code: "01",
-    icon: Bot,
-    title: "Applied AI Solutions",
-    description:
-      "Production agentic workflows, private RAG knowledge assistants, and real-time AI visualizers engineered with automated evals and human-in-the-loop governance.",
-    href: "/ai-solutions",
-    links: [
-      {
-        label: "Agentic AI & Workflow Automation",
-        href: "/ai-solutions/agentic-ai-workflow-automation",
-      },
-      {
-        label: "RAG Knowledge Assistants",
-        href: "/ai-solutions/rag-knowledge-assistants",
-      },
-      {
-        label: "AI Visualizers & Product Discovery",
-        href: "/ai-solutions/ai-visualizers-product-discovery",
-      },
-    ],
-  },
-  {
-    code: "02",
     icon: Code2,
-    title: "Custom Software Engineering",
+    title: "Custom Software Development",
     description:
-      "High-throughput Next.js web applications, native/cross-platform mobile apps, SEO/AEO/GEO web architectures, and bespoke internal operating systems.",
-    href: "/services",
-    links: [
-      {
-        label: "Web Application Development",
-        href: "/services/web-application-development",
-      },
-      {
-        label: "Mobile Application Development",
-        href: "/services/mobile-application-development",
-      },
-      {
-        label: "SEO, AEO & GEO Website Development",
-        href: "/services/seo-aeo-geo-website-development",
-      },
-      {
-        label: "Custom Business Solutions",
-        href: "/services/custom-business-solutions",
-      },
-    ],
+      "Applications designed specifically around your business processes, user roles, approvals and operational workflows rather than rigid templates.",
+    href: "/services/custom-software-development",
+    cta: "Explore Custom Software",
   },
   {
-    code: "03",
-    icon: Compass,
-    title: "Enterprise AI Consulting",
+    icon: Bot,
+    title: "AI Solutions & Applications",
     description:
-      "Executive-level technical due diligence, data readiness audits, and 90-day phased implementation roadmaps tied directly to P&L and operational KPIs.",
+      "Practical AI agents, RAG knowledge assistants, surface visualizers, visual similarity search and document tools built with clear oversight.",
+    href: "/ai-solutions",
+    cta: "Explore AI Solutions",
+  },
+  {
+    icon: Smartphone,
+    title: "Web & Mobile App Development",
+    description:
+      "Clean, responsive browser portals, booking applications, showroom tablet experiences and mobile apps for customers and field teams.",
+    href: "/services/web-application-development",
+    cta: "Explore Web & Mobile Apps",
+  },
+  {
+    icon: Database,
+    title: "CRM & Business Management Systems",
+    description:
+      "Tailored CRM pipelines, slab/batch inventory trackers, dealer portals and multi-branch management modules shaped around daily work.",
+    href: "/services/custom-crm-development",
+    cta: "Explore CRM & ERP Systems",
+  },
+  {
+    icon: Workflow,
+    title: "Business Process Automation",
+    description:
+      "Streamline repetitive enquiry routing, reminders, internal approvals, document handovers and recurring operational summaries.",
+    href: "/services/business-process-automation",
+    cta: "Explore Process Automation",
+  },
+  {
+    icon: Compass,
+    title: "AI & Technology Consulting",
+    description:
+      "Not sure what software or AI your business actually needs? We start by understanding your workflows and exploring sensible options together.",
     href: "/ai-consulting",
-    links: [
-      {
-        label: "AI Readiness Assessment",
-        href: "/ai-consulting/ai-readiness-assessment",
-      },
-      {
-        label: "AI Strategy & Roadmap",
-        href: "/ai-consulting/ai-strategy-roadmap",
-      },
-    ],
+    cta: "Explore Consulting",
   },
 ];
 
 export function CapabilitiesGrid() {
   return (
-    <section className="bg-surface-white py-20 lg:py-24">
-      <div className="container-editorial">
-        <SectionHeader
-          eyebrow="Core Practice Areas"
-          title="Everything Your Business Needs to Become Intelligent."
-          description="We combine executive AI strategy with full-stack product engineering so prototypes never stall before reaching production."
-        />
+    <>
+      {/* Company Introduction */}
+      <section className="border-b border-border bg-surface-light py-16 lg:py-20">
+        <div className="container-editorial">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <span className="text-label-mono text-brand-secondary-accessible">
+                About Navkriti AI &middot; New Creation
+              </span>
+              <h2 className="mt-3 text-headline-lg text-ink-primary">
+                Technology That Fits the Way You Work
+              </h2>
+            </div>
+            <div className="flex flex-col gap-4 text-base leading-7 text-slate-600 lg:col-span-7">
+              <p>
+                Many businesses struggle because generic software forces their
+                staff into awkward workarounds, while standalone AI tools sit
+                disconnected from everyday records. At Navkriti AI, we take a
+                consultancy-led approach: first listening to how your business
+                operates, what slows your team down, and what your customers
+                need.
+              </p>
+              <p>
+                Whether you want to adapt an industry-specific solution for your
+                clinic, showroom or real estate desk—or develop custom software,
+                CRM systems and AI capabilities from the ground up—we recommend
+                practical technology built around your real requirements.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        <StaggerList className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {PILLARS.map((pillar) => {
-            const Icon = pillar.icon;
-            return (
-              <StaggerItem key={pillar.code} className="h-full">
-                <Card interactive className="card-elevate group/card h-full">
-                  <CardHeader>
-                    <div className="flex items-center justify-between">
+      {/* Core Offerings */}
+      <section className="bg-surface-white py-20 lg:py-24">
+        <div className="container-editorial">
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeader
+              eyebrow="Core Offerings"
+              title="How We Can Help Your Business"
+              description="From custom operational applications and CRM systems to practical AI assistants and workflow automation."
+            />
+            <Link
+              href="/services"
+              className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-brand-primary hover:underline"
+            >
+              <span>View all services</span>
+              <ArrowRight
+                className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+
+          <StaggerList className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {OFFERINGS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <StaggerItem key={item.title} className="h-full">
+                  <Card interactive className="card-elevate group/card h-full">
+                    <CardHeader>
                       <span className="flex size-10 items-center justify-center rounded-sm bg-tint-indigo text-brand-primary transition-transform duration-300 group-hover/card:scale-105">
                         <Icon className="size-5" aria-hidden="true" />
                       </span>
-                      <span className="font-mono text-xs font-medium text-ink-muted">
-                        {pillar.code}
-                      </span>
-                    </div>
-                    <CardTitle className="mt-4">{pillar.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="flex flex-col gap-5 pt-3">
-                    <CardDescription>{pillar.description}</CardDescription>
-                    <ul className="flex flex-col divide-y divide-border border-t border-border">
-                      {pillar.links.map((item) => (
-                        <li key={item.href}>
-                          <Link
-                            href={item.href}
-                            className="group/link flex items-center justify-between py-2.5 text-sm font-medium text-ink-primary transition-colors hover:text-brand-primary"
-                          >
-                            <span>{item.label}</span>
-                            <ArrowRight
-                              className="size-3.5 text-ink-muted transition-transform duration-200 group-hover/link:translate-x-1 group-hover/link:text-brand-primary"
-                              aria-hidden="true"
-                            />
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                  <CardFooter>
-                    <Link
-                      href={pillar.href}
-                      className="group/cta inline-flex items-center gap-1.5 text-sm font-medium text-brand-primary hover:underline"
-                    >
-                      <span>Explore {pillar.title}</span>
-                      <ArrowRight
-                        className="size-4 transition-transform duration-200 group-hover/cta:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </CardFooter>
-                </Card>
-              </StaggerItem>
-            );
-          })}
-        </StaggerList>
-      </div>
-    </section>
+                      <CardTitle className="mt-4">{item.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="pt-2">
+                      <CardDescription>{item.description}</CardDescription>
+                    </CardContent>
+                    <CardFooter>
+                      <Link
+                        href={item.href}
+                        className="group/cta inline-flex items-center gap-1.5 text-sm font-medium text-brand-primary hover:underline"
+                      >
+                        <span>{item.cta}</span>
+                        <ArrowRight
+                          className="size-4 transition-transform duration-200 group-hover/cta:translate-x-1"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </CardFooter>
+                  </Card>
+                </StaggerItem>
+              );
+            })}
+          </StaggerList>
+        </div>
+      </section>
+    </>
   );
 }

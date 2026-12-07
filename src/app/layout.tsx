@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { JsonLd } from "@/components/shared/JsonLd";
-import { SITE_CONFIG } from "@/lib/navigation";
+import { businessConfig } from "@/lib/business-config";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -26,27 +26,27 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_CONFIG.url),
+  metadataBase: new URL(businessConfig.siteUrl),
   title: {
-    default: "Navkriti AI — Enterprise AI Consulting & Custom Engineering",
+    default: "AI Solutions & Custom Software Development | Navkriti AI",
     template: "%s | Navkriti AI",
   },
   description:
-    "Navkriti AI partners with CTOs and enterprise leaders to architect production-grade AI systems, agentic workflows, RAG assistants, and custom web & mobile software.",
+    "Navkriti AI develops custom software, web and mobile apps, CRM systems, AI agents and automation solutions for businesses in India and internationally.",
   openGraph: {
     type: "website",
-    locale: "en_US",
-    url: SITE_CONFIG.url,
-    siteName: SITE_CONFIG.name,
-    title: "Navkriti AI — Enterprise AI Consulting & Custom Engineering",
+    locale: "en_IN",
+    url: businessConfig.siteUrl,
+    siteName: businessConfig.name,
+    title: "AI Solutions & Custom Software Development | Navkriti AI",
     description:
-      "Production-grade AI consulting, agentic automation, RAG knowledge assistants, and custom software engineering.",
+      "Navkriti AI develops custom software, web and mobile apps, CRM systems, AI agents and automation solutions for businesses in India and internationally.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Navkriti AI — Enterprise AI Consulting & Custom Engineering",
+    title: "AI Solutions & Custom Software Development | Navkriti AI",
     description:
-      "Production-grade AI consulting, agentic automation, RAG knowledge assistants, and custom software engineering.",
+      "Navkriti AI develops custom software, web and mobile apps, CRM systems, AI agents and automation solutions for businesses in India and internationally.",
   },
   robots: {
     index: true,
@@ -57,18 +57,46 @@ export const metadata: Metadata = {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: SITE_CONFIG.name,
-  url: SITE_CONFIG.url,
-  email: SITE_CONFIG.email,
-  description:
-    "Enterprise AI consulting, custom technology engineering, and digital transformation partner.",
+  name: businessConfig.name,
+  slogan: businessConfig.tagline,
+  description: businessConfig.description,
+  url: businessConfig.siteUrl,
+  logo: `${businessConfig.siteUrl}/images/navkriti-logo.png`,
+  telephone: businessConfig.contact.phoneE164,
+  ...(businessConfig.contact.email
+    ? { email: businessConfig.contact.email }
+    : {}),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: businessConfig.address.streetAddress,
+    addressLocality: businessConfig.address.locality,
+    addressCountry: businessConfig.address.countryCode,
+    ...(businessConfig.address.region
+      ? { addressRegion: businessConfig.address.region }
+      : {}),
+    ...(businessConfig.address.postalCode
+      ? { postalCode: businessConfig.address.postalCode }
+      : {}),
+  },
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: businessConfig.contact.phoneE164,
+      contactType: "sales",
+      ...(businessConfig.contact.email
+        ? { email: businessConfig.contact.email }
+        : {}),
+    },
+  ],
+  areaServed: businessConfig.serviceAreas,
 };
 
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: SITE_CONFIG.name,
-  url: SITE_CONFIG.url,
+  name: businessConfig.name,
+  url: businessConfig.siteUrl,
+  description: businessConfig.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

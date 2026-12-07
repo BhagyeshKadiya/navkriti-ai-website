@@ -1,7 +1,11 @@
 "use server";
 
 import { headers } from "next/headers";
-import { deliverLead } from "@/lib/lead-delivery";
+import { businessConfig } from "@/lib/business-config";
+import {
+  deliverLead,
+  LeadDeliveryNotConfiguredError,
+} from "@/lib/lead-delivery";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { contactSchema, type ContactFormValues } from "@/lib/schemas/contact";
 
@@ -35,7 +39,7 @@ export async function submitConsultationRequest(
     if (!parsed.success) {
       return {
         success: false,
-        error: "Please correct the highlighted fields and try again.",
+        error: "Please review the highlighted fields and try again.",
         fieldErrors: parsed.error.flatten().fieldErrors,
       };
     }
@@ -64,21 +68,28 @@ export async function submitConsultationRequest(
       referenceId,
       receivedAt,
       fullName: parsed.data.fullName,
-      workEmail: parsed.data.workEmail,
       company: parsed.data.company,
-      interest: parsed.data.interest,
-      message: parsed.data.message,
+      email: parsed.data.email,
+      phone: parsed.data.phone,
+      industry: parsed.data.industry,
+      service: parsed.data.service,
+      requirements: parsed.data.requirements,
     });
 
     return {
       success: true,
       data: { referenceId, receivedAt },
     };
-  } catch {
+  } catch (err) {
+    if (err instanceof LeadDeliveryNotConfiguredError) {
+      return {
+        success: false,
+        error: `Online enquiry submission is currently paused while our notification system is being finalised. Please call us directly on ${businessConfig.contact.phoneDisplay}.`,
+      };
+    }
     return {
       success: false,
-      error:
-        "We could not submit your request right now. Please email hello@navkriti.ai directly.",
+      error: `We could not submit your enquiry right now. Please call us directly on ${businessConfig.contact.phoneDisplay}.`,
     };
   }
 }

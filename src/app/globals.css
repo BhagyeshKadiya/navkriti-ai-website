@@ -200,23 +200,23 @@
   }
 
   .animate-hero-in {
-    animation: hero-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: hero-enter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .animate-hero-delay-1 {
-    animation-delay: 80ms;
+    animation-delay: 40ms;
   }
 
   .animate-hero-delay-2 {
-    animation-delay: 160ms;
+    animation-delay: 80ms;
   }
 
   .animate-hero-delay-3 {
-    animation-delay: 240ms;
+    animation-delay: 120ms;
   }
 
   .animate-hero-delay-4 {
-    animation-delay: 320ms;
+    animation-delay: 160ms;
   }
 
   .animate-telemetry-pulse {

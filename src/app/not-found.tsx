@@ -33,7 +33,7 @@ export default function NotFound() {
             href="/contact"
             className="inline-flex h-11 items-center rounded-sm border border-border px-5 text-sm font-medium text-ink-primary transition-colors hover:bg-surface-light"
           >
-            Book AI Consultation
+            Discuss Your Project
           </Link>
         </div>
       </main>

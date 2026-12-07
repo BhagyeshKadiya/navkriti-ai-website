@@ -3,18 +3,24 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Info, Loader2, Phone } from "lucide-react";
 import { submitConsultationRequest } from "@/actions/contact";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { businessConfig } from "@/lib/business-config";
 import {
   contactSchema,
-  INTEREST_OPTIONS,
+  INDUSTRY_OPTIONS,
+  SERVICE_INTEREST_OPTIONS,
   type ContactFormValues,
 } from "@/lib/schemas/contact";
 
-export function ContactForm() {
+interface ContactFormProps {
+  isBackendConfigured?: boolean;
+}
+
+export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
   const [serverError, setServerError] = useState<string | null>(null);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
@@ -27,10 +33,12 @@ export function ContactForm() {
     resolver: zodResolver(contactSchema),
     defaultValues: {
       fullName: "",
-      workEmail: "",
       company: "",
-      interest: INTEREST_OPTIONS[0],
-      message: "",
+      email: "",
+      phone: "",
+      industry: INDUSTRY_OPTIONS[0],
+      service: SERVICE_INTEREST_OPTIONS[0],
+      requirements: "",
       website: "",
     },
   });
@@ -46,6 +54,48 @@ export function ContactForm() {
     reset();
   }
 
+  if (!isBackendConfigured) {
+    return (
+      <div className="rounded-lg border border-border bg-surface-white p-6 sm:p-8">
+        <div className="flex items-start gap-3 rounded-lg border border-brand-primary/20 bg-tint-indigo p-5">
+          <Info
+            className="mt-0.5 size-5 shrink-0 text-brand-primary"
+            aria-hidden="true"
+          />
+          <div>
+            <h2 className="font-display text-lg font-semibold text-brand-primary">
+              Direct Telephone Enquiries Active
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-slate-700">
+              Our online enquiry form is temporarily paused while our official
+              company email and notification inbox are being configured. To
+              ensure your message reaches us immediately, please call us
+              directly to discuss your requirements.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <a
+                href={businessConfig.contact.phoneHref}
+                className="btn-modern inline-flex h-11 items-center gap-2 rounded-sm bg-brand-secondary px-5 text-sm font-medium text-white shadow-xs hover:bg-brand-secondary-hover"
+              >
+                <Phone className="size-4" aria-hidden="true" />
+                <span>Call {businessConfig.contact.phoneDisplay}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-6 border-t border-border pt-5 text-xs leading-5 text-ink-muted">
+          <p>
+            <strong className="text-ink-primary">When you call: </strong>
+            Feel free to share a brief overview of your business, industry and
+            the challenge or idea you would like to explore. Please avoid
+            sharing patient medical records or confidential passwords.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   if (submittedRef) {
     return (
       <div
@@ -58,12 +108,13 @@ export function ContactForm() {
             aria-hidden="true"
           />
           <h2 className="font-display text-xl font-semibold text-brand-primary">
-            Consultation request received
+            Enquiry received
           </h2>
         </div>
         <p className="mt-3 text-sm leading-6 text-ink-primary">
-          Thank you for reaching out. A principal engineer will review your
-          brief and reply within one business day.
+          Thank you for sharing your requirements with {businessConfig.name}.
+          Your enquiry has been recorded and our team will get in touch to
+          discuss suitable options.
         </p>
         <p className="mt-4 font-mono text-xs text-brand-primary">
           REFERENCE ID: {submittedRef}
@@ -74,7 +125,7 @@ export function ContactForm() {
           className="mt-6"
           onClick={() => setSubmittedRef(null)}
         >
-          Submit another inquiry
+          Send another enquiry
         </Button>
       </div>
     );
@@ -86,6 +137,16 @@ export function ContactForm() {
       noValidate
       className="flex flex-col gap-5 rounded-lg border border-border bg-surface-white p-6 sm:p-8"
     >
+      <div>
+        <h2 className="font-display text-xl font-semibold text-ink-primary">
+          Share Your Project or Business Requirements
+        </h2>
+        <p className="mt-1 text-xs leading-5 text-ink-muted">
+          All fields marked with * are required. Please do not submit patient
+          medical records, passwords or confidential documents.
+        </p>
+      </div>
+
       {/* Honeypot field hidden from human users to trap automated bots */}
       <div className="sr-only" aria-hidden="true">
         <label htmlFor="website">Website</label>
@@ -108,7 +169,7 @@ export function ContactForm() {
           </label>
           <Input
             id="fullName"
-            placeholder="Aarav Mehta"
+            placeholder="Your full name"
             aria-invalid={Boolean(errors.fullName)}
             aria-describedby={errors.fullName ? "fullName-error" : undefined}
             {...register("fullName")}
@@ -126,43 +187,15 @@ export function ContactForm() {
 
         <div>
           <label
-            htmlFor="workEmail"
-            className="mb-1.5 block text-sm font-medium text-ink-primary"
-          >
-            Work Email <span className="text-brand-secondary-accessible">*</span>
-          </label>
-          <Input
-            id="workEmail"
-            type="email"
-            placeholder="aarav@company.com"
-            aria-invalid={Boolean(errors.workEmail)}
-            aria-describedby={errors.workEmail ? "workEmail-error" : undefined}
-            {...register("workEmail")}
-          />
-          {errors.workEmail ? (
-            <p
-              id="workEmail-error"
-              role="alert"
-              className="mt-1.5 text-xs text-destructive"
-            >
-              {errors.workEmail.message}
-            </p>
-          ) : null}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <div>
-          <label
             htmlFor="company"
             className="mb-1.5 block text-sm font-medium text-ink-primary"
           >
-            Company / Organization{" "}
+            Company / Business Name{" "}
             <span className="text-brand-secondary-accessible">*</span>
           </label>
           <Input
             id="company"
-            placeholder="Acme Manufacturing Pvt. Ltd."
+            placeholder="Your company, clinic or studio"
             aria-invalid={Boolean(errors.company)}
             aria-describedby={errors.company ? "company-error" : undefined}
             {...register("company")}
@@ -177,22 +210,101 @@ export function ContactForm() {
             </p>
           ) : null}
         </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div>
+          <label
+            htmlFor="email"
+            className="mb-1.5 block text-sm font-medium text-ink-primary"
+          >
+            Your Email Address{" "}
+            <span className="text-brand-secondary-accessible">*</span>
+          </label>
+          <Input
+            id="email"
+            type="email"
+            placeholder="you@yourbusiness.com"
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? "email-error" : undefined}
+            {...register("email")}
+          />
+          {errors.email ? (
+            <p
+              id="email-error"
+              role="alert"
+              className="mt-1.5 text-xs text-destructive"
+            >
+              {errors.email.message}
+            </p>
+          ) : null}
+        </div>
 
         <div>
           <label
-            htmlFor="interest"
+            htmlFor="phone"
             className="mb-1.5 block text-sm font-medium text-ink-primary"
           >
-            Primary Interest{" "}
+            Your Phone Number{" "}
+            <span className="text-brand-secondary-accessible">*</span>
+          </label>
+          <Input
+            id="phone"
+            type="tel"
+            placeholder="+91 ..."
+            aria-invalid={Boolean(errors.phone)}
+            aria-describedby={errors.phone ? "phone-error" : undefined}
+            {...register("phone")}
+          />
+          {errors.phone ? (
+            <p
+              id="phone-error"
+              role="alert"
+              className="mt-1.5 text-xs text-destructive"
+            >
+              {errors.phone.message}
+            </p>
+          ) : null}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div>
+          <label
+            htmlFor="industry"
+            className="mb-1.5 block text-sm font-medium text-ink-primary"
+          >
+            Industry <span className="text-brand-secondary-accessible">*</span>
+          </label>
+          <select
+            id="industry"
+            aria-invalid={Boolean(errors.industry)}
+            className="flex h-11 w-full rounded-sm border border-border bg-surface-white px-3.5 text-sm text-ink-primary transition-colors outline-none focus-visible:border-brand-primary focus-visible:ring-4 focus-visible:ring-tint-indigo"
+            {...register("industry")}
+          >
+            {INDUSTRY_OPTIONS.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label
+            htmlFor="service"
+            className="mb-1.5 block text-sm font-medium text-ink-primary"
+          >
+            Service of Interest{" "}
             <span className="text-brand-secondary-accessible">*</span>
           </label>
           <select
-            id="interest"
-            aria-invalid={Boolean(errors.interest)}
+            id="service"
+            aria-invalid={Boolean(errors.service)}
             className="flex h-11 w-full rounded-sm border border-border bg-surface-white px-3.5 text-sm text-ink-primary transition-colors outline-none focus-visible:border-brand-primary focus-visible:ring-4 focus-visible:ring-tint-indigo"
-            {...register("interest")}
+            {...register("service")}
           >
-            {INTEREST_OPTIONS.map((option) => (
+            {SERVICE_INTEREST_OPTIONS.map((option) => (
               <option key={option} value={option}>
                 {option}
               </option>
@@ -203,27 +315,29 @@ export function ContactForm() {
 
       <div>
         <label
-          htmlFor="message"
+          htmlFor="requirements"
           className="mb-1.5 block text-sm font-medium text-ink-primary"
         >
-          Project Scope &amp; Objectives{" "}
+          Project or Business Requirements{" "}
           <span className="text-brand-secondary-accessible">*</span>
         </label>
         <Textarea
-          id="message"
+          id="requirements"
           rows={5}
-          placeholder="Tell us about the workflow, data sources, target timeline, or engineering bottleneck you want to solve..."
-          aria-invalid={Boolean(errors.message)}
-          aria-describedby={errors.message ? "message-error" : undefined}
-          {...register("message")}
+          placeholder="Tell us a little about how your business operates, the challenge you want to address, or the software/AI idea you would like to explore..."
+          aria-invalid={Boolean(errors.requirements)}
+          aria-describedby={
+            errors.requirements ? "requirements-error" : undefined
+          }
+          {...register("requirements")}
         />
-        {errors.message ? (
+        {errors.requirements ? (
           <p
-            id="message-error"
+            id="requirements-error"
             role="alert"
             className="mt-1.5 text-xs text-destructive"
           >
-            {errors.message.message}
+            {errors.requirements.message}
           </p>
         ) : null}
       </div>
@@ -239,7 +353,12 @@ export function ContactForm() {
 
       <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-ink-muted">
-          Protected by NDA upon request &middot; Response within 1 business day.
+          Your contact details are used solely to respond to your enquiry. See
+          our{" "}
+          <a href="/privacy-policy" className="underline hover:text-brand-primary">
+            Privacy Policy
+          </a>
+          .
         </p>
         <Button
           type="submit"
@@ -254,7 +373,7 @@ export function ContactForm() {
             </>
           ) : (
             <>
-              <span>Request AI Consultation</span>
+              <span>Submit Enquiry</span>
               <ArrowRight className="size-4" aria-hidden="true" />
             </>
           )}

@@ -2,23 +2,40 @@ export interface LeadPayload {
   referenceId: string;
   receivedAt: string;
   fullName: string;
-  workEmail: string;
   company: string;
-  interest: string;
-  message: string;
+  email: string;
+  phone: string;
+  industry: string;
+  service: string;
+  requirements: string;
 }
 
 export interface DeliveryOutcome {
   providersAttempted: string[];
 }
 
-async function sendViaResend(payload: LeadPayload): Promise<void> {
-  const apiKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.CONTACT_TO_EMAIL;
-  if (!apiKey || !toEmail) return;
+export class LeadDeliveryNotConfiguredError extends Error {
+  constructor() {
+    super("No authorised lead delivery or storage backend is configured.");
+    this.name = "LeadDeliveryNotConfiguredError";
+  }
+}
 
-  const fromEmail =
-    process.env.CONTACT_FROM_EMAIL ?? "Navkriti AI <onboarding@resend.dev>";
+export function isLeadDeliveryConfigured(): boolean {
+  const hasResend = Boolean(
+    process.env.RESEND_API_KEY?.trim() &&
+      process.env.CONTACT_TO_EMAIL?.trim() &&
+      process.env.CONTACT_FROM_EMAIL?.trim()
+  );
+  const hasWebhook = Boolean(process.env.WEBHOOK_LEAD_URL?.trim());
+  return hasResend || hasWebhook;
+}
+
+async function sendViaResend(payload: LeadPayload): Promise<void> {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const toEmail = process.env.CONTACT_TO_EMAIL?.trim();
+  const fromEmail = process.env.CONTACT_FROM_EMAIL?.trim();
+  if (!apiKey || !toEmail || !fromEmail) return;
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -29,59 +46,31 @@ async function sendViaResend(payload: LeadPayload): Promise<void> {
     body: JSON.stringify({
       from: fromEmail,
       to: [toEmail],
-      reply_to: payload.workEmail,
-      subject: `[${payload.referenceId}] AI Consultation: ${payload.company} (${payload.interest})`,
+      reply_to: payload.email,
+      subject: `[${payload.referenceId}] Website Enquiry: ${payload.company} (${payload.service})`,
       text: [
         `Reference: ${payload.referenceId}`,
         `Name: ${payload.fullName}`,
-        `Email: ${payload.workEmail}`,
-        `Company: ${payload.company}`,
-        `Interest: ${payload.interest}`,
+        `Business: ${payload.company}`,
+        `Customer Email: ${payload.email}`,
+        `Customer Phone: ${payload.phone}`,
+        `Industry: ${payload.industry}`,
+        `Service of Interest: ${payload.service}`,
         `Received: ${payload.receivedAt}`,
         "",
-        "Project Scope:",
-        payload.message,
+        "Project or Business Requirements:",
+        payload.requirements,
       ].join("\n"),
     }),
   });
 
   if (!res.ok) {
-    throw new Error(`Resend API error (${res.status})`);
-  }
-}
-
-async function sendViaWhatsApp(payload: LeadPayload): Promise<void> {
-  const token = process.env.WHATSAPP_API_TOKEN;
-  const phoneId = process.env.WHATSAPP_PHONE_NUMBER_ID;
-  const toNumber = process.env.WHATSAPP_TO_NUMBER;
-  if (!token || !phoneId || !toNumber) return;
-
-  const res = await fetch(
-    `https://graph.facebook.com/v21.0/${phoneId}/messages`,
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        messaging_product: "whatsapp",
-        to: toNumber,
-        type: "text",
-        text: {
-          body: `New Navkriti AI Lead [${payload.referenceId}]\n${payload.fullName} (${payload.company})\nEmail: ${payload.workEmail}\nInterest: ${payload.interest}\nMessage: ${payload.message}`,
-        },
-      }),
-    }
-  );
-
-  if (!res.ok) {
-    throw new Error(`WhatsApp Cloud API error (${res.status})`);
+    throw new Error(`Email delivery failed (${res.status})`);
   }
 }
 
 async function sendViaWebhook(payload: LeadPayload): Promise<void> {
-  const webhookUrl = process.env.WEBHOOK_LEAD_URL;
+  const webhookUrl = process.env.WEBHOOK_LEAD_URL?.trim();
   if (!webhookUrl) return;
 
   const res = await fetch(webhookUrl, {
@@ -91,7 +80,7 @@ async function sendViaWebhook(payload: LeadPayload): Promise<void> {
   });
 
   if (!res.ok) {
-    throw new Error(`Webhook delivery error (${res.status})`);
+    throw new Error(`Webhook delivery failed (${res.status})`);
   }
 }
 
@@ -101,28 +90,24 @@ export async function deliverLead(
   const tasks: Promise<void>[] = [];
   const providersAttempted: string[] = [];
 
-  if (process.env.RESEND_API_KEY && process.env.CONTACT_TO_EMAIL) {
+  if (
+    process.env.RESEND_API_KEY?.trim() &&
+    process.env.CONTACT_TO_EMAIL?.trim() &&
+    process.env.CONTACT_FROM_EMAIL?.trim()
+  ) {
     providersAttempted.push("resend");
     tasks.push(sendViaResend(payload));
   }
 
-  if (
-    process.env.WHATSAPP_API_TOKEN &&
-    process.env.WHATSAPP_PHONE_NUMBER_ID &&
-    process.env.WHATSAPP_TO_NUMBER
-  ) {
-    providersAttempted.push("whatsapp");
-    tasks.push(sendViaWhatsApp(payload));
-  }
-
-  if (process.env.WEBHOOK_LEAD_URL) {
+  if (process.env.WEBHOOK_LEAD_URL?.trim()) {
     providersAttempted.push("webhook");
     tasks.push(sendViaWebhook(payload));
   }
 
-  if (tasks.length > 0) {
-    await Promise.all(tasks);
+  if (providersAttempted.length === 0) {
+    throw new LeadDeliveryNotConfiguredError();
   }
 
+  await Promise.all(tasks);
   return { providersAttempted };
 }

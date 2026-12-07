@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Menu } from "lucide-react";
+import { ChevronDown, Menu, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -12,6 +12,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { businessConfig } from "@/lib/business-config";
 import { DIRECT_NAV_LINKS, NAV_GROUPS } from "@/lib/navigation";
 
 export function MobileNav() {
@@ -19,7 +20,7 @@ export function MobileNav() {
   const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger
           render={
@@ -37,10 +38,12 @@ export function MobileNav() {
           className="w-full max-w-sm overflow-y-auto bg-surface-white p-0"
         >
           <SheetHeader className="border-b border-border px-6 py-5 text-left">
-            <SheetTitle className="sr-only">Navkriti AI Navigation</SheetTitle>
+            <SheetTitle className="sr-only">
+              {businessConfig.name} Navigation
+            </SheetTitle>
             <Image
               src="/images/navkriti-logo.png"
-              alt="Navkriti AI"
+              alt={businessConfig.name}
               width={909}
               height={275}
               sizes="144px"
@@ -49,8 +52,17 @@ export function MobileNav() {
           </SheetHeader>
           <nav aria-label="Mobile navigation" className="flex flex-col p-6">
             <div className="flex flex-col divide-y divide-border">
+              <Link
+                href="/"
+                onClick={() => setOpen(false)}
+                className="py-3 text-sm font-medium text-ink-primary transition-colors hover:text-brand-primary"
+              >
+                Home
+              </Link>
+
               {NAV_GROUPS.map((group) => {
                 const isExpanded = expandedGroup === group.label;
+                const flatItems = group.columns.flatMap((c) => c.items);
                 return (
                   <div key={group.label} className="py-3">
                     <button
@@ -71,7 +83,16 @@ export function MobileNav() {
                     </button>
                     {isExpanded ? (
                       <ul className="mt-2 flex flex-col gap-1 pl-3">
-                        {group.items.map((item) => (
+                        <li>
+                          <Link
+                            href={group.href}
+                            onClick={() => setOpen(false)}
+                            className="block rounded-sm px-2.5 py-2 text-sm font-medium text-brand-primary hover:bg-surface-light"
+                          >
+                            {group.overviewLabel}
+                          </Link>
+                        </li>
+                        {flatItems.map((item) => (
                           <li key={item.href}>
                             <Link
                               href={item.href}
@@ -106,8 +127,21 @@ export function MobileNav() {
                 onClick={() => setOpen(false)}
                 className="inline-flex h-11 items-center justify-center rounded-sm bg-brand-secondary px-5 text-sm font-medium text-white transition-colors hover:bg-brand-secondary-hover"
               >
-                Book AI Consultation
+                Discuss Your Project
               </Link>
+              <a
+                href={businessConfig.contact.phoneHref}
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-sm border border-border bg-surface-light px-5 text-sm font-medium text-ink-primary transition-colors hover:border-brand-primary"
+              >
+                <Phone
+                  className="size-4 text-brand-secondary"
+                  aria-hidden="true"
+                />
+                <span>Call {businessConfig.contact.phoneDisplay}</span>
+              </a>
+              <p className="pt-1 text-center text-xs text-ink-muted">
+                {businessConfig.address.formattedAddress}
+              </p>
             </div>
           </nav>
         </SheetContent>

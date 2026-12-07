@@ -17,13 +17,15 @@ interface FaqSectionProps {
   title?: string;
   description?: string;
   items: FaqItem[];
+  includeSchema?: boolean;
 }
 
 export function FaqSection({
   eyebrow = "Frequently Asked Questions",
-  title = "Clear answers for engineering and executive teams",
+  title = "Common Questions About Working With Us",
   description,
   items,
+  includeSchema = true,
 }: FaqSectionProps) {
   const faqSchema = {
     "@context": "https://schema.org",
@@ -40,7 +42,7 @@ export function FaqSection({
 
   return (
     <section className="border-t border-border bg-surface-light py-20 lg:py-24">
-      <JsonLd data={faqSchema} />
+      {includeSchema ? <JsonLd data={faqSchema} /> : null}
       <div className="container-editorial">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">

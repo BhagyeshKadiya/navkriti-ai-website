@@ -38,6 +38,35 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      {
+        source: "/services/custom-business-solutions",
+        destination: "/services/erp-business-management-solutions",
+        permanent: true,
+      },
+      {
+        source: "/services/seo-aeo-geo-website-optimisation",
+        destination: "/services/seo-aeo-geo-website-development",
+        permanent: true,
+      },
+      {
+        source: "/ai-solutions/ai-visualizers-product-discovery",
+        destination: "/ai-solutions/ai-visualizers",
+        permanent: true,
+      },
+      {
+        source: "/consulting",
+        destination: "/ai-consulting",
+        permanent: true,
+      },
+      {
+        source: "/products",
+        destination: "/products-solutions",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
