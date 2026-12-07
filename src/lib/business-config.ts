@@ -9,6 +9,9 @@ export interface BusinessConfig {
     phoneDisplay: string;
     phoneE164: string;
     phoneHref: string;
+    whatsappDisplay: string;
+    whatsappE164: string;
+    whatsappHref: string;
     email: string | null;
     whatsappNumber: string | null;
   };
@@ -54,11 +57,14 @@ export const businessConfig: BusinessConfig = {
     phoneDisplay: "+91 92135 60608",
     phoneE164: "+919213560608",
     phoneHref: "tel:+919213560608",
+    whatsappDisplay: "+91 90231 00608",
+    whatsappE164: "+919023100608",
+    whatsappHref: "https://wa.me/919023100608",
     email:
       configuredPublicEmail && configuredPublicEmail.length > 0
         ? configuredPublicEmail
         : null,
-    whatsappNumber: null,
+    whatsappNumber: "+919023100608",
   },
   address: {
     streetAddress: "Nava Faliya, Naroli",

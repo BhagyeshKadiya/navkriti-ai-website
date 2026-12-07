@@ -85,7 +85,7 @@ export async function submitConsultationRequest(
     if (err instanceof LeadDeliveryNotConfiguredError) {
       return {
         success: false,
-        error: `Online enquiry submission is currently paused while our notification system is being finalised. Please call us directly on ${businessConfig.contact.phoneDisplay}.`,
+        error: `Online enquiry submission is currently paused while our notification system is being finalised. Please call us directly on ${businessConfig.contact.phoneDisplay} or message us on WhatsApp at ${businessConfig.contact.whatsappDisplay}.`,
       };
     }
     return {

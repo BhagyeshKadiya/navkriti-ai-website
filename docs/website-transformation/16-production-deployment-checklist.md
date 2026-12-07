@@ -1,19 +1,25 @@
 # 16 — Production Deployment & Search Launch Checklist (Execute Only After Owner Approval)
 
-## 1. GoDaddy DNS & Domain Cutover (Already Registered in Vercel)
-In GoDaddy DNS Management for `navkritiai.com`:
-- Set root `A` record (`@`) -> `216.198.79.1` and `64.29.17.1` (remove conflicting parked `A` records like `3.33.130.190` / `15.197.148.33`).
-- Set `www` `CNAME` -> `30a6d2a54d8aec5d.vercel-dns-017.com.`.
-- Preserve existing `MX` and email `TXT` records untouched.
-- Verify SSL and domain status via `vercel domains verify navkritiai.com` and `vercel domains verify www.navkritiai.com`.
+## 1. GoDaddy DNS & Vercel Domain Cutover Status (Already Verified)
+Observed via `vercel domains inspect` on `2026-12-07`:
+- `navkritiai.com`: `status: ok`, `A = 216.198.79.1` (recommended: `216.198.79.1`, `64.29.17.1`), SSL issued (`cert_n2CbwlDHjl1AZDDvmMqJ5ZQk`), live HTTP returns `308` -> `https://www.navkritiai.com/`.
+- `www.navkritiai.com`: `status: ok`, `CNAME = 30a6d2a54d8aec5d.vercel-dns-017.com.`, SSL issued (`cert_kAeQ1Hpn7MGVzGSLouqoOUWY`), live HTTP returns `200`.
+- Optional clean-up in GoDaddy DNS (low risk, non-blocking): confirm secondary recommended `A` record (`64.29.17.1`) if multiple IPs are desired, leaving `MX`/`TXT` untouched.
 
-## 2. Branch Merge & Production Deploy (Gated on Owner Approval)
-1. Confirm `NEXT_PUBLIC_SITE_URL=https://www.navkritiai.com` is active in Vercel Production environment variables.
-2. Merge `feature/navkriti-ai-seo-aeo-geo-transformation` -> `main` and push `origin main` (or trigger production deploy).
-3. Verify HTTP `200` on `https://www.navkritiai.com/`, `/sitemap.xml`, `/robots.txt`, `/locations`, `/locations/silvassa`, `/locations/gujarat`, `/locations/mumbai`, and `308` redirect on `https://navkritiai.com/` -> `https://www.navkritiai.com/`.
+## 2. Pre-Deploy Owner Decisions Required Before Merge (`APR-01`, `APR-02`, `APR-04`)
+1. **Update `NEXT_PUBLIC_SITE_URL` in Vercel Production Env (`APR-02`):** Change from `https://navkritiai.com` to `https://www.navkritiai.com` so canonical links, `sitemap.xml`, `robots.txt`, and Schema.org `@id` match the `www` production URL served after the `308` redirect.
+2. **Choose Enquiry Backend (`APR-04`) OR Accept Temporarily Paused Form:** Either set `WEBHOOK_LEAD_URL` / `RESEND_API_KEY` + `CONTACT_TO_EMAIL` + `CONTACT_FROM_EMAIL`, authorise Neon PostgreSQL `enquiries` implementation, or launch intentionally with Call (`+91 92135 60608`) & WhatsApp (`+91 90231 00608`) as primary conversion channels.
+3. **Optional Confirmations (`APR-03`, `APR-06`, `APR-10`):** Supply official company email, Maps pin/GBP ownership, and `GPTBot` crawl preference.
 
-## 3. Search Console & Privacy-Conscious Measurement (Manual / Owner-Authorised)
-1. Verify domain property in **Google Search Console** (`https://www.navkritiai.com/`) and **Bing Webmaster Tools**.
-2. Submit `https://www.navkritiai.com/sitemap.xml`.
-3. Inspect core URLs (`/`, `/services/website-development`, `/services/mobile-application-development`, `/locations/silvassa`, `/locations/gujarat`, `/locations/mumbai`, `/contact`).
-4. Ensure any analytics never logs form input contents, phone numbers, or customer emails—track only aggregate page views, `tel:` click counts, and completed enquiry submission counts.
+## 3. Merge & Production Deploy (Only After Explicit Owner Sign-off — `APR-01`)
+1. Merge `feature/navkriti-ai-seo-aeo-geo-transformation` -> `main` and push `origin main`.
+2. Verify post-deploy live HTML on `https://www.navkritiai.com/`:
+   - Canonical tag = `https://www.navkritiai.com/` (no `https://navkriti.ai` or non-www mismatch)
+   - `robots.txt` points to `https://www.navkritiai.com/sitemap.xml`
+   - `Organization` JSON-LD shows Silvassa address, `tel:+919213560608`, WhatsApp `+919023100608`, and zero unconfirmed emails
+   - Header, MobileNav, Footer, Contact page, and FloatingWhatsAppButton open `tel:+919213560608` (Call) and `https://wa.me/919023100608...` (WhatsApp) separately.
+
+## 4. Search Console & Indexing Launch (Owner-Authorised)
+1. Verify `https://www.navkritiai.com/` in Google Search Console and Bing Webmaster Tools.
+2. Submit `https://www.navkritiai.com/sitemap.xml` and request indexing on primary homepage, service, industry, location, and contact URLs.
+3. Verify legacy `https://navkriti-ai-website.vercel.app/` does not compete with `https://www.navkritiai.com/` (preview deploy carries `noindex` and canonical `www.navkritiai.com`).

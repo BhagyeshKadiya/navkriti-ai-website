@@ -1,6 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MapPin, Phone } from "lucide-react";
+import {
+  TrackedAnchor,
+  TrackedNavLink,
+} from "@/components/shared/TrackedLink";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { businessConfig } from "@/lib/business-config";
 
 const FOOTER_SERVICES = [
@@ -56,7 +61,7 @@ const FOOTER_COMPANY = [
 export function Footer() {
   return (
     <footer className="swiss-grid-bg border-t border-border bg-surface-light text-slate-600">
-      <div className="container-editorial py-16 lg:py-20">
+      <div className="container-editorial pt-16 pb-28 lg:pt-20 lg:pb-24">
         <div className="grid grid-cols-1 gap-12 border-b border-border pb-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Link
@@ -88,19 +93,45 @@ export function Footer() {
                   className="mt-0.5 size-4 shrink-0 text-brand-primary"
                   aria-hidden="true"
                 />
-                <span>{businessConfig.address.formattedAddress}</span>
+                <span>
+                  <span className="font-medium text-ink-primary">Address:</span>{" "}
+                  {businessConfig.address.formattedAddress}
+                </span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone
                   className="size-4 shrink-0 text-brand-secondary"
                   aria-hidden="true"
                 />
-                <a
-                  href={businessConfig.contact.phoneHref}
-                  className="font-medium text-ink-primary transition-colors hover:text-brand-secondary"
-                >
-                  {businessConfig.contact.phoneDisplay}
-                </a>
+                <span>
+                  <span className="font-medium text-ink-primary">Call:</span>{" "}
+                  <TrackedAnchor
+                    href={businessConfig.contact.phoneHref}
+                    eventName="phone_click"
+                    location="footer"
+                    className="font-medium text-ink-primary transition-colors hover:text-brand-secondary"
+                  >
+                    {businessConfig.contact.phoneDisplay}
+                  </TrackedAnchor>
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <WhatsAppIcon className="size-4 shrink-0 text-[#15803d]" />
+                <span>
+                  <span className="font-medium text-ink-primary">
+                    WhatsApp:
+                  </span>{" "}
+                  <TrackedAnchor
+                    href={businessConfig.contact.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    eventName="whatsapp_click"
+                    location="footer"
+                    className="font-medium text-ink-primary transition-colors hover:text-[#15803d]"
+                  >
+                    {businessConfig.contact.whatsappDisplay}
+                  </TrackedAnchor>
+                </span>
               </div>
               {businessConfig.contact.email ? (
                 <div className="flex items-center gap-2.5">
@@ -115,8 +146,10 @@ export function Footer() {
             </div>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link
+              <TrackedNavLink
                 href="/contact"
+                eventName="discuss_project_click"
+                location="footer"
                 className="btn-modern group inline-flex h-10 items-center gap-2 rounded-sm bg-brand-secondary px-4 text-sm font-medium text-white shadow-xs hover:bg-brand-secondary-hover focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2"
               >
                 <span>Discuss Your Project</span>
@@ -124,13 +157,26 @@ export function Footer() {
                   className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />
-              </Link>
-              <a
+              </TrackedNavLink>
+              <TrackedAnchor
                 href={businessConfig.contact.phoneHref}
+                eventName="phone_click"
+                location="footer_cta"
                 className="btn-modern inline-flex h-10 items-center gap-2 rounded-sm border border-border bg-surface-white px-4 text-sm font-medium text-ink-primary hover:border-brand-primary/40"
               >
                 <span>Call Us</span>
-              </a>
+              </TrackedAnchor>
+              <TrackedAnchor
+                href={businessConfig.contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                eventName="whatsapp_click"
+                location="footer_cta"
+                className="btn-modern inline-flex h-10 items-center gap-2 rounded-sm border border-[#15803d]/30 bg-[#15803d]/5 px-4 text-sm font-medium text-[#15803d] hover:bg-[#15803d]/10"
+              >
+                <WhatsAppIcon className="size-4 shrink-0" />
+                <span>WhatsApp Us</span>
+              </TrackedAnchor>
             </div>
           </div>
 

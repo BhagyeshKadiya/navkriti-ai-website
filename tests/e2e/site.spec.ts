@@ -67,7 +67,7 @@ test.describe("Responsive layout & zero horizontal overflow", () => {
 });
 
 test.describe("Verified NAP, click-to-call, Contact compliance, SEO & headers", () => {
-  test("Contact page displays verified Silvassa NAP, tel:+919213560608, zero fake emails, and honest form state", async ({
+  test("Contact page displays verified Silvassa NAP, 3 contact cards (Call, WhatsApp, Location), separated numbers, and honest form state", async ({
     page,
   }) => {
     await page.goto("/contact", { waitUntil: "networkidle" });
@@ -77,23 +77,75 @@ test.describe("Verified NAP, click-to-call, Contact compliance, SEO & headers", 
     ).toBeVisible();
 
     await expect(
-      page
-        .locator("main")
-        .getByText("Nava Faliya, Naroli, Silvassa, India")
-        .first()
-    ).toBeVisible();
+      page.getByTestId("contact-card-call")
+    ).toContainText("+91 92135 60608");
+    await expect(
+      page.getByTestId("contact-card-whatsapp")
+    ).toContainText("+91 90231 00608");
+    await expect(
+      page.getByTestId("contact-card-location")
+    ).toContainText("Nava Faliya, Naroli, Silvassa, India");
 
     const telLinks = page.locator('a[href="tel:+919213560608"]');
     expect(await telLinks.count()).toBeGreaterThanOrEqual(2);
 
-    // Zero mailto or WhatsApp links when unconfigured
+    const whatsappLinks = page.locator('a[href^="https://wa.me/919023100608"]');
+    expect(await whatsappLinks.count()).toBeGreaterThanOrEqual(3);
+
+    // Strictly verify number separation & no unconfigured email
     expect(await page.locator('a[href^="mailto:"]').count()).toBe(0);
-    expect(await page.locator('a[href*="wa.me"], a[href*="whatsapp"]').count()).toBe(0);
+    expect(await page.locator('a[href*="wa.me/919213560608"]').count()).toBe(0);
+    expect(await page.locator('a[href*="tel:+919023100608"]').count()).toBe(0);
+
+    // Verify footer clarity
+    const footer = page.locator("footer");
+    await expect(footer).toContainText("Call: +91 92135 60608");
+    await expect(footer).toContainText("WhatsApp: +91 90231 00608");
+    await expect(footer).toContainText("Address: Nava Faliya, Naroli, Silvassa, India");
 
     // Honest paused enquiry panel when no backend email/webhook is configured
     await expect(
-      page.getByText(/Direct Telephone Enquiries Active/i)
+      page.getByText(/Direct Telephone & WhatsApp Enquiries Active/i)
     ).toBeVisible();
+  });
+
+  test("Floating WhatsApp button is accessible, keyboard focusable, non-overlapping on mobile/desktop, and passes contextual text", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/industries/marble-stone-tiles", {
+      waitUntil: "networkidle",
+    });
+
+    const floatingBtn = page.getByTestId("floating-whatsapp-button");
+    await expect(floatingBtn).toBeVisible();
+    await expect(floatingBtn).toHaveAttribute(
+      "aria-label",
+      "Chat with Navkriti AI on WhatsApp"
+    );
+    const href = await floatingBtn.getAttribute("href");
+    expect(href).toContain("https://wa.me/919023100608?text=");
+    expect(decodeURIComponent(href ?? "")).toContain("marble, stone, or tiles");
+
+    await floatingBtn.focus();
+    await expect(floatingBtn).toBeFocused();
+
+    // Check mobile viewport bottom clearance over footer legal line
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    const floatingBox = await floatingBtn.boundingBox();
+    const legalLine = page.locator("footer p", { hasText: "All rights reserved" });
+    const legalBox = await legalLine.boundingBox();
+    expect(floatingBox).not.toBeNull();
+    expect(legalBox).not.toBeNull();
+    if (floatingBox && legalBox) {
+      const overlaps =
+        floatingBox.x < legalBox.x + legalBox.width &&
+        floatingBox.x + floatingBox.width > legalBox.x &&
+        floatingBox.y < legalBox.y + legalBox.height &&
+        floatingBox.y + floatingBox.height > legalBox.y;
+      expect(overlaps).toBe(false);
+    }
   });
 
   test("404 page renders cleanly", async ({ page }) => {
@@ -102,7 +154,7 @@ test.describe("Verified NAP, click-to-call, Contact compliance, SEO & headers", 
     await expect(page.getByText(/This page does not exist/i)).toBeVisible();
   });
 
-  test("Organization JSON-LD, OG image, icons, sitemap (all 63 routes), robots, and security headers", async ({
+  test("Organization JSON-LD, OG image, icons, sitemap (all 67 routes), robots, and security headers", async ({
     page,
     request,
   }) => {

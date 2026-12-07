@@ -4,6 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, Menu, Phone } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -12,12 +14,15 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { trackConversionEvent } from "@/lib/analytics";
 import { businessConfig } from "@/lib/business-config";
 import { DIRECT_NAV_LINKS, NAV_GROUPS } from "@/lib/navigation";
+import { getContextualWhatsAppUrl } from "@/lib/whatsapp";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
   const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
+  const pathname = usePathname() || "/";
 
   return (
     <div className="xl:hidden">
@@ -37,7 +42,7 @@ export function MobileNav() {
           side="right"
           className="w-full max-w-sm overflow-y-auto bg-surface-white p-0"
         >
-          <SheetHeader className="border-b border-border px-6 py-5 text-left">
+          <SheetHeader className="border-b border-border py-5 pr-12 pl-6 text-left">
             <SheetTitle className="sr-only">
               {businessConfig.name} Navigation
             </SheetTitle>
@@ -46,8 +51,8 @@ export function MobileNav() {
               alt={businessConfig.name}
               width={909}
               height={275}
-              sizes="144px"
-              className="h-8 w-auto"
+              sizes="132px"
+              className="h-7 w-auto object-contain object-left"
             />
           </SheetHeader>
           <nav aria-label="Mobile navigation" className="flex flex-col p-6">
@@ -124,20 +129,47 @@ export function MobileNav() {
             <div className="mt-6 flex flex-col gap-3 border-t border-border pt-6">
               <Link
                 href="/contact"
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  trackConversionEvent("discuss_project_click", {
+                    location: "mobile_nav",
+                    pagePath: pathname,
+                  });
+                  setOpen(false);
+                }}
                 className="inline-flex h-11 items-center justify-center rounded-sm bg-brand-secondary px-5 text-sm font-medium text-white transition-colors hover:bg-brand-secondary-hover"
               >
                 Discuss Your Project
               </Link>
               <a
                 href={businessConfig.contact.phoneHref}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-sm border border-border bg-surface-light px-5 text-sm font-medium text-ink-primary transition-colors hover:border-brand-primary"
+                onClick={() =>
+                  trackConversionEvent("phone_click", {
+                    location: "mobile_nav",
+                    pagePath: pathname,
+                  })
+                }
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-sm border border-border bg-surface-light px-3 text-[13px] font-medium whitespace-nowrap text-ink-primary transition-colors hover:border-brand-primary"
               >
                 <Phone
-                  className="size-4 text-brand-secondary"
+                  className="size-4 shrink-0 text-brand-secondary"
                   aria-hidden="true"
                 />
-                <span>Call {businessConfig.contact.phoneDisplay}</span>
+                <span>Call Us &middot; {businessConfig.contact.phoneDisplay}</span>
+              </a>
+              <a
+                href={getContextualWhatsAppUrl(pathname)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackConversionEvent("whatsapp_click", {
+                    location: "mobile_nav",
+                    pagePath: pathname,
+                  })
+                }
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-sm border border-[#15803d]/30 bg-[#15803d]/5 px-3 text-[13px] font-medium whitespace-nowrap text-[#15803d] transition-colors hover:bg-[#15803d]/10"
+              >
+                <WhatsAppIcon className="size-4 shrink-0" />
+                <span>WhatsApp Us &middot; {businessConfig.contact.whatsappDisplay}</span>
               </a>
               <p className="pt-1 text-center text-xs text-ink-muted">
                 {businessConfig.address.formattedAddress}

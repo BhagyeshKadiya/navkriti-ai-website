@@ -34,8 +34,11 @@ describe("Site-wide Business Context, No-Claims, No-Pricing & Tech-Stack Policy"
     expect(businessConfig.contact.phoneDisplay).toBe("+91 92135 60608");
     expect(businessConfig.contact.phoneE164).toBe("+919213560608");
     expect(businessConfig.contact.phoneHref).toBe("tel:+919213560608");
+    expect(businessConfig.contact.whatsappDisplay).toBe("+91 90231 00608");
+    expect(businessConfig.contact.whatsappE164).toBe("+919023100608");
+    expect(businessConfig.contact.whatsappHref).toBe("https://wa.me/919023100608");
     expect(businessConfig.contact.email).toBeNull();
-    expect(businessConfig.contact.whatsappNumber).toBeNull();
+    expect(businessConfig.contact.whatsappNumber).toBe("+919023100608");
     expect(businessConfig.address.formattedAddress).toBe(
       "Nava Faliya, Naroli, Silvassa, India"
     );
@@ -96,7 +99,14 @@ describe("Site-wide Business Context, No-Claims, No-Pricing & Tech-Stack Policy"
       },
       { label: "legacy fake phone", regex: /98765\s*43210/ },
       { label: "legacy unconfirmed city", regex: /\b(Jaipur|Bengaluru)\b/i },
-      { label: "unconfirmed WhatsApp mention", regex: /WhatsApp/i },
+      {
+        label: "calling number mistakenly used in WhatsApp URL",
+        regex: /wa\.me\/919213560608/i,
+      },
+      {
+        label: "WhatsApp number mistakenly used in tel link",
+        regex: /tel:\+?919023100608/i,
+      },
     ];
 
     const violations: string[] = [];

@@ -10,16 +10,23 @@ vi.mock("@/actions/contact", () => ({
 }));
 
 describe("ContactForm", () => {
-  it("renders paused notice and verified tel link when backend is unconfigured", () => {
+  it("renders paused notice with verified tel and WhatsApp links when backend is unconfigured", () => {
     render(<ContactForm isBackendConfigured={false} />);
 
     expect(
-      screen.getByText(/Direct Telephone Enquiries Active/i)
+      screen.getByText(/Direct Telephone & WhatsApp Enquiries Active/i)
     ).toBeInTheDocument();
     const callLink = screen.getByRole("link", {
       name: /Call \+91 92135 60608/i,
     });
     expect(callLink).toHaveAttribute("href", "tel:+919213560608");
+    const whatsappLink = screen.getByRole("link", {
+      name: /WhatsApp \+91 90231 00608/i,
+    });
+    expect(whatsappLink).toHaveAttribute(
+      "href",
+      expect.stringMatching(/^https:\/\/wa\.me\/919023100608(\?text=.*)?$/)
+    );
     expect(
       screen.queryByRole("button", { name: /Submit Enquiry/i })
     ).not.toBeInTheDocument();

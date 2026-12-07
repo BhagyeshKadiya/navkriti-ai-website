@@ -89,6 +89,12 @@ const organizationSchema = {
         ? { email: businessConfig.contact.email }
         : {}),
     },
+    {
+      "@type": "ContactPoint",
+      telephone: businessConfig.contact.whatsappE164,
+      contactType: "customer support",
+      url: businessConfig.contact.whatsappHref,
+    },
   ],
   areaServed: businessConfig.serviceAreas,
   ...(businessConfig.socialLinks.length > 0

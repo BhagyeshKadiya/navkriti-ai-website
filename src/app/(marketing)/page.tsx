@@ -66,8 +66,12 @@ const HOME_FAQS: FaqItem[] = [
       "Yes. We work with clinic owners, studio practices, showrooms and growing small or mid-sized businesses as well as larger multi-department enterprises, scoping each solution around your team's practical needs.",
   },
   {
-    question: "How can businesses contact Navkriti AI?",
-    answer: `You can contact Navkriti AI by calling ${businessConfig.contact.phoneDisplay} to discuss your website, mobile app, custom software, AI or business automation requirements.`,
+    question: "How can I contact Navkriti AI?",
+    answer: `You can call Navkriti AI at ${businessConfig.contact.phoneDisplay}, message us on WhatsApp at ${businessConfig.contact.whatsappDisplay}, or use our project enquiry options on the contact page.`,
+  },
+  {
+    question: "Can I discuss my project through WhatsApp?",
+    answer: `Yes. You can message Navkriti AI on WhatsApp at ${businessConfig.contact.whatsappDisplay} to discuss website, mobile app, custom software, or AI project requirements.`,
   },
 ];
 

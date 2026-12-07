@@ -5,10 +5,13 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, CheckCircle2, Info, Loader2, Phone } from "lucide-react";
 import { submitConsultationRequest } from "@/actions/contact";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { trackConversionEvent } from "@/lib/analytics";
 import { businessConfig } from "@/lib/business-config";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import {
   contactSchema,
   INDUSTRY_OPTIONS,
@@ -48,9 +51,17 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
     setServerError(null);
     const result = await submitConsultationRequest(values);
     if (!result.success) {
+      trackConversionEvent("contact_form_submit_error", {
+        location: "contact_form",
+        pagePath: "/contact",
+      });
       setServerError(result.error);
       return;
     }
+    trackConversionEvent("contact_form_submit_success", {
+      location: "contact_form",
+      pagePath: "/contact",
+    });
     setSubmittedRef(result.data.referenceId);
     reset();
   }
@@ -65,21 +76,44 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
           />
           <div>
             <h2 className="font-display text-lg font-semibold text-brand-primary">
-              Direct Telephone Enquiries Active
+              Direct Telephone &amp; WhatsApp Enquiries Active
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate-700">
               Our online enquiry form is temporarily paused while our official
-              company email and notification inbox are being configured. To
-              ensure your message reaches us immediately, please call us
-              directly to discuss your requirements.
+              company email inbox and enquiry storage are being finalised. To
+              reach us immediately, please call us or message us on WhatsApp to
+              discuss your requirements.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
                 href={businessConfig.contact.phoneHref}
+                onClick={() =>
+                  trackConversionEvent("phone_click", {
+                    location: "contact_form_paused",
+                    pagePath: "/contact",
+                  })
+                }
                 className="btn-modern inline-flex h-11 items-center gap-2 rounded-sm bg-brand-secondary px-5 text-sm font-medium text-white shadow-xs hover:bg-brand-secondary-hover"
               >
                 <Phone className="size-4" aria-hidden="true" />
                 <span>Call {businessConfig.contact.phoneDisplay}</span>
+              </a>
+              <a
+                href={buildWhatsAppUrl(
+                  "Hello Navkriti AI, I visited your contact page and would like to discuss a project requirement."
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackConversionEvent("whatsapp_click", {
+                    location: "contact_form_paused",
+                    pagePath: "/contact",
+                  })
+                }
+                className="btn-modern inline-flex h-11 items-center gap-2 rounded-sm bg-[#15803d] px-5 text-sm font-medium text-white shadow-xs hover:bg-[#166534]"
+              >
+                <WhatsAppIcon className="size-4 shrink-0" />
+                <span>WhatsApp {businessConfig.contact.whatsappDisplay}</span>
               </a>
             </div>
           </div>
@@ -87,7 +121,9 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
 
         <div className="mt-6 border-t border-border pt-5 text-xs leading-5 text-ink-muted">
           <p>
-            <strong className="text-ink-primary">When you call: </strong>
+            <strong className="text-ink-primary">
+              When you call or message:{" "}
+            </strong>
             Feel free to share a brief overview of your business, industry and
             the challenge or idea you would like to explore. Please avoid
             sharing patient medical records or confidential passwords.

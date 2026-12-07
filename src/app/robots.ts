@@ -3,11 +3,12 @@ import { businessConfig, isPreviewDeployment } from "@/lib/business-config";
 
 export default function robots(): MetadataRoute.Robots {
   if (isPreviewDeployment()) {
+    // Allow crawling on preview deployments so bots can read the HTML noindex directive.
     return {
       rules: [
         {
           userAgent: "*",
-          disallow: "/",
+          allow: "/",
         },
       ],
     };
