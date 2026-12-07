@@ -18,7 +18,7 @@ export function Navbar() {
             <span aria-hidden="true" className="text-slate-300">
               |
             </span>
-            <span>Serving India &amp; International Markets</span>
+            <span>Serving Silvassa, Gujarat, Mumbai, India &amp; International Markets</span>
           </div>
           <div className="flex items-center gap-5">
             <span className="inline-flex items-center gap-1.5">

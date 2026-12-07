@@ -13,6 +13,7 @@ describe("contactSchema", () => {
     phone: "+91 98765 00000",
     industry: INDUSTRY_OPTIONS[0],
     service: SERVICE_INTEREST_OPTIONS[0],
+    location: "Silvassa",
     requirements:
       "We would like to discuss a digital slab catalogue and custom CRM for our stone business.",
     website: "",

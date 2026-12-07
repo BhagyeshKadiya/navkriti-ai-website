@@ -221,8 +221,8 @@ export default function ProductsSolutionsPage() {
               "Yes. For example, a stone business can combine a Digital Product Catalogue, AI Surface Visualizer, AI Stone Finder and Dealer CRM into a single connected platform—rolled out all together or in stages.",
           },
           {
-            question: "How are solution pricing and scope decided?",
-            answer: `Pricing and scope depend on the modules selected, customisation needs and integrations with existing tools. Call us on ${businessConfig.contact.phoneDisplay} to discuss options for your business.`,
+            question: "How is a customisable solution adapted to our business?",
+            answer: `Implementation scope depends on the modules selected, custom workflow adjustments and integrations with your existing tools. Call us on ${businessConfig.contact.phoneDisplay} to discuss how a solution can fit your requirements.`,
           },
         ]}
       />

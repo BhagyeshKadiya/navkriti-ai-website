@@ -1323,7 +1323,7 @@ export const AI_SOLUTIONS_VISUAL_DATA_PAGES: Record<string, SolutionPageData> = 
       },
     ],
     integrationNotes: [
-      "Project scope, data requirements and costs depend on the specific problem statement and existing software landscape.",
+      "Project scope, data requirements and integration steps depend on the specific problem statement and existing software landscape.",
       "We explain every step in plain business language so leadership and operational staff stay aligned.",
     ],
     approachSteps: [

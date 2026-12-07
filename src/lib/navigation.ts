@@ -335,9 +335,9 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: "Company",
     href: "/about",
-    overviewLabel: "About Navkriti AI",
+    overviewLabel: "About Navkriti AI & Regions Served",
     overviewDescription:
-      "Learn about our consultancy-led approach, principles and Silvassa base.",
+      "Learn about our Silvassa base, regional service markets and illustrative use cases.",
     columns: [
       {
         heading: "Company & Work",
@@ -359,6 +359,31 @@ export const NAV_GROUPS: NavGroup[] = [
           },
         ],
       },
+      {
+        heading: "Locations We Serve",
+        items: [
+          {
+            label: "Locations Overview",
+            href: "/locations",
+            description: "Serving Silvassa, Dadra & Nagar Haveli, Gujarat, Mumbai & India.",
+          },
+          {
+            label: "Silvassa & Dadra Nagar Haveli",
+            href: "/locations/silvassa",
+            description: "Our base in Naroli, Silvassa serving local industrial & commercial teams.",
+          },
+          {
+            label: "Gujarat",
+            href: "/locations/gujarat",
+            description: "Vapi, Ahmedabad, Surat, Vadodara, Morbi, Rajkot, Anand & Bharuch.",
+          },
+          {
+            label: "Mumbai",
+            href: "/locations/mumbai",
+            description: "Enterprise AI, real estate CRM, websites & apps across Mumbai & Thane.",
+          },
+        ],
+      },
     ],
   },
 ];
@@ -368,6 +393,8 @@ export const DIRECT_NAV_LINKS: { label: string; href: string }[] = [
   { label: "Insights", href: "/insights" },
   { label: "Contact Us", href: "/contact" },
 ];
+
+export const LOCATION_SLUGS = ["silvassa", "gujarat", "mumbai"] as const;
 
 export const SERVICE_SLUGS = [
   "custom-software-development",
@@ -446,6 +473,8 @@ export const ALL_PUBLIC_ROUTES: string[] = [
   ...INDUSTRY_SLUGS.map((s) => `/industries/${s}`),
   "/ai-consulting",
   ...CONSULTING_SLUGS.map((s) => `/ai-consulting/${s}`),
+  "/locations",
+  ...LOCATION_SLUGS.map((s) => `/locations/${s}`),
   "/work",
   "/about",
   "/insights",

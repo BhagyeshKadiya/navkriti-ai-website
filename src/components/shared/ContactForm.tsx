@@ -38,6 +38,7 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
       phone: "",
       industry: INDUSTRY_OPTIONS[0],
       service: SERVICE_INTEREST_OPTIONS[0],
+      location: "",
       requirements: "",
       website: "",
     },
@@ -310,6 +311,30 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
               </option>
             ))}
           </select>
+        </div>
+        <div className="sm:col-span-2">
+          <label
+            htmlFor="location"
+            className="mb-1.5 block text-sm font-medium text-ink-primary"
+          >
+            Business Location (Optional)
+          </label>
+          <Input
+            id="location"
+            placeholder="e.g. Silvassa, Vapi, Ahmedabad, Mumbai or International"
+            aria-invalid={Boolean(errors.location)}
+            aria-describedby={errors.location ? "location-error" : undefined}
+            {...register("location")}
+          />
+          {errors.location ? (
+            <p
+              id="location-error"
+              role="alert"
+              className="mt-1.5 text-xs text-destructive"
+            >
+              {errors.location.message}
+            </p>
+          ) : null}
         </div>
       </div>
 

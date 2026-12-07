@@ -41,6 +41,10 @@ const FOOTER_INDUSTRIES = [
 const FOOTER_COMPANY = [
   { label: "Products & Solutions", href: "/products-solutions" },
   { label: "AI & Technology Consulting", href: "/ai-consulting" },
+  { label: "Locations We Serve", href: "/locations" },
+  { label: "Silvassa & Dadra Nagar Haveli", href: "/locations/silvassa" },
+  { label: "Gujarat Businesses", href: "/locations/gujarat" },
+  { label: "Mumbai Businesses", href: "/locations/mumbai" },
   { label: "About Us", href: "/about" },
   { label: "Illustrative Use Cases", href: "/work" },
   { label: "Insights", href: "/insights" },
@@ -72,8 +76,10 @@ export function Footer() {
               {businessConfig.tagline}
             </p>
             <p className="mt-3 max-w-sm text-sm leading-6 text-slate-600">
-              Custom software, AI solutions, business automation and technology
-              consulting for businesses across India and international markets.
+              Website design and development, Android and iOS mobile apps, custom
+              business software, AI solutions and technology consulting for
+              businesses across Silvassa, Gujarat, Mumbai, India and
+              international markets.
             </p>
 
             <div className="mt-6 flex flex-col gap-2.5 text-sm text-slate-700">

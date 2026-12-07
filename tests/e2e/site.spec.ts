@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { businessConfig } from "../../src/lib/business-config";
 import { ALL_PUBLIC_ROUTES } from "../../src/lib/navigation";
 
-test.describe("All public routes health, unique metadata & semantics", () => {
+test.describe("All 67 public routes health, unique metadata & semantics", () => {
   for (const route of ALL_PUBLIC_ROUTES) {
     test(`route ${route} returns 200 with Navkriti AI title, one h1, and zero console errors`, async ({
       page,
@@ -128,9 +128,13 @@ test.describe("Verified NAP, click-to-call, Contact compliance, SEO & headers", 
       .map((raw) => JSON.parse(raw) as Record<string, unknown>)
       .find((entry) => entry["@type"] === "Organization");
     expect(orgJson).toBeDefined();
+    expect(orgJson?.["@id"]).toBe(`${businessConfig.siteUrl}/#organization`);
     expect(orgJson?.["name"]).toBe("Navkriti AI");
     expect(orgJson?.["telephone"]).toBe("+919213560608");
     expect(orgJson?.["email"]).toBeUndefined();
+    expect(orgJson?.["areaServed"]).toContain("Silvassa");
+    expect(orgJson?.["areaServed"]).toContain("Gujarat");
+    expect(orgJson?.["areaServed"]).toContain("Mumbai");
 
     const ogRes = await request.get("/opengraph-image");
     expect(ogRes.status()).toBe(200);
@@ -169,6 +173,8 @@ test.describe("Accessibility (axe-core zero serious/critical violations)", () =>
     "/ai-solutions",
     "/products-solutions",
     "/industries",
+    "/locations",
+    "/locations/silvassa",
     "/work",
     "/about",
     "/insights",

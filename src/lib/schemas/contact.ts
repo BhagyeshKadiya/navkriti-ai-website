@@ -66,6 +66,12 @@ export const contactSchema = z.object({
   service: z.enum(SERVICE_INTEREST_OPTIONS, {
     error: "Please select a service or solution of interest.",
   }),
+  location: z
+    .string()
+    .trim()
+    .max(120, "Location must be 120 characters or fewer.")
+    .optional()
+    .default(""),
   requirements: z
     .string()
     .trim()

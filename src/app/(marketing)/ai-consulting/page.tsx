@@ -135,7 +135,7 @@ export default function AiConsultingOverviewPage() {
           <SectionHeader
             eyebrow="Focused Consulting Tracks"
             title="Explore Our Dedicated Consulting Guides"
-            description="Scope, costs and implementation requirements depend on the individual project and existing software landscape."
+            description="Scope and implementation stages depend on the individual project and existing software landscape."
           />
 
           <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -184,9 +184,9 @@ export default function AiConsultingOverviewPage() {
               "It means we never jump straight into building software or forcing AI onto a problem. First we listen to how your business operates, identify the real bottleneck, review existing tools and data, and recommend the simplest practical solution.",
           },
           {
-            question: "Do you guarantee consulting timelines or financial savings?",
+            question: "How does Navkriti AI structure a technology consultation?",
             answer:
-              "No. Every business has different workflows, data readiness and team structures, so scope, costs and outcomes depend on the individual project. We discuss realistic expectations openly before any work begins.",
+              "Every business has different workflows, data readiness and team structures, so scope and next steps depend on the individual project. We begin by listening to your requirements and discussing practical options openly before any development begins.",
           },
           {
             question: "Can we speak with Navkriti AI even if we only have an early idea?",

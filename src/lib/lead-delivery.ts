@@ -7,6 +7,7 @@ export interface LeadPayload {
   phone: string;
   industry: string;
   service: string;
+  location?: string;
   requirements: string;
 }
 
@@ -56,6 +57,7 @@ async function sendViaResend(payload: LeadPayload): Promise<void> {
         `Customer Phone: ${payload.phone}`,
         `Industry: ${payload.industry}`,
         `Service of Interest: ${payload.service}`,
+        ...(payload.location ? [`Business Location: ${payload.location}`] : []),
         `Received: ${payload.receivedAt}`,
         "",
         "Project or Business Requirements:",

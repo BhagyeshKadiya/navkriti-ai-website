@@ -73,6 +73,7 @@ export async function submitConsultationRequest(
       phone: parsed.data.phone,
       industry: parsed.data.industry,
       service: parsed.data.service,
+      location: parsed.data.location || undefined,
       requirements: parsed.data.requirements,
     });
 

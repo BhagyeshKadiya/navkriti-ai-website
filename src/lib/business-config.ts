@@ -22,24 +22,33 @@ export interface BusinessConfig {
     formattedAddress: string;
     googleMapsUrl: string | null;
   };
+  primaryMarkets: readonly string[];
   serviceAreas: readonly string[];
   locationSummary: string;
+  socialLinks: readonly string[];
 }
 
 const configuredSiteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://navkriti-ai-website.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.navkritiai.com"
 ).replace(/\/+$/, "");
 
 const configuredPublicEmail = process.env.NEXT_PUBLIC_COMPANY_EMAIL?.trim();
+
+export function isPreviewDeployment(): boolean {
+  return (
+    process.env.VERCEL_ENV === "preview" ||
+    process.env.NEXT_PUBLIC_VERCEL_ENV === "preview"
+  );
+}
 
 export const businessConfig: BusinessConfig = {
   name: "Navkriti AI",
   brandMeaning: "New Creation",
   tagline: "Innovate. Automate. Transform.",
   category:
-    "Artificial intelligence solutions, custom software development, business automation and technology consulting",
+    "AI solutions, website development, mobile application development, custom software development, business automation and technology consultancy",
   description:
-    "Custom software development, AI solutions, business automation and technology consulting.",
+    "AI solutions, website development, mobile application development, custom software development, business automation and technology consulting.",
   siteUrl: configuredSiteUrl,
   contact: {
     phoneDisplay: "+91 92135 60608",
@@ -61,7 +70,21 @@ export const businessConfig: BusinessConfig = {
     formattedAddress: "Nava Faliya, Naroli, Silvassa, India",
     googleMapsUrl: null,
   },
-  serviceAreas: ["India", "International markets"],
+  primaryMarkets: [
+    "Dadra & Nagar Haveli",
+    "Silvassa",
+    "Gujarat",
+    "Mumbai",
+  ],
+  serviceAreas: [
+    "Dadra & Nagar Haveli",
+    "Silvassa",
+    "Gujarat",
+    "Mumbai",
+    "India",
+    "International markets",
+  ],
   locationSummary:
-    "Based in Naroli, Silvassa, Navkriti AI works with businesses across India and international markets, developing custom software, AI applications and automation solutions around their requirements.",
+    "Based in Naroli, Silvassa, Navkriti AI works with businesses across Dadra & Nagar Haveli, Gujarat, Mumbai, India and international markets.",
+  socialLinks: [],
 };

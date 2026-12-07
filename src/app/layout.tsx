@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { JsonLd } from "@/components/shared/JsonLd";
-import { businessConfig } from "@/lib/business-config";
+import { businessConfig, isPreviewDeployment } from "@/lib/business-config";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -25,38 +25,40 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+const isPreview = isPreviewDeployment();
+
 export const metadata: Metadata = {
   metadataBase: new URL(businessConfig.siteUrl),
   title: {
-    default: "AI Solutions & Custom Software Development | Navkriti AI",
+    default: "AI, Websites, Mobile Apps & Custom Software | Navkriti AI",
     template: "%s | Navkriti AI",
   },
   description:
-    "Navkriti AI develops custom software, web and mobile apps, CRM systems, AI agents and automation solutions for businesses in India and internationally.",
+    "Based in Naroli, Silvassa, Navkriti AI develops custom websites, Android and iOS mobile apps, business software, CRM systems and AI solutions across India and internationally.",
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: businessConfig.siteUrl,
     siteName: businessConfig.name,
-    title: "AI Solutions & Custom Software Development | Navkriti AI",
+    title: "AI, Websites, Mobile Apps & Custom Software | Navkriti AI",
     description:
-      "Navkriti AI develops custom software, web and mobile apps, CRM systems, AI agents and automation solutions for businesses in India and internationally.",
+      "Navkriti AI develops custom websites, mobile apps, business software, CRM systems and AI solutions for businesses in Silvassa, Gujarat, Mumbai, India and internationally.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Solutions & Custom Software Development | Navkriti AI",
+    title: "AI, Websites, Mobile Apps & Custom Software | Navkriti AI",
     description:
-      "Navkriti AI develops custom software, web and mobile apps, CRM systems, AI agents and automation solutions for businesses in India and internationally.",
+      "Navkriti AI develops custom websites, mobile apps, business software, CRM systems and AI solutions for businesses in India and internationally.",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: isPreview
+    ? { index: false, follow: false }
+    : { index: true, follow: true },
 };
 
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${businessConfig.siteUrl}/#organization`,
   name: businessConfig.name,
   slogan: businessConfig.tagline,
   description: businessConfig.description,
@@ -89,14 +91,21 @@ const organizationSchema = {
     },
   ],
   areaServed: businessConfig.serviceAreas,
+  ...(businessConfig.socialLinks.length > 0
+    ? { sameAs: businessConfig.socialLinks }
+    : {}),
 };
 
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${businessConfig.siteUrl}/#website`,
   name: businessConfig.name,
   url: businessConfig.siteUrl,
   description: businessConfig.description,
+  publisher: {
+    "@id": `${businessConfig.siteUrl}/#organization`,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

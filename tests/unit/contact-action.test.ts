@@ -20,6 +20,7 @@ const validInput = {
   phone: "+91 90000 11111",
   industry: INDUSTRY_OPTIONS[0],
   service: SERVICE_INTEREST_OPTIONS[8],
+  location: "Vapi, Gujarat",
   requirements:
     "Looking to explore an AI surface visualizer and slab catalogue for our showroom.",
   website: "",
