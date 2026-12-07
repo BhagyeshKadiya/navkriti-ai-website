@@ -1,0 +1,144 @@
+[
+  {
+    "route": "/",
+    "perf": 95,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "lcp": "1.6 s",
+    "cls": "0",
+    "tbt": "220 ms",
+    "failedAudits": [
+      "total-blocking-time(87)",
+      "max-potential-fid(56)",
+      "interactive(86)",
+      "unused-javascript(50)",
+      "legacy-javascript-insight(50)",
+      "network-dependency-tree-insight(0)"
+    ]
+  },
+  {
+    "route": "/services",
+    "perf": 99,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "lcp": "0.9 s",
+    "cls": "0",
+    "tbt": "110 ms",
+    "failedAudits": [
+      "max-potential-fid(44)",
+      "interactive(88)",
+      "mainthread-work-breakdown(0)",
+      "bootup-time(0)",
+      "unused-javascript(50)",
+      "legacy-javascript-insight(50)"
+    ]
+  },
+  {
+    "route": "/ai-solutions",
+    "perf": 99,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "lcp": "0.9 s",
+    "cls": "0",
+    "tbt": "110 ms",
+    "failedAudits": [
+      "max-potential-fid(56)",
+      "interactive(88)",
+      "unused-javascript(50)",
+      "legacy-javascript-insight(50)",
+      "network-dependency-tree-insight(0)",
+      "render-blocking-insight(0)"
+    ]
+  },
+  {
+    "route": "/work",
+    "perf": 99,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "lcp": "0.9 s",
+    "cls": "0",
+    "tbt": "130 ms",
+    "failedAudits": [
+      "max-potential-fid(56)",
+      "unused-javascript(50)",
+      "legacy-javascript-insight(50)",
+      "network-dependency-tree-insight(0)",
+      "render-blocking-insight(0)"
+    ]
+  },
+  {
+    "route": "/contact",
+    "perf": 98,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "lcp": "0.8 s",
+    "cls": "0",
+    "tbt": "180 ms",
+    "failedAudits": [
+      "max-potential-fid(57)",
+      "unused-javascript(50)",
+      "legacy-javascript-insight(50)",
+      "network-dependency-tree-insight(0)",
+      "render-blocking-insight(0)"
+    ]
+  },
+  {
+    "route": "/services/web-application-development",
+    "perf": 99,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "lcp": "0.9 s",
+    "cls": "0",
+    "tbt": "110 ms",
+    "failedAudits": [
+      "max-potential-fid(43)",
+      "interactive(88)",
+      "unused-javascript(50)",
+      "legacy-javascript-insight(50)",
+      "network-dependency-tree-insight(0)",
+      "render-blocking-insight(0)"
+    ]
+  },
+  {
+    "route": "/industries/marble-stone-tiles",
+    "perf": 99,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "lcp": "0.9 s",
+    "cls": "0",
+    "tbt": "110 ms",
+    "failedAudits": [
+      "max-potential-fid(42)",
+      "interactive(88)",
+      "unused-javascript(50)",
+      "legacy-javascript-insight(50)",
+      "network-dependency-tree-insight(0)",
+      "render-blocking-insight(0)"
+    ]
+  },
+  {
+    "route": "/ai-consulting/ai-readiness-assessment",
+    "perf": 98,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "lcp": "0.9 s",
+    "cls": "0",
+    "tbt": "150 ms",
+    "failedAudits": [
+      "max-potential-fid(37)",
+      "interactive(88)",
+      "unused-javascript(50)",
+      "legacy-javascript-insight(50)",
+      "network-dependency-tree-insight(0)",
+      "render-blocking-insight(50)"
+    ]
+  }
+]

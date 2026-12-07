@@ -1,0 +1,117 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ChevronDown, Menu } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { DIRECT_NAV_LINKS, NAV_GROUPS } from "@/lib/navigation";
+
+export function MobileNav() {
+  const [open, setOpen] = useState(false);
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
+
+  return (
+    <div className="lg:hidden">
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetTrigger
+          render={
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label="Open navigation menu"
+            />
+          }
+        >
+          <Menu className="size-5" aria-hidden="true" />
+        </SheetTrigger>
+        <SheetContent
+          side="right"
+          className="w-full max-w-sm overflow-y-auto bg-surface-white p-0"
+        >
+          <SheetHeader className="border-b border-border px-6 py-5 text-left">
+            <SheetTitle className="sr-only">Navkriti AI Navigation</SheetTitle>
+            <Image
+              src="/images/navkriti-logo.png"
+              alt="Navkriti AI"
+              width={801}
+              height={198}
+              sizes="136px"
+              className="h-7 w-auto"
+            />
+          </SheetHeader>
+          <nav aria-label="Mobile navigation" className="flex flex-col p-6">
+            <div className="flex flex-col divide-y divide-border">
+              {NAV_GROUPS.map((group) => {
+                const isExpanded = expandedGroup === group.label;
+                return (
+                  <div key={group.label} className="py-3">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedGroup(isExpanded ? null : group.label)
+                      }
+                      aria-expanded={isExpanded}
+                      className="flex w-full items-center justify-between py-1 text-left text-sm font-medium text-ink-primary"
+                    >
+                      <span>{group.label}</span>
+                      <ChevronDown
+                        className={`size-4 text-ink-muted transition-transform ${
+                          isExpanded ? "rotate-180" : ""
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    {isExpanded ? (
+                      <ul className="mt-2 flex flex-col gap-1 pl-3">
+                        {group.items.map((item) => (
+                          <li key={item.href}>
+                            <Link
+                              href={item.href}
+                              onClick={() => setOpen(false)}
+                              className="block rounded-sm px-2.5 py-2 text-sm text-ink-muted transition-colors hover:bg-surface-light hover:text-brand-primary"
+                            >
+                              {item.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+                );
+              })}
+
+              {DIRECT_NAV_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="py-3.5 text-sm font-medium text-ink-primary transition-colors hover:text-brand-primary"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+
+            <div className="mt-6 flex flex-col gap-3 border-t border-border pt-6">
+              <Link
+                href="/contact"
+                onClick={() => setOpen(false)}
+                className="inline-flex h-11 items-center justify-center rounded-sm bg-brand-secondary px-5 text-sm font-medium text-white transition-colors hover:bg-brand-secondary-hover"
+              >
+                Book AI Consultation
+              </Link>
+            </div>
+          </nav>
+        </SheetContent>
+      </Sheet>
+    </div>
+  );
+}

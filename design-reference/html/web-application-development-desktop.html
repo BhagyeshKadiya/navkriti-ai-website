@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Web Application Development | Navkriti AI</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "inverse-surface": "#213145",
+            "on-tertiary-container": "#8188a0",
+            "on-error": "#ffffff",
+            "surface-container-high": "#dce9ff",
+            "on-error-container": "#93000a",
+            "surface-dim": "#cbdbf5",
+            "on-tertiary-fixed": "#131b2e",
+            "primary": "#070235",
+            "secondary-fixed": "#ffdbca",
+            "surface-container-highest": "#d3e4fe",
+            "surface-container": "#e5eeff",
+            "background": "#f8f9ff",
+            "tertiary-fixed": "#dae2fd",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#783200",
+            "inverse-on-surface": "#eaf1ff",
+            "primary-container": "#1e1b4b",
+            "on-surface": "#0b1c30",
+            "on-tertiary": "#ffffff",
+            "surface-variant": "#d3e4fe",
+            "on-surface-variant": "#47464f",
+            "error-container": "#ffdad6",
+            "tertiary-container": "#192135",
+            "on-secondary-fixed": "#341100",
+            "on-primary-fixed-variant": "#444173",
+            "surface-bright": "#f8f9ff",
+            "inverse-primary": "#c4c1fb",
+            "on-tertiary-fixed-variant": "#3f465c",
+            "on-background": "#0b1c30",
+            "outline-variant": "#c8c5d0",
+            "surface-container-low": "#eff4ff",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#ffb690",
+            "tertiary-fixed-dim": "#bec6e0",
+            "primary-fixed": "#e3dfff",
+            "secondary-container": "#fd761a",
+            "surface-tint": "#5b598c",
+            "surface": "#f8f9ff",
+            "tertiary": "#030a1d",
+            "primary-fixed-dim": "#c4c1fb",
+            "on-primary-container": "#8683ba",
+            "secondary": "#9d4300",
+            "on-primary-fixed": "#181445",
+            "outline": "#787680",
+            "on-secondary-container": "#5c2400"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "label-mono": ["Geist Mono"]
+          },
+          "fontSize": {
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-mono": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-primary">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 lg:px-8 py-4">
+<a class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary font-bold tracking-tight flex items-center gap-2" href="/">
+<span>Navkriti AI</span>
+</a>
+<nav aria-label="Main Navigation" class="hidden md:flex items-center gap-6">
+<a class="text-label-lg font-label-lg text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pb-1 transition-colors duration-200" href="/services">Services</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container px-2 py-1 rounded-lg transition-colors duration-200" href="/ai-consulting">AI Consulting</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container px-2 py-1 rounded-lg transition-colors duration-200" href="/ai-solutions">AI Solutions</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container px-2 py-1 rounded-lg transition-colors duration-200" href="/industries">Industries</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container px-2 py-1 rounded-lg transition-colors duration-200" href="/our-work">Our Work</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container px-2 py-1 rounded-lg transition-colors duration-200" href="/insights">Insights</a>
+</nav>
+<div class="flex items-center gap-3">
+<a class="hidden sm:inline-flex items-center justify-center bg-primary-container text-on-primary text-label-lg font-label-lg px-4 py-2.5 rounded-lg hover:bg-tertiary transition-colors duration-200" href="#consultation">
+          Book a Consultation
+        </a>
+<button aria-label="Toggle Menu" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Navigation Drawer -->
+<div class="hidden md:hidden bg-surface-container-lowest border-t border-outline-variant px-6 py-4 space-y-2" id="mobile-menu">
+<a class="block text-label-lg font-label-lg text-primary bg-surface-container-low px-3 py-2 rounded-lg" href="/services">Services</a>
+<a class="block text-label-lg font-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low px-3 py-2 rounded-lg" href="/ai-consulting">AI Consulting</a>
+<a class="block text-label-lg font-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low px-3 py-2 rounded-lg" href="/ai-solutions">AI Solutions</a>
+<a class="block text-label-lg font-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low px-3 py-2 rounded-lg" href="/industries">Industries</a>
+<a class="block text-label-lg font-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low px-3 py-2 rounded-lg" href="/our-work">Our Work</a>
+<a class="block text-label-lg font-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low px-3 py-2 rounded-lg" href="/insights">Insights</a>
+<div class="pt-2">
+<a class="block text-center bg-primary-container text-on-primary text-label-lg font-label-lg px-4 py-2.5 rounded-lg" href="#consultation">Book a Consultation</a>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="bg-surface pt-10 pb-16 lg:pt-14 lg:pb-24 border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<!-- Breadcrumbs -->
+<nav aria-label="Breadcrumb" class="mb-6">
+<ol class="flex items-center gap-2 font-label-mono text-label-mono text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="/">Home</a></li>
+<li aria-hidden="true">/</li>
+<li><a class="hover:text-primary transition-colors" href="/services">Services</a></li>
+<li aria-hidden="true">/</li>
+<li aria-current="page" class="text-primary font-semibold">Web Application Development</li>
+</ol>
+</nav>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<div class="lg:col-span-9">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-primary-fixed text-primary font-label-mono text-label-mono mb-6">
+<span>ENGINEERING SERVICES • FULL-STACK WEB</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary mb-6">
+              Custom Web Application Development Built for Scale and Speed.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mb-8">
+              We engineer high-performance Next.js web applications, SaaS platforms, business dashboards, customer portals, and internal operational tools tailored to your exact workflows.
+            </p>
+<div class="flex flex-wrap items-center gap-4">
+<a class="inline-flex items-center gap-2 bg-secondary-container text-on-primary font-label-lg text-label-lg px-5 py-3 rounded-lg hover:bg-secondary transition-colors duration-200" href="#consultation">
+<span>Discuss Your Web Application</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-2 bg-surface-container-lowest border border-outline-variant text-on-surface font-label-lg text-label-lg px-5 py-3 rounded-lg hover:bg-surface-container-low hover:border-primary transition-colors duration-200" href="#architecture">
+<span>Explore Architecture</span>
+</a>
+</div>
+</div>
+<!-- Architectural Metric Column -->
+<div class="lg:col-span-3 grid grid-cols-2 lg:grid-cols-1 gap-4 pt-2">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5">
+<div class="font-label-mono text-label-mono text-on-surface-variant mb-1">CORE WEB VITALS</div>
+<div class="font-headline-md text-headline-md text-primary">99.9%</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Sub-100ms TTFB edge delivery</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5">
+<div class="font-label-mono text-label-mono text-on-surface-variant mb-1">SECURITY &amp; RBAC</div>
+<div class="font-headline-md text-headline-md text-primary">SOC2-Ready</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Multi-tenant isolation &amp; audit logs</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 1. Realistic Product Interface Showcase -->
+<section class="bg-surface-container-low py-16 lg:py-24 border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<span class="font-label-mono text-label-mono text-secondary uppercase tracking-wider">INTERFACE ARCHITECTURE</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary mt-2">
+              Enterprise-Grade Control Planes, Engineered for Clarity
+            </h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+            Every application is built with strict role-based access, real-time telemetry, and deterministic state management.
+          </p>
+</div>
+<!-- Product UI Preview Frame -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-full overflow-hidden shadow-sm">
+<!-- Window Chrome -->
+<div class="bg-surface-container-low border-b border-outline-variant px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+</div>
+<div class="hidden sm:flex items-center gap-2 bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-1 font-label-mono text-label-mono text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-primary">lock</span>
+<span>app.navkriti-ops.io/tenant/acme-global/overview</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-secondary-fixed text-on-secondary-fixed-variant font-label-mono text-label-mono">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                PROD • US-EAST-1
+              </span>
+<span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary-fixed text-primary font-label-mono text-label-mono">
+                ROLE: ORG_ADMIN
+              </span>
+</div>
+</div>
+<!-- Dashboard Body -->
+<div class="grid grid-cols-1 lg:grid-cols-12">
+<!-- Sidebar -->
+<aside class="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-outline-variant bg-surface p-5 space-y-6">
+<div>
+<div class="font-label-mono text-label-mono text-on-surface-variant mb-2">ACTIVE TENANT</div>
+<div class="flex items-center justify-between bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-label-mono text-label-mono">AC</span>
+<span class="font-label-lg text-label-lg text-primary">Acme Global</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">unfold_more</span>
+</div>
+</div>
+<div class="space-y-1">
+<div class="font-label-mono text-label-mono text-on-surface-variant px-2 mb-2">CONTROL PLANE</div>
+<div class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-primary-fixed text-primary font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-[18px]">monitoring</span>
+<span>Operations Overview</span>
+</div>
+<div class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-[18px]">account_tree</span>
+<span>Workflow Queues</span>
+</div>
+<div class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+<span>RBAC &amp; Policies</span>
+</div>
+<div class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-[18px]">api</span>
+<span>API Gateway &amp; Health</span>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<div class="lg:col-span-9 p-6 space-y-6 bg-surface-container-lowest">
+<!-- Top KPI Row -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="border border-outline-variant rounded-xl p-4 bg-surface">
+<div class="flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-on-surface-variant">ACTIVE WORKFLOWS</span>
+<span class="font-label-mono text-label-mono text-secondary">+14.2%</span>
+</div>
+<div class="font-headline-md text-headline-md text-primary mt-2">1,428</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Across 18 tenant workspaces</div>
+</div>
+<div class="border border-outline-variant rounded-xl p-4 bg-surface">
+<div class="flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-on-surface-variant">API P95 LATENCY</span>
+<span class="font-label-mono text-label-mono text-primary">OPTIMAL</span>
+</div>
+<div class="font-headline-md text-headline-md text-primary mt-2">42 ms</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">99.98% uptime last 30 days</div>
+</div>
+<div class="border border-outline-variant rounded-xl p-4 bg-surface">
+<div class="flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-on-surface-variant">RBAC ENFORCEMENT</span>
+<span class="font-label-mono text-label-mono text-primary">STRICT</span>
+</div>
+<div class="font-headline-md text-headline-md text-primary mt-2">4 Roles</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Row-level security active</div>
+</div>
+</div>
+<!-- Middle Split: Workflow Queue & API Health -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+<div class="md:col-span-7 border border-outline-variant rounded-xl p-4">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-lg text-label-lg text-primary font-semibold">Live Workflow Queue</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant">REAL-TIME STREAM</span>
+</div>
+<div class="divide-y divide-outline-variant">
+<div class="py-2.5 flex items-center justify-between">
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Invoice Reconciliation #8841</div>
+<div class="font-label-mono text-label-mono text-on-surface-variant">TENANT: ACME_EU • WORKER_04</div>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-primary-fixed text-primary font-label-mono text-label-mono">COMPLETED</span>
+</div>
+<div class="py-2.5 flex items-center justify-between">
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Partner Portal Sync #8842</div>
+<div class="font-label-mono text-label-mono text-on-surface-variant">TENANT: ACME_US • WORKER_02</div>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-secondary-fixed text-on-secondary-fixed-variant font-label-mono text-label-mono">PROCESSING</span>
+</div>
+<div class="py-2.5 flex items-center justify-between">
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">RBAC Policy Audit #8843</div>
+<div class="font-label-mono text-label-mono text-on-surface-variant">TENANT: GLOBAL • SYSTEM</div>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant font-label-mono text-label-mono">QUEUED</span>
+</div>
+</div>
+</div>
+<div class="md:col-span-5 border border-outline-variant rounded-xl p-4 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-lg text-label-lg text-primary font-semibold">API Gateway Health</span>
+<span class="font-label-mono text-label-mono text-secondary">200 OK</span>
+</div>
+<div class="space-y-3">
+<div>
+<div class="flex justify-between font-label-mono text-label-mono mb-1">
+<span class="text-on-surface-variant">/api/v2/tenants</span>
+<span class="text-primary">28ms</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-11/12"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-mono text-label-mono mb-1">
+<span class="text-on-surface-variant">/api/v2/analytics</span>
+<span class="text-primary">45ms</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container w-4/5"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-mono text-label-mono mb-1">
+<span class="text-on-surface-variant">/graphql</span>
+<span class="text-primary">34ms</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-5/6"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant flex items-center justify-between font-label-mono text-label-mono text-on-surface-variant">
+<span>AUTH: CLERK + RLS</span>
+<span>DB: POSTGRES 16</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Core Web Capabilities Grid -->
+<section class="bg-surface py-16 lg:py-24 border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="max-w-2xl mb-12">
+<span class="font-label-mono text-label-mono text-secondary uppercase tracking-wider">CORE CAPABILITIES</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary mt-2">
+            Full-Stack Web Systems Tailored to Complex Operations
+          </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 hover:border-primary transition-colors duration-200">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center mb-5">
+<span class="material-symbols-outlined">layers</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Next.js Full-Stack Development</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Server-rendered, edge-cached applications using Next.js App Router, React Server Components, and type-safe APIs for instant load times.
+            </p>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 hover:border-primary transition-colors duration-200">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center mb-5">
+<span class="material-symbols-outlined">domain</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Multi-Tenant SaaS Platforms</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Scalable B2B SaaS architectures featuring tenant isolation, custom domains, subscription billing, and granular organization management.
+            </p>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 hover:border-primary transition-colors duration-200">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center mb-5">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Executive &amp; Operational Dashboards</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              High-density data visualization interfaces that consolidate live telemetry, financial KPIs, and operational bottlenecks into actionable views.
+            </p>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 hover:border-primary transition-colors duration-200">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center mb-5">
+<span class="material-symbols-outlined">hub</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Customer &amp; Partner Portals</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Self-service external portals for onboarding, document exchange, order tracking, and support—integrated directly with your core ERP/CRM.
+            </p>
+</div>
+<!-- Card 5 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 hover:border-primary transition-colors duration-200">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center mb-5">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Admin &amp; Role-Based Consoles</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Internal back-office tools with strict RBAC, approval workflows, audit trails, and bulk data operations designed for zero-error execution.
+            </p>
+</div>
+<!-- Card 6 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 hover:border-primary transition-colors duration-200">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center mb-5">
+<span class="material-symbols-outlined">upgrade</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Legacy Web Modernization</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Incremental, zero-downtime migration of monolithic legacy portals to modern React, TypeScript, and cloud-native database architectures.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Technology Stack & Architecture -->
+<section class="bg-surface-container-low py-16 lg:py-24 border-b border-outline-variant" id="architecture">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<div class="lg:col-span-5">
+<span class="font-label-mono text-label-mono text-secondary uppercase tracking-wider">TECHNOLOGY STACK</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary mt-2 mb-4">
+              A Proven, Type-Safe Architecture
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+              We standardize on battle-tested, enterprise-ready technologies that maximize developer velocity, long-term maintainability, and runtime performance.
+            </p>
+<div class="border border-outline-variant rounded-xl p-5 bg-surface-container-lowest">
+<div class="font-label-mono text-label-mono text-primary mb-2">ARCHITECTURAL GUARANTEES</div>
+<ul class="space-y-2 font-body-sm text-body-sm text-on-surface-variant">
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+<span>End-to-end TypeScript safety from DB schema to UI</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+<span>Automated CI/CD with preview environments per PR</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+<span>Row-level security and encrypted data at rest</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="font-label-mono text-label-mono text-on-surface-variant mb-3">01 / FRONTEND &amp; UI</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 rounded-lg bg-primary-fixed text-primary font-label-mono text-label-mono">Next.js App Router</span>
+<span class="px-3 py-1.5 rounded-lg bg-primary-fixed text-primary font-label-mono text-label-mono">React</span>
+<span class="px-3 py-1.5 rounded-lg bg-primary-fixed text-primary font-label-mono text-label-mono">TypeScript</span>
+<span class="px-3 py-1.5 rounded-lg bg-primary-fixed text-primary font-label-mono text-label-mono">Tailwind CSS</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="font-label-mono text-label-mono text-on-surface-variant mb-3">02 / DATA &amp; PERSISTENCE</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 rounded-lg bg-primary-fixed text-primary font-label-mono text-label-mono">PostgreSQL</span>
+<span class="px-3 py-1.5 rounded-lg bg-primary-fixed text-primary font-label-mono text-label-mono">Supabase</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-3">
+                Relational integrity, real-time subscriptions, and automated backups.
+              </p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="font-label-mono text-label-mono text-on-surface-variant mb-3">03 / AUTH &amp; SECURITY</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 rounded-lg bg-secondary-fixed text-on-secondary-fixed-variant font-label-mono text-label-mono">Clerk Auth</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-3">
+                Enterprise SSO, MFA, organization switching, and fine-grained RBAC.
+              </p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="font-label-mono text-label-mono text-on-surface-variant mb-3">04 / APIs &amp; INTEGRATION</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 rounded-lg bg-primary-fixed text-primary font-label-mono text-label-mono">REST &amp; GraphQL APIs</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-3">
+                Typed contracts, webhook pipelines, and third-party ERP/CRM connectors.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Development Approach & FAQs -->
+<section class="bg-surface py-16 lg:py-24">
+<div class="max-w-7xl mx-auto px-6 lg:px-8 space-y-20">
+<!-- Development Approach -->
+<div>
+<div class="max-w-2xl mb-12">
+<span class="font-label-mono text-label-mono text-secondary uppercase tracking-wider">DELIVERY METHODOLOGY</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary mt-2">
+              Disciplined Engineering From Discovery to Production
+            </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="font-label-mono text-label-mono text-secondary mb-3">01 / DISCOVERY</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Discovery</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                We map business workflows, data models, security requirements, and integration boundaries before writing a single line of code.
+              </p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="font-label-mono text-label-mono text-secondary mb-3">02 / PROTOTYPING</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">UI/UX Prototyping</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                High-fidelity interactive wireframes and design systems validated with your stakeholders to eliminate ambiguity early.
+              </p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="font-label-mono text-label-mono text-secondary mb-3">03 / ENGINEERING</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Iterative Engineering</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Two-week sprints delivering production-ready features to staging environments with full TypeScript coverage and code reviews.
+              </p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="font-label-mono text-label-mono text-secondary mb-3">04 / DEPLOYMENT</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">QA &amp; Deployment</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Automated end-to-end testing, load benchmarking, security hardening, and zero-downtime production rollouts.
+              </p>
+</div>
+</div>
+</div>
+<!-- FAQs -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-8 border-t border-outline-variant">
+<div class="lg:col-span-4">
+<span class="font-label-mono text-label-mono text-secondary uppercase tracking-wider">FREQUENTLY ASKED</span>
+<h2 class="font-headline-md text-headline-md text-primary mt-2 mb-3">
+              Technical &amp; Delivery FAQs
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Clear answers on how we architect, secure, and deliver custom web applications.
+            </p>
+</div>
+<div class="lg:col-span-8 divide-y divide-outline-variant border-t border-b border-outline-variant">
+<div class="faq-item py-5">
+<button class="faq-trigger w-full flex items-center justify-between text-left gap-4" type="button">
+<span class="font-headline-sm text-headline-sm text-primary">How do you handle multi-tenant data isolation?</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200">expand_more</span>
+</button>
+<div class="faq-content hidden pt-3 font-body-md text-body-md text-on-surface-variant">
+                We enforce tenant isolation at both the application layer and the PostgreSQL database layer using Row-Level Security (RLS) policies, ensuring zero cross-tenant data leakage even under complex query patterns.
+              </div>
+</div>
+<div class="faq-item py-5">
+<button class="faq-trigger w-full flex items-center justify-between text-left gap-4" type="button">
+<span class="font-headline-sm text-headline-sm text-primary">Can you integrate with our existing ERP, CRM, or legacy APIs?</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200">expand_more</span>
+</button>
+<div class="faq-content hidden pt-3 font-body-md text-body-md text-on-surface-variant">
+                Yes. We build resilient REST and GraphQL integration layers with retry queues, webhook verification, and schema validation to connect seamlessly with Salesforce, SAP, NetSuite, or internal microservices.
+              </div>
+</div>
+<div class="faq-item py-5">
+<button class="faq-trigger w-full flex items-center justify-between text-left gap-4" type="button">
+<span class="font-headline-sm text-headline-sm text-primary">Who owns the source code and intellectual property?</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200">expand_more</span>
+</button>
+<div class="faq-content hidden pt-3 font-body-md text-body-md text-on-surface-variant">
+                You retain 100% ownership of all source code, architecture documentation, and intellectual property from day one. Everything is committed directly to your organization's repositories.
+              </div>
+</div>
+<div class="faq-item py-5">
+<button class="faq-trigger w-full flex items-center justify-between text-left gap-4" type="button">
+<span class="font-headline-sm text-headline-sm text-primary">What is the typical timeline for an MVP or v1.0 launch?</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200">expand_more</span>
+</button>
+<div class="faq-content hidden pt-3 font-body-md text-body-md text-on-surface-variant">
+                Focused internal tools and customer portals typically launch in 6–10 weeks, while full multi-tenant SaaS platforms with complex integrations range from 10–16 weeks.
+              </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Deep Indigo Final CTA Section -->
+<section class="bg-primary-container text-on-primary py-16 lg:py-24" id="consultation">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="max-w-3xl">
+<span class="font-label-mono text-label-mono text-secondary-fixed uppercase tracking-wider">START YOUR PROJECT</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-primary mt-3 mb-4">
+            Ready to Engineer Your Custom Web Application?
+          </h2>
+<p class="font-body-lg text-body-lg text-inverse-primary mb-8">
+            Partner with our senior engineering team to architect, build, and scale your next mission-critical web platform.
+          </p>
+<div class="flex flex-wrap items-center gap-4">
+<a class="inline-flex items-center gap-2 bg-secondary-container text-on-primary font-label-lg text-label-lg px-6 py-3.5 rounded-lg hover:bg-secondary transition-colors duration-200" href="/contact">
+<span>Discuss Your Web Application</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-2 border border-on-primary-container text-on-primary font-label-lg text-label-lg px-6 py-3.5 rounded-lg hover:bg-tertiary-container transition-colors duration-200" href="/our-work">
+<span>View Case Studies</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low dark:bg-tertiary border-t border-outline-variant dark:border-outline">
+<div class="w-full max-w-7xl mx-auto px-6 lg:px-8 py-12">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-8 border-b border-outline-variant">
+<div>
+<a class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary font-bold tracking-tight" href="/">
+            Navkriti AI
+          </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 max-w-sm">
+            Global AI consulting, custom technology engineering, and enterprise digital transformation.
+          </p>
+</div>
+<nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-x-6 gap-y-3">
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/ai-consulting">AI Consulting</a>
+<a class="text-label-lg font-label-lg text-primary dark:text-inverse-primary transition-colors duration-200" href="/services">Engineering Services</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/ai-solutions">AI Solutions</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/industries">Industries</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/company">Company &amp; Resources</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/privacy-policy">Privacy Policy</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/terms">Terms</a>
+</nav>
+</div>
+<div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+<p class="text-body-sm font-body-sm text-on-surface-variant">© 2025 Navkriti AI. All rights reserved.</p>
+<span class="font-label-mono text-label-mono text-on-surface-variant">SWISS-ENGINEERED ENTERPRISE SYSTEMS</span>
+</div>
+</div>
+</footer>
+<script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const content = item.querySelector('.faq-content');
+        const icon = trigger.querySelector('.material-symbols-outlined');
+        const isHidden = content.classList.contains('hidden');
+
+        content.classList.toggle('hidden');
+        icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+    });
+  </script>
+</body></html>

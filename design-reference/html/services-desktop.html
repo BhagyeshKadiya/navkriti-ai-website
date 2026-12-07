@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Services Overview | Navkriti AI</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error": "#ffffff",
+            "on-primary-container": "#8683ba",
+            "primary-container": "#1e1b4b",
+            "on-secondary-container": "#5c2400",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "surface-bright": "#f8f9ff",
+            "surface-container-low": "#eff4ff",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed-variant": "#783200",
+            "on-primary-fixed": "#181445",
+            "on-surface-variant": "#47464f",
+            "surface-container": "#e5eeff",
+            "on-tertiary-container": "#8188a0",
+            "secondary-fixed": "#ffdbca",
+            "background": "#f8f9ff",
+            "tertiary-fixed": "#dae2fd",
+            "surface-container-highest": "#d3e4fe",
+            "error-container": "#ffdad6",
+            "primary": "#070235",
+            "outline-variant": "#c8c5d0",
+            "inverse-surface": "#213145",
+            "on-surface": "#0b1c30",
+            "surface": "#f8f9ff",
+            "on-tertiary-fixed-variant": "#3f465c",
+            "secondary-container": "#fd761a",
+            "surface-container-high": "#dce9ff",
+            "outline": "#787680",
+            "secondary": "#9d4300",
+            "tertiary-fixed-dim": "#bec6e0",
+            "primary-fixed": "#e3dfff",
+            "tertiary": "#030a1d",
+            "on-tertiary-fixed": "#131b2e",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-tint": "#5b598c",
+            "inverse-primary": "#c4c1fb",
+            "on-background": "#0b1c30",
+            "secondary-fixed-dim": "#ffb690",
+            "error": "#ba1a1a",
+            "primary-fixed-dim": "#c4c1fb",
+            "on-secondary-fixed": "#341100",
+            "surface-dim": "#cbdbf5",
+            "on-primary-fixed-variant": "#444173",
+            "surface-variant": "#d3e4fe",
+            "tertiary-container": "#192135",
+            "surface-container-lowest": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "gutter": "1.5rem",
+            "margin": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-mono": ["Geist Mono"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-mono": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 lg:px-8 py-4">
+<a class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary tracking-tight font-bold" href="/">
+        Navkriti AI
+      </a>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-label-lg font-label-lg text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pb-1 transition-colors duration-200" href="/services">Services</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container px-2 py-1 rounded-lg transition-colors duration-200" href="/ai-consulting">AI Consulting</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container px-2 py-1 rounded-lg transition-colors duration-200" href="/ai-solutions">AI Solutions</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container px-2 py-1 rounded-lg transition-colors duration-200" href="/industries">Industries</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container px-2 py-1 rounded-lg transition-colors duration-200" href="/our-work">Our Work</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container px-2 py-1 rounded-lg transition-colors duration-200" href="/insights">Insights</a>
+</nav>
+<div class="flex items-center gap-3">
+<a class="hidden sm:inline-flex items-center justify-center bg-primary-container text-on-primary hover:bg-tertiary text-label-lg font-label-lg px-5 py-2.5 rounded-lg transition-colors duration-200" href="#consultation">
+          Book a Consultation
+        </a>
+<button aria-label="Toggle Menu" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Navigation Drawer -->
+<div class="hidden md:hidden border-t border-outline-variant bg-surface px-6 py-4 space-y-2" id="mobile-menu">
+<a class="block text-label-lg font-label-lg text-primary font-semibold py-2" href="/services">Services</a>
+<a class="block text-label-lg font-label-lg text-on-surface-variant hover:text-primary py-2" href="/ai-consulting">AI Consulting</a>
+<a class="block text-label-lg font-label-lg text-on-surface-variant hover:text-primary py-2" href="/ai-solutions">AI Solutions</a>
+<a class="block text-label-lg font-label-lg text-on-surface-variant hover:text-primary py-2" href="/industries">Industries</a>
+<a class="block text-label-lg font-label-lg text-on-surface-variant hover:text-primary py-2" href="/our-work">Our Work</a>
+<a class="block text-label-lg font-label-lg text-on-surface-variant hover:text-primary py-2" href="/insights">Insights</a>
+<div class="pt-3 border-t border-outline-variant">
+<a class="block text-center bg-primary-container text-on-primary text-label-lg font-label-lg px-5 py-2.5 rounded-lg" href="#consultation">
+          Book a Consultation
+        </a>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="bg-surface-container-lowest border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-6 lg:px-8 pt-10 pb-16 lg:pt-14 lg:pb-24">
+<!-- Breadcrumbs -->
+<nav aria-label="Breadcrumb" class="mb-8">
+<ol class="flex items-center gap-2 font-label-mono text-label-mono text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="/">Home</a></li>
+<li>/</li>
+<li aria-current="page" class="text-primary font-medium">Services</li>
+</ol>
+</nav>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<div class="lg:col-span-9">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-primary-fixed text-on-primary-fixed font-label-mono text-label-mono mb-6">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+              END-TO-END TECHNOLOGY ENGINEERING
+            </div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary mb-6">
+              Engineering Intelligent Systems Built for Real Business Operations.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mb-10">
+              From custom web and mobile applications to AI agents, workflow automation, and search-optimized platforms, we design and build scalable technology tailored to your business.
+            </p>
+<div class="flex flex-wrap items-center gap-4">
+<a class="inline-flex items-center justify-center gap-2 bg-secondary-container text-on-primary hover:bg-secondary text-label-lg font-label-lg px-6 py-3.5 rounded-lg transition-colors duration-200" href="#consultation">
+                Discuss Your Project
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="inline-flex items-center justify-center gap-2 bg-transparent border border-outline-variant text-on-surface hover:bg-surface-container-low hover:border-primary-container text-label-lg font-label-lg px-6 py-3.5 rounded-lg transition-colors duration-200" href="#core-services">
+                Explore Custom Solutions
+              </a>
+</div>
+</div>
+<!-- Architectural Metric / Summary Column -->
+<div class="lg:col-span-3 border border-outline-variant rounded-xl bg-surface p-6 space-y-6">
+<div>
+<span class="font-label-mono text-label-mono text-on-surface-variant block mb-1">DELIVERY MODEL</span>
+<p class="font-headline-sm text-headline-sm text-primary">Full-Lifecycle</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Architecture, engineering, AI integration &amp; production support.</p>
+</div>
+<div class="border-t border-outline-variant pt-4">
+<span class="font-label-mono text-label-mono text-on-surface-variant block mb-1">CORE CAPABILITIES</span>
+<p class="font-headline-sm text-headline-sm text-primary">11 Practice Areas</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Modular engagements or end-to-end digital transformation.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 1: Core Engineering Services Grid -->
+<section class="bg-surface py-16 lg:py-24 border-b border-outline-variant" id="core-services">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<span class="font-label-mono text-label-mono text-secondary block mb-2">01 // SERVICE CATALOG</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary">
+              Core Engineering Services
+            </h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+            Structured engineering practices designed to modernize legacy workflows, launch resilient products, and operationalize AI.
+          </p>
+</div>
+<!-- 11 Structured Editorial Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- 1. Custom Business Solutions -->
+<article class="group bg-surface-container-lowest border border-outline-variant hover:border-primary-container rounded-xl p-6 flex flex-col justify-between transition-colors duration-200">
+<div>
+<div class="flex items-center justify-between mb-5">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined">architecture</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant">01</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Custom Business Solutions</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+                Bespoke digital systems engineered around your exact operational workflows, eliminating off-the-shelf software compromises.
+              </p>
+<ul class="space-y-1.5 mb-6 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Domain-specific architecture</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Legacy system modernization</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Cross-department unification</li>
+</ul>
+</div>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary group-hover:text-secondary transition-colors pt-4 border-t border-outline-variant" href="/services/custom-business-solutions">
+              Explore service <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</article>
+<!-- 2. Web Application Development -->
+<article class="group bg-surface-container-lowest border border-outline-variant hover:border-primary-container rounded-xl p-6 flex flex-col justify-between transition-colors duration-200">
+<div>
+<div class="flex items-center justify-between mb-5">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined">web</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant">02</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Web Application Development</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+                High-performance web platforms, SaaS products, and executive dashboards built for speed, security, and scale.
+              </p>
+<ul class="space-y-1.5 mb-6 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Next.js &amp; React ecosystems</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Multi-tenant SaaS &amp; portals</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Real-time data dashboards</li>
+</ul>
+</div>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary group-hover:text-secondary transition-colors pt-4 border-t border-outline-variant" href="/services/web-application-development">
+              Explore service <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</article>
+<!-- 3. Mobile App Development -->
+<article class="group bg-surface-container-lowest border border-outline-variant hover:border-primary-container rounded-xl p-6 flex flex-col justify-between transition-colors duration-200">
+<div>
+<div class="flex items-center justify-between mb-5">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined">smartphone</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant">03</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Mobile App Development</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+                Cross-platform native mobile experiences that put enterprise workflows and customer tools in every user's pocket.
+              </p>
+<ul class="space-y-1.5 mb-6 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>React Native &amp; Expo</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>iOS &amp; Android deployment</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Offline-first &amp; push sync</li>
+</ul>
+</div>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary group-hover:text-secondary transition-colors pt-4 border-t border-outline-variant" href="/services/mobile-app-development">
+              Explore service <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</article>
+<!-- 4. Custom Software Development -->
+<article class="group bg-surface-container-lowest border border-outline-variant hover:border-primary-container rounded-xl p-6 flex flex-col justify-between transition-colors duration-200">
+<div>
+<div class="flex items-center justify-between mb-5">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined">developer_board</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant">04</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Custom Software Development</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+                Internal operational software engineered to replace fragmented spreadsheets and manual coordination.
+              </p>
+<ul class="space-y-1.5 mb-6 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Custom CRM &amp; ERP modules</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Inventory &amp; supply chain tools</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Role-based internal consoles</li>
+</ul>
+</div>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary group-hover:text-secondary transition-colors pt-4 border-t border-outline-variant" href="/services/custom-software-development">
+              Explore service <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</article>
+<!-- 5. AI Development & Integration -->
+<article class="group bg-surface-container-lowest border border-outline-variant hover:border-primary-container rounded-xl p-6 flex flex-col justify-between transition-colors duration-200">
+<div>
+<div class="flex items-center justify-between mb-5">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined">neurology</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant">05</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">AI Development &amp; Integration</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+                Production-grade generative AI capabilities embedded directly into your existing applications and data pipelines.
+              </p>
+<ul class="space-y-1.5 mb-6 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Generative AI &amp; LLM integration</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Enterprise RAG architectures</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Fine-tuned &amp; custom models</li>
+</ul>
+</div>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary group-hover:text-secondary transition-colors pt-4 border-t border-outline-variant" href="/services/ai-development-integration">
+              Explore service <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</article>
+<!-- 6. AI Agents & RAG Development -->
+<article class="group bg-surface-container-lowest border border-outline-variant hover:border-primary-container rounded-xl p-6 flex flex-col justify-between transition-colors duration-200">
+<div>
+<div class="flex items-center justify-between mb-5">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined">hub</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant">06</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">AI Agents &amp; RAG Development</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+                Autonomous, grounded AI agents capable of reasoning over proprietary knowledge bases and executing multi-step tasks.
+              </p>
+<ul class="space-y-1.5 mb-6 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Multi-agent orchestration</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Enterprise knowledge assistants</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Vector search &amp; guardrails</li>
+</ul>
+</div>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary group-hover:text-secondary transition-colors pt-4 border-t border-outline-variant" href="/services/ai-agents-rag">
+              Explore service <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</article>
+<!-- 7. Business Process Automation -->
+<article class="group bg-surface-container-lowest border border-outline-variant hover:border-primary-container rounded-xl p-6 flex flex-col justify-between transition-colors duration-200">
+<div>
+<div class="flex items-center justify-between mb-5">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined">account_tree</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant">07</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Business Process Automation</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+                Intelligent workflow orchestration that connects disparate SaaS tools, eliminates manual data entry, and accelerates execution.
+              </p>
+<ul class="space-y-1.5 mb-6 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>n8n, CrewAI &amp; LangGraph</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Event-driven API workflows</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Human-in-the-loop approvals</li>
+</ul>
+</div>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary group-hover:text-secondary transition-colors pt-4 border-t border-outline-variant" href="/services/business-process-automation">
+              Explore service <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</article>
+<!-- 8. Shopify & E-commerce Development -->
+<article class="group bg-surface-container-lowest border border-outline-variant hover:border-primary-container rounded-xl p-6 flex flex-col justify-between transition-colors duration-200">
+<div>
+<div class="flex items-center justify-between mb-5">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined">storefront</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant">08</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Shopify &amp; E-commerce Development</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+                High-converting digital storefronts and headless commerce architectures enhanced with AI-driven discovery.
+              </p>
+<ul class="space-y-1.5 mb-6 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Headless Shopify &amp; Hydrogen</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>AI product discovery &amp; search</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>ERP &amp; fulfillment integrations</li>
+</ul>
+</div>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary group-hover:text-secondary transition-colors pt-4 border-t border-outline-variant" href="/services/shopify-ecommerce">
+              Explore service <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</article>
+<!-- 9. SEO, AEO & GEO Website Development -->
+<article class="group bg-surface-container-lowest border border-outline-variant hover:border-primary-container rounded-xl p-6 flex flex-col justify-between transition-colors duration-200">
+<div>
+<div class="flex items-center justify-between mb-5">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined">travel_explore</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant">09</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">SEO, AEO &amp; GEO Website Development</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+                Web platforms architected for maximum visibility across traditional search engines and AI answer engines.
+              </p>
+<ul class="space-y-1.5 mb-6 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Technical SEO &amp; Core Web Vitals</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Answer Engine Optimization (AEO)</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Generative Engine Optimization (GEO)</li>
+</ul>
+</div>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary group-hover:text-secondary transition-colors pt-4 border-t border-outline-variant" href="/services/seo-aeo-geo">
+              Explore service <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</article>
+<!-- 10. UI/UX & Product Engineering -->
+<article class="group bg-surface-container-lowest border border-outline-variant hover:border-primary-container rounded-xl p-6 flex flex-col justify-between transition-colors duration-200">
+<div>
+<div class="flex items-center justify-between mb-5">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined">design_services</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant">10</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">UI/UX &amp; Product Engineering</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+                Human-centered interface architecture that turns complex enterprise data into intuitive, high-adoption products.
+              </p>
+<ul class="space-y-1.5 mb-6 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Scalable design systems</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Interactive prototyping</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>User research &amp; usability testing</li>
+</ul>
+</div>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary group-hover:text-secondary transition-colors pt-4 border-t border-outline-variant" href="/services/ui-ux-product-engineering">
+              Explore service <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</article>
+<!-- 11. Backend & API Development -->
+<article class="group bg-surface-container-lowest border border-outline-variant hover:border-primary-container rounded-xl p-6 flex flex-col justify-between transition-colors duration-200 lg:col-span-2">
+<div>
+<div class="flex items-center justify-between mb-5">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined">dns</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant">11</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Backend &amp; API Development</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4 max-w-2xl">
+                Resilient, high-throughput server architectures, relational databases, and secure authentication layers engineered for mission-critical reliability.
+              </p>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 font-body-sm text-body-sm text-on-surface">
+<div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Supabase &amp; PostgreSQL</div>
+<div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Clerk Auth &amp; RBAC</div>
+<div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>Node.js &amp; Python/FastAPI</div>
+</div>
+</div>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary group-hover:text-secondary transition-colors pt-4 border-t border-outline-variant" href="/services/backend-api-development">
+              Explore service <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</article>
+</div>
+</div>
+</section>
+<!-- Section 2: Technology Stack & Architecture Philosophy (Dark Midnight Section) -->
+<section class="bg-tertiary text-on-tertiary py-16 lg:py-24">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-12 items-end">
+<div class="lg:col-span-7">
+<span class="font-label-mono text-label-mono text-secondary-container block mb-2">02 // ARCHITECTURE PHILOSOPHY</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-tertiary">
+              Pragmatic Technology Stack
+            </h2>
+</div>
+<div class="lg:col-span-5">
+<p class="font-body-md text-body-md text-on-tertiary-container border-l-2 border-secondary-container pl-4">
+              We are not dogmatic about tools. Every technology choice depends on your business requirements, compliance constraints, team capabilities, and long-term scale.
+            </p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Web -->
+<div class="bg-tertiary-container border border-on-tertiary-fixed-variant rounded-xl p-6">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-secondary-container">language</span>
+<h3 class="font-headline-sm text-headline-sm text-on-tertiary">Web</h3>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">Next.js</span>
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">React</span>
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">TypeScript</span>
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">Tailwind CSS</span>
+</div>
+</div>
+<!-- Mobile -->
+<div class="bg-tertiary-container border border-on-tertiary-fixed-variant rounded-xl p-6">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-secondary-container">phone_iphone</span>
+<h3 class="font-headline-sm text-headline-sm text-on-tertiary">Mobile</h3>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">React Native</span>
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">Expo</span>
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">iOS</span>
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">Android</span>
+</div>
+</div>
+<!-- Backend & DB -->
+<div class="bg-tertiary-container border border-on-tertiary-fixed-variant rounded-xl p-6">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-secondary-container">database</span>
+<h3 class="font-headline-sm text-headline-sm text-on-tertiary">Backend &amp; DB</h3>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">Python / FastAPI</span>
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">Node.js</span>
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">PostgreSQL</span>
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">Supabase</span>
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">Clerk</span>
+</div>
+</div>
+<!-- AI & Agents -->
+<div class="bg-tertiary-container border border-on-tertiary-fixed-variant rounded-xl p-6">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-secondary-container">smart_toy</span>
+<h3 class="font-headline-sm text-headline-sm text-on-tertiary">AI &amp; Agents</h3>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">OpenAI / Anthropic</span>
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">LangGraph</span>
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">CrewAI</span>
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">pgvector</span>
+</div>
+</div>
+<!-- Automation -->
+<div class="bg-tertiary-container border border-on-tertiary-fixed-variant rounded-xl p-6">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-secondary-container">bolt</span>
+<h3 class="font-headline-sm text-headline-sm text-on-tertiary">Automation</h3>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">n8n</span>
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">Webhooks</span>
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">REST &amp; GraphQL</span>
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">Event Queues</span>
+</div>
+</div>
+<!-- Commerce -->
+<div class="bg-tertiary-container border border-on-tertiary-fixed-variant rounded-xl p-6">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-secondary-container">shopping_bag</span>
+<h3 class="font-headline-sm text-headline-sm text-on-tertiary">Commerce</h3>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">Shopify Plus</span>
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">Hydrogen</span>
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">Stripe</span>
+<span class="px-2.5 py-1 rounded bg-tertiary text-tertiary-fixed font-label-mono text-label-mono border border-on-tertiary-fixed-variant">AI Search</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: How We Deliver -->
+<section class="bg-surface-container-lowest py-16 lg:py-24 border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="mb-12">
+<span class="font-label-mono text-label-mono text-secondary block mb-2">03 // EXECUTION METHODOLOGY</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary">
+            How We Deliver
+          </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Step 1 -->
+<div class="border border-outline-variant rounded-xl p-6 bg-surface">
+<div class="flex items-center justify-between mb-6">
+<span class="font-label-mono text-label-mono px-2.5 py-1 rounded bg-primary-fixed text-on-primary-fixed">STEP 01</span>
+<span class="material-symbols-outlined text-primary">search_insights</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Discovery &amp; Architecture</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              We audit operational bottlenecks, define system boundaries, and design a clear technical blueprint before writing code.
+            </p>
+</div>
+<!-- Step 2 -->
+<div class="border border-outline-variant rounded-xl p-6 bg-surface">
+<div class="flex items-center justify-between mb-6">
+<span class="font-label-mono text-label-mono px-2.5 py-1 rounded bg-primary-fixed text-on-primary-fixed">STEP 02</span>
+<span class="material-symbols-outlined text-primary">draw</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">UI/UX &amp; Prototyping</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Interactive wireframes, design systems, and user flows validated with stakeholders to ensure intuitive adoption.
+            </p>
+</div>
+<!-- Step 3 -->
+<div class="border border-outline-variant rounded-xl p-6 bg-surface">
+<div class="flex items-center justify-between mb-6">
+<span class="font-label-mono text-label-mono px-2.5 py-1 rounded bg-primary-fixed text-on-primary-fixed">STEP 03</span>
+<span class="material-symbols-outlined text-primary">code_blocks</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Full-Stack &amp; AI Engineering</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Iterative sprints delivering clean, tested frontend, backend, API, and AI agent pipelines with full transparency.
+            </p>
+</div>
+<!-- Step 4 -->
+<div class="border border-outline-variant rounded-xl p-6 bg-surface">
+<div class="flex items-center justify-between mb-6">
+<span class="font-label-mono text-label-mono px-2.5 py-1 rounded bg-primary-fixed text-on-primary-fixed">STEP 04</span>
+<span class="material-symbols-outlined text-primary">rocket_launch</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Testing, Rollout &amp; Support</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Automated QA, security hardening, production deployment, team onboarding, and ongoing performance monitoring.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Deep Indigo CTA Banner -->
+<section class="bg-primary-container text-on-primary py-16 lg:py-20" id="consultation">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-8">
+<span class="font-label-mono text-label-mono text-on-primary-container block mb-3">ARCHITECTURAL CONSULTATION</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-primary mb-4">
+              Not Sure Which Engineering Service You Need? Let's Map Your Architecture Together.
+            </h2>
+<p class="font-body-lg text-body-lg text-primary-fixed-dim max-w-2xl">
+              Speak directly with our principal engineers to evaluate your current stack, identify high-ROI automation opportunities, and scope a clear roadmap.
+            </p>
+</div>
+<div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-4 lg:justify-end">
+<a class="inline-flex items-center justify-center gap-2 bg-secondary-container text-on-primary hover:bg-secondary text-label-lg font-label-lg px-6 py-4 rounded-lg transition-colors duration-200 whitespace-nowrap" href="/contact">
+              Book a Consultation
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low dark:bg-tertiary border-t border-outline-variant dark:border-outline">
+<div class="w-full max-w-7xl mx-auto px-6 lg:px-8 py-12">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-8 border-b border-outline-variant">
+<div>
+<a class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary font-bold" href="/">
+            Navkriti AI
+          </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 max-w-sm">
+            Enterprise AI consulting, custom software engineering, and intelligent automation.
+          </p>
+</div>
+<nav class="flex flex-wrap gap-x-6 gap-y-3">
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/ai-consulting">AI Consulting</a>
+<a class="text-label-lg font-label-lg text-primary dark:text-inverse-primary transition-colors duration-200" href="/services">Engineering Services</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/ai-solutions">AI Solutions</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/industries">Industries</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/insights">Company &amp; Resources</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/privacy-policy">Privacy Policy</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/terms">Terms</a>
+</nav>
+</div>
+<div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+          © 2025 Navkriti AI. All rights reserved.
+        </p>
+</div>
+</div>
+</footer>
+<script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+  </script>
+</body></html>

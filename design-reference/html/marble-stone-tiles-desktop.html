@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Marble, Natural Stone &amp; Tiles AI Solutions | Navkriti AI</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#0b1c30",
+            "tertiary": "#030a1d",
+            "on-error-container": "#93000a",
+            "tertiary-fixed": "#dae2fd",
+            "on-tertiary-container": "#8188a0",
+            "on-primary-fixed": "#181445",
+            "secondary": "#9d4300",
+            "on-tertiary-fixed-variant": "#3f465c",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#f8f9ff",
+            "secondary-fixed": "#ffdbca",
+            "on-primary": "#ffffff",
+            "surface": "#f8f9ff",
+            "on-surface": "#0b1c30",
+            "surface-container-high": "#dce9ff",
+            "inverse-primary": "#c4c1fb",
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#bec6e0",
+            "background": "#f8f9ff",
+            "error-container": "#ffdad6",
+            "surface-container-highest": "#d3e4fe",
+            "inverse-surface": "#213145",
+            "surface-container-low": "#eff4ff",
+            "primary-container": "#1e1b4b",
+            "surface-variant": "#d3e4fe",
+            "tertiary-container": "#192135",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#783200",
+            "primary-fixed": "#e3dfff",
+            "on-primary-fixed-variant": "#444173",
+            "outline-variant": "#c8c5d0",
+            "primary": "#070235",
+            "surface-container": "#e5eeff",
+            "on-secondary-fixed": "#341100",
+            "on-tertiary": "#ffffff",
+            "on-secondary-container": "#5c2400",
+            "surface-dim": "#cbdbf5",
+            "secondary-container": "#fd761a",
+            "secondary-fixed-dim": "#ffb690",
+            "primary-fixed-dim": "#c4c1fb",
+            "on-surface-variant": "#47464f",
+            "outline": "#787680",
+            "surface-tint": "#5b598c",
+            "on-tertiary-fixed": "#131b2e",
+            "on-primary-container": "#8683ba",
+            "error": "#ba1a1a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "label-lg": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "label-mono": ["Geist Mono"],
+            "headline-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-mono": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-primary">
+<!-- Sticky TopNavBar -->
+<header class="sticky top-0 w-full z-50 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 lg:px-8 py-4">
+<a class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary tracking-tight font-bold" href="#">Navkriti AI</a>
+<nav class="hidden md:flex items-center gap-7">
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-200 px-2 py-1 rounded-lg" href="#">Services</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-200 px-2 py-1 rounded-lg" href="#">AI Consulting</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-200 px-2 py-1 rounded-lg" href="#">AI Solutions</a>
+<a class="text-label-lg font-label-lg text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pb-1 transition-colors duration-200 px-2 py-1" href="#">Industries</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-200 px-2 py-1 rounded-lg" href="#">Our Work</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-200 px-2 py-1 rounded-lg" href="#">Insights</a>
+</nav>
+<div class="flex items-center gap-3">
+<a class="bg-primary-container text-on-primary hover:bg-tertiary font-label-lg text-label-lg px-5 py-2.5 rounded-lg transition-colors duration-200" href="#consultation">Book a Consultation</a>
+</div>
+</div>
+</header>
+<main>
+<!-- Breadcrumbs & Hero Section -->
+<section class="bg-surface-container-lowest border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-6 lg:px-8 pt-8 pb-16 lg:pb-20">
+<!-- Breadcrumbs -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 font-label-mono text-label-mono text-on-surface-variant mb-8">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="text-outline">/</span>
+<a class="hover:text-primary transition-colors" href="#">Industries</a>
+<span class="text-outline">/</span>
+<span class="text-primary">Marble, Natural Stone &amp; Tiles</span>
+</nav>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+<div class="lg:col-span-8">
+<div class="inline-flex items-center gap-2 bg-primary-fixed text-primary font-label-mono text-label-mono px-3 py-1 rounded-lg mb-6">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+              ENTERPRISE STONE &amp; CERAMIC INTELLIGENCE
+            </div>
+<h1 class="font-display-lg text-display-lg text-primary mb-6">
+              Transform Your Marble and Tile Business with AI &amp; Intelligent Software.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-8">
+              Accelerate showroom conversions, eliminate slab-level inventory blind spots, and empower architects and dealers with custom-engineered AI visualization, batch-tracked stock systems, and domain-trained knowledge assistants.
+            </p>
+<div class="flex flex-wrap items-center gap-4">
+<a class="inline-flex items-center gap-2 bg-secondary-container text-on-secondary hover:bg-secondary font-label-lg text-label-lg px-6 py-3.5 rounded-lg transition-colors duration-200" href="#consultation">
+                Discover AI for Your Marble &amp; Tile Business
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-2 bg-surface-container-lowest border border-outline-variant text-primary hover:bg-surface-container-low font-label-lg text-label-lg px-6 py-3.5 rounded-lg transition-colors duration-200" href="#showcase">
+                Explore Platform Previews
+              </a>
+</div>
+</div>
+<!-- Architectural Metric Strip -->
+<div class="lg:col-span-4 grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-5">
+<div class="font-label-mono text-label-mono text-on-surface-variant mb-1">SHOWROOM CONVERSION</div>
+<div class="font-headline-lg text-headline-lg text-primary">+38%</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Faster client sign-off with AI room previews</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-5">
+<div class="font-label-mono text-label-mono text-on-surface-variant mb-1">SLAB TRACEABILITY</div>
+<div class="font-headline-lg text-headline-lg text-primary">100%</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Real-time batch, shade &amp; dimension accuracy</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Flagship Product Showcase (2-Panel Realistic UI) -->
+<section class="bg-surface py-16 lg:py-24 border-b border-outline-variant" id="showcase">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="max-w-3xl mb-12">
+<div class="font-label-mono text-label-mono text-secondary mb-2">01 / FLAGSHIP PLATFORM ARCHITECTURE</div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Unified Visualization &amp; Slab-Level Operations</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Bridge the gap between showroom inspiration and warehouse execution. Every texture rendered in the AI visualizer links directly to live batch inventory, dimensions, and yard availability.
+          </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Panel: AI Marble & Tile Room Visualizer -->
+<div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-full overflow-hidden flex flex-col">
+<!-- Window Chrome -->
+<div class="flex items-center justify-between px-5 py-3.5 border-b border-outline-variant bg-surface-container-low">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+<span class="ml-2 font-label-mono text-label-mono text-primary">AI_ROOM_VISUALIZER // v4.2</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1.5 bg-surface-container-lowest border border-outline-variant hover:border-primary text-primary font-label-mono text-label-mono px-3 py-1 rounded-lg transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">ios_share</span>
+                  Save &amp; Share
+                </button>
+</div>
+</div>
+<!-- Visualizer Canvas -->
+<div class="relative bg-surface-container-low">
+<img class="w-full h-80 object-cover" data-alt="A bright, minimalist modern architectural living room featuring expansive floor-to-ceiling windows, clean geometric furniture, and natural daylight. The floor and feature wall showcase high-resolution Italian Calacatta Gold marble slabs with subtle warm grey and gold veining. The aesthetic is Swiss-inspired architectural photography with crisp lines, neutral tones, and high-contrast clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOoca_EiMJvVWio2I6dGfYDyfxMxRKfZ3xf78lqmliTaDf4z5MwgzecrPgpdweOWoleFtCUz1BsVRhNhbsyaQTpDogtGocIQD2zfiRqYOFownYhUcl6yupnH0i-EfPscqbb8uF_XV-r6mmtSMX3xjyTc8naG4-vRF3tsSvLuxctlQ9lBgIGlsfSSwSiNqxdDSlE_nmtdeGjtOyCgaOGEfSHMGPCkY11gVmsy5Ky2c"/>
+<!-- Active Material Overlay Pill -->
+<div class="absolute top-4 left-4 bg-surface-container-lowest/95 border border-outline-variant rounded-lg px-3.5 py-2 flex items-center gap-3">
+<span class="w-3 h-3 rounded-sm bg-secondary-container"></span>
+<div>
+<div class="font-label-mono text-label-mono text-primary" id="active-slab-name">CALACATTA_GOLD_SUPREME</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant" id="active-slab-meta">Floor &amp; Feature Wall • Honed Finish</div>
+</div>
+</div>
+</div>
+<!-- Controls Bar -->
+<div class="p-5 space-y-5 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-mono text-label-mono text-on-surface-variant">SELECT ITALIAN MARBLE / STONE SLAB</span>
+<span class="font-label-mono text-label-mono text-primary">3 TEXTURES LOADED</span>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<button class="slab-btn text-left p-2.5 rounded-lg border-2 border-primary bg-surface-container-low transition-all" onclick="selectSlab('CALACATTA_GOLD_SUPREME', 'Floor &amp; Feature Wall • Honed Finish', this)" type="button">
+<div class="font-label-lg text-label-lg text-primary">Calacatta Gold</div>
+<div class="font-label-mono text-label-mono text-on-surface-variant">3200×1600 mm</div>
+</button>
+<button class="slab-btn text-left p-2.5 rounded-lg border border-outline-variant hover:border-primary bg-surface-container-lowest transition-all" onclick="selectSlab('STATUARIO_VENATO', 'Floor &amp; Feature Wall • Polished Finish', this)" type="button">
+<div class="font-label-lg text-label-lg text-primary">Statuario Venato</div>
+<div class="font-label-mono text-label-mono text-on-surface-variant">3000×1500 mm</div>
+</button>
+<button class="slab-btn text-left p-2.5 rounded-lg border border-outline-variant hover:border-primary bg-surface-container-lowest transition-all" onclick="selectSlab('TRAVERTINO_NAVONA', 'Floor &amp; Feature Wall • Leathered Finish', this)" type="button">
+<div class="font-label-lg text-label-lg text-primary">Travertino Navona</div>
+<div class="font-label-mono text-label-mono text-on-surface-variant">2800×1400 mm</div>
+</button>
+</div>
+</div>
+<!-- Finish Comparison -->
+<div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="font-label-mono text-label-mono text-on-surface-variant mr-1">FINISH:</span>
+<button class="px-3 py-1 rounded-lg bg-primary-container text-on-primary font-label-mono text-label-mono" type="button">Honed</button>
+<button class="px-3 py-1 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-primary font-label-mono text-label-mono" type="button">Polished</button>
+<button class="px-3 py-1 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-primary font-label-mono text-label-mono" type="button">Leathered</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">
+                  Visualizations are illustrative and may differ from physical material appearance.
+                </p>
+</div>
+</div>
+</div>
+<!-- Right Panel: Slab-Level Inventory & Stock Management Dashboard -->
+<div class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-full overflow-hidden flex flex-col">
+<!-- Window Chrome -->
+<div class="flex items-center justify-between px-5 py-3.5 border-b border-outline-variant bg-surface-container-low">
+<span class="font-label-mono text-label-mono text-primary">SLAB_INVENTORY // LIVE_ERP</span>
+<span class="inline-flex items-center gap-1.5 bg-secondary-fixed text-on-secondary-fixed-variant font-label-mono text-label-mono px-2.5 py-0.5 rounded-lg">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                2 STOCK ALERTS
+              </span>
+</div>
+<div class="p-5 space-y-5 flex-1 flex flex-col justify-between">
+<!-- Summary KPIs -->
+<div class="grid grid-cols-3 gap-3">
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-3">
+<div class="font-label-mono text-label-mono text-on-surface-variant">TOTAL SLABS</div>
+<div class="font-headline-sm text-headline-sm text-primary mt-1">4,820</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-3">
+<div class="font-label-mono text-label-mono text-on-surface-variant">RESERVED</div>
+<div class="font-headline-sm text-headline-sm text-primary mt-1">612</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-3">
+<div class="font-label-mono text-label-mono text-on-surface-variant">WAREHOUSES</div>
+<div class="font-headline-sm text-headline-sm text-primary mt-1">04</div>
+</div>
+</div>
+<!-- Batch Tracking Table -->
+<div class="border border-outline-variant rounded-xl overflow-hidden">
+<div class="bg-surface-container-low px-4 py-2.5 border-b border-outline-variant flex justify-between items-center">
+<span class="font-label-mono text-label-mono text-primary">ACTIVE BATCH TRACKING</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant">SYNC: 12s AGO</span>
+</div>
+<div class="divide-y divide-outline-variant">
+<div class="p-3.5 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div>
+<div class="font-label-lg text-label-lg text-primary">Calacatta Gold — #IT-4092</div>
+<div class="font-label-mono text-label-mono text-on-surface-variant">3200 × 1600 × 20 mm • Yard A-04</div>
+</div>
+<div class="text-right">
+<span class="inline-block bg-primary-fixed text-primary font-label-mono text-label-mono px-2 py-0.5 rounded-lg">42 Slabs</span>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Available</div>
+</div>
+</div>
+<div class="p-3.5 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div>
+<div class="font-label-lg text-label-lg text-primary">Statuario Venato — #IT-3811</div>
+<div class="font-label-mono text-label-mono text-on-surface-variant">3000 × 1500 × 20 mm • Yard B-12</div>
+</div>
+<div class="text-right">
+<span class="inline-block bg-secondary-fixed text-on-secondary-fixed-variant font-label-mono text-label-mono px-2 py-0.5 rounded-lg">6 Slabs</span>
+<div class="font-body-sm text-body-sm text-secondary mt-0.5">Low Stock Alert</div>
+</div>
+</div>
+<div class="p-3.5 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div>
+<div class="font-label-lg text-label-lg text-primary">Nero Marquina — #ES-1190</div>
+<div class="font-label-mono text-label-mono text-on-surface-variant">2900 × 1750 × 18 mm • Yard A-09</div>
+</div>
+<div class="text-right">
+<span class="inline-block bg-primary-fixed text-primary font-label-mono text-label-mono px-2 py-0.5 rounded-lg">28 Slabs</span>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Available</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Stock Alert Footer -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-3.5 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[20px]">inventory_2</span>
+<span class="font-body-sm text-body-sm text-on-surface">Auto-reorder triggered for Batch #IT-3811</span>
+</div>
+<span class="font-label-mono text-label-mono text-primary">VERIFIED</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Digital Slab Catalogue & Architect/Interior Designer Portal -->
+<section class="bg-surface-container-lowest py-16 lg:py-24 border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-5">
+<div class="font-label-mono text-label-mono text-secondary mb-2">02 / ARCHITECT &amp; DESIGNER ECOSYSTEM</div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Digital Slab Catalogue &amp; Trade Portal</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+              Give architects, interior designers, and project specifiers a dedicated self-service portal to curate stone selections, download technical documentation, and submit instant quotation enquiries.
+            </p>
+<div class="space-y-4">
+<div class="flex items-start gap-3.5">
+<span class="material-symbols-outlined text-primary mt-0.5">dashboard_customize</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Interactive Project Boards &amp; Moodboards</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Organize slabs, porcelain tiles, and surface finishes by room, zone, or client presentation.</p>
+</div>
+</div>
+<div class="flex items-start gap-3.5">
+<span class="material-symbols-outlined text-primary mt-0.5">description</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">One-Click Spec &amp; CAD/BIM Downloads</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Provide slip-resistance ratings, water absorption data, and high-res seamless textures.</p>
+</div>
+</div>
+<div class="flex items-start gap-3.5">
+<span class="material-symbols-outlined text-primary mt-0.5">request_quote</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Direct Quotation Enquiries</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Convert curated moodboards into itemized RFQs routed straight to your sales desk.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Portal UI Preview -->
+<div class="lg:col-span-7 bg-surface-container-low border border-outline-variant rounded-full p-6">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="px-5 py-3.5 border-b border-outline-variant flex items-center justify-between">
+<div class="font-label-mono text-label-mono text-primary">PROJECT_BOARD // VILLA_SERENA_LOBBY</div>
+<span class="bg-primary-fixed text-primary font-label-mono text-label-mono px-2.5 py-1 rounded-lg">14 ITEMS CURATED</span>
+</div>
+<div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="border border-outline-variant rounded-xl p-4 hover:border-primary transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-mono text-label-mono text-on-surface-variant">SLAB SPEC #01</span>
+<span class="material-symbols-outlined text-primary text-[18px]">download</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-primary">Breccia Capraia</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Bookmatched Pair • 20mm • Honed</div>
+<div class="mt-3 pt-3 border-t border-outline-variant flex justify-between items-center">
+<span class="font-label-mono text-label-mono text-primary">PDF / BIM READY</span>
+<span class="font-label-mono text-label-mono text-secondary">IN STOCK</span>
+</div>
+</div>
+<div class="border border-outline-variant rounded-xl p-4 hover:border-primary transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-mono text-label-mono text-on-surface-variant">TILE SPEC #02</span>
+<span class="material-symbols-outlined text-primary text-[18px]">download</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-primary">Pietra Grey Porcelain</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">1200×2400mm • R10 Matte</div>
+<div class="mt-3 pt-3 border-t border-outline-variant flex justify-between items-center">
+<span class="font-label-mono text-label-mono text-primary">PDF / CAD READY</span>
+<span class="font-label-mono text-label-mono text-secondary">480 SQM</span>
+</div>
+</div>
+</div>
+<div class="px-5 py-3.5 bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Ready for client sign-off</span>
+<button class="bg-primary-container text-on-primary font-label-lg text-label-lg px-4 py-2 rounded-lg" type="button">Request Project Quote</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Dual AI Knowledge Assistants -->
+<section class="bg-surface py-16 lg:py-24 border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="max-w-3xl mb-12">
+<div class="font-label-mono text-label-mono text-secondary mb-2">03 / DOMAIN-TRAINED CONVERSATIONAL AI</div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Dual AI Knowledge Assistants</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Deploy two specialized, permission-aware AI assistants: one engineered for internal showroom &amp; warehouse teams, and one tailored for customer product discovery.
+          </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- 1) Staff Assistant -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-full overflow-hidden flex flex-col">
+<div class="px-5 py-4 border-b border-outline-variant bg-primary-container text-on-primary flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+<div>
+<div class="font-headline-sm text-headline-sm">Staff Knowledge Assistant</div>
+<div class="font-label-mono text-label-mono text-primary-fixed">INTERNAL // ERP &amp; POLICY CONNECTED</div>
+</div>
+</div>
+<span class="bg-tertiary-container text-on-tertiary font-label-mono text-label-mono px-2.5 py-1 rounded-lg">AUTHORIZED</span>
+</div>
+<div class="p-5 space-y-4 flex-1 bg-surface-container-low">
+<div class="flex justify-end">
+<div class="bg-primary-container text-on-primary rounded-xl px-4 py-2.5 max-w-md font-body-sm text-body-sm">
+                  Check authorized stock for Calacatta Gold 20mm and our trade discount policy for orders above 500 sqm.
+                </div>
+</div>
+<div class="flex justify-start">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-3 max-w-md space-y-2">
+<div class="font-label-mono text-label-mono text-secondary">VERIFIED ERP &amp; POLICY RESPONSE</div>
+<p class="font-body-sm text-body-sm text-on-surface">
+<strong>Stock:</strong> 42 slabs (215 sqm) available in Yard A-04 under Batch #IT-4092.
+                  </p>
+<p class="font-body-sm text-body-sm text-on-surface">
+<strong>Trade Policy (§4.2):</strong> Orders &gt;500 sqm qualify for Tier-2 dealer pricing (12% off list) with 50% advance deposit.
+                  </p>
+</div>
+</div>
+</div>
+<div class="px-5 py-3.5 border-t border-outline-variant bg-surface-container-lowest flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-on-surface-variant">SEARCH SPECS • POLICIES • AUTHORIZED STOCK</span>
+<span class="material-symbols-outlined text-primary">send</span>
+</div>
+</div>
+<!-- 2) Customer Assistant -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-full overflow-hidden flex flex-col">
+<div class="px-5 py-4 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[20px]">support_agent</span>
+<div>
+<div class="font-headline-sm text-headline-sm text-primary">Customer Discovery Assistant</div>
+<div class="font-label-mono text-label-mono text-on-surface-variant">PUBLIC // CATALOGUE &amp; ENQUIRY ENGINE</div>
+</div>
+</div>
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant font-label-mono text-label-mono px-2.5 py-1 rounded-lg">24/7 ACTIVE</span>
+</div>
+<div class="p-5 space-y-4 flex-1 bg-surface-container-low">
+<div class="flex justify-end">
+<div class="bg-primary-container text-on-primary rounded-xl px-4 py-2.5 max-w-md font-body-sm text-body-sm">
+                  I need a stain-resistant white marble look for a high-traffic kitchen island. Honed or polished?
+                </div>
+</div>
+<div class="flex justify-start">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-3 max-w-md space-y-2">
+<div class="font-label-mono text-label-mono text-primary">PRODUCT &amp; FINISH COMPARISON</div>
+<p class="font-body-sm text-body-sm text-on-surface">
+                    For high-traffic kitchens, we recommend <strong>Honed</strong> or <strong>Porcelain Slab</strong> finishes—they mask micro-etching better than high-gloss Polished marble.
+                  </p>
+<div class="pt-1 flex gap-2">
+<span class="bg-primary-fixed text-primary font-label-mono text-label-mono px-2.5 py-1 rounded-lg">Compare 3 Finishes</span>
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant font-label-mono text-label-mono px-2.5 py-1 rounded-lg">Generate Enquiry</span>
+</div>
+</div>
+</div>
+</div>
+<div class="px-5 py-3.5 border-t border-outline-variant bg-surface-container-lowest flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-on-surface-variant">DISCOVER PRODUCTS • COMPARE FINISHES • ENQUIRE</span>
+<span class="material-symbols-outlined text-primary">send</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CRM, Sales & Dealer Management + Implementation Approach -->
+<section class="bg-surface-container-lowest py-16 lg:py-24 border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- CRM, Sales & Dealer Management -->
+<div class="lg:col-span-6">
+<div class="font-label-mono text-label-mono text-secondary mb-2">04 / COMMERCIAL OPERATIONS</div>
+<h2 class="font-headline-md text-headline-md text-primary mb-4">CRM, Sales &amp; Dealer Management</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+              Unify showroom walk-ins, architect referrals, and regional distributor orders in one structured pipeline.
+            </p>
+<div class="space-y-3">
+<div class="p-4 border border-outline-variant rounded-xl bg-surface-container-low">
+<div class="font-headline-sm text-headline-sm text-primary">Dealer Tier &amp; Credit Controls</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Automated price-list enforcement, credit limit alerts, and dispatch approvals.</p>
+</div>
+<div class="p-4 border border-outline-variant rounded-xl bg-surface-container-low">
+<div class="font-headline-sm text-headline-sm text-primary">Sample &amp; Hold Tracking</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Track physical sample dispatches and time-bound slab reservations per project.</p>
+</div>
+</div>
+</div>
+<!-- Implementation Approach -->
+<div class="lg:col-span-6">
+<div class="font-label-mono text-label-mono text-secondary mb-2">05 / DELIVERY METHODOLOGY</div>
+<h2 class="font-headline-md text-headline-md text-primary mb-4">Disciplined Implementation Approach</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+              Engineered to integrate with your existing ERP, accounting, and warehouse workflows without operational disruption.
+            </p>
+<div class="divide-y divide-outline-variant border border-outline-variant rounded-xl">
+<div class="p-4 flex items-start gap-4">
+<span class="font-label-mono text-label-mono text-secondary mt-1">01</span>
+<div>
+<div class="font-headline-sm text-headline-sm text-primary">Catalogue &amp; ERP Audit</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Normalize slab SKUs, batch dimensions, and high-res photography.</p>
+</div>
+</div>
+<div class="p-4 flex items-start gap-4">
+<span class="font-label-mono text-label-mono text-secondary mt-1">02</span>
+<div>
+<div class="font-headline-sm text-headline-sm text-primary">AI &amp; Portal Engineering</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Deploy room visualizer, dual assistants, and architect portal.</p>
+</div>
+</div>
+<div class="p-4 flex items-start gap-4">
+<span class="font-label-mono text-label-mono text-secondary mt-1">03</span>
+<div>
+<div class="font-headline-sm text-headline-sm text-primary">Showroom &amp; Yard Rollout</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Staff onboarding, tablet deployment, and continuous model tuning.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQs -->
+<section class="bg-surface py-16 lg:py-20 border-b border-outline-variant">
+<div class="max-w-4xl mx-auto px-6 lg:px-8">
+<div class="font-label-mono text-label-mono text-secondary mb-2">06 / FREQUENTLY ASKED QUESTIONS</div>
+<h2 class="font-headline-md text-headline-md text-primary mb-8">Technical &amp; Operational Clarity</h2>
+<div class="divide-y divide-outline-variant border-y border-outline-variant">
+<div class="py-5">
+<button class="w-full flex items-center justify-between text-left gap-4" onclick="toggleFaq(this)" type="button">
+<span class="font-headline-sm text-headline-sm text-primary">Can the AI Room Visualizer use our own slab photography?</span>
+<span class="material-symbols-outlined text-primary faq-icon">add</span>
+</button>
+<div class="faq-answer hidden mt-3 font-body-md text-body-md text-on-surface-variant">
+              Yes. We ingest your high-resolution slab scans or quarry photography, calibrate lighting and scale, and map them directly to your live inventory SKUs.
+            </div>
+</div>
+<div class="py-5">
+<button class="w-full flex items-center justify-between text-left gap-4" onclick="toggleFaq(this)" type="button">
+<span class="font-headline-sm text-headline-sm text-primary">Does the Slab Inventory system integrate with SAP, Tally, or Zoho?</span>
+<span class="material-symbols-outlined text-primary faq-icon">add</span>
+</button>
+<div class="faq-answer hidden mt-3 font-body-md text-body-md text-on-surface-variant">
+              Yes. Our engineering team builds bidirectional API connectors so batch counts, reservations, and invoicing stay synchronized with your core ERP.
+            </div>
+</div>
+<div class="py-5">
+<button class="w-full flex items-center justify-between text-left gap-4" onclick="toggleFaq(this)" type="button">
+<span class="font-headline-sm text-headline-sm text-primary">How is sensitive pricing data protected in the Staff vs. Customer Assistant?</span>
+<span class="material-symbols-outlined text-primary faq-icon">add</span>
+</button>
+<div class="faq-answer hidden mt-3 font-body-md text-body-md text-on-surface-variant">
+              Both assistants run on isolated knowledge indexes with strict role-based access control (RBAC). The Customer Assistant never has access to internal margins, dealer tiers, or cost data.
+            </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Industry Consultation CTA -->
+<section class="bg-tertiary text-on-tertiary py-16 lg:py-24" id="consultation">
+<div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+<div class="max-w-2xl">
+<div class="font-label-mono text-label-mono text-primary-fixed-dim mb-3">PARTNER WITH NAVKRITI AI</div>
+<h2 class="font-headline-lg text-headline-lg text-on-tertiary mb-4">Ready to Modernize Your Stone &amp; Tile Operations?</h2>
+<p class="font-body-lg text-body-lg text-on-tertiary-container">
+            Schedule an architectural discovery session with our AI engineering leads to map your showroom, warehouse, and dealer workflows.
+          </p>
+</div>
+<div class="flex flex-wrap gap-4">
+<a class="bg-secondary-container text-on-secondary hover:bg-secondary font-label-lg text-label-lg px-7 py-4 rounded-lg transition-colors duration-200" href="#">
+            Book an Industry Consultation
+          </a>
+</div>
+</div>
+</section>
+</main>
+<!-- Editorial Footer -->
+<footer class="w-full bg-surface-container-low dark:bg-tertiary border-t border-outline-variant dark:border-outline">
+<div class="w-full max-w-7xl mx-auto px-6 lg:px-8 py-12">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-8 border-b border-outline-variant">
+<div>
+<a class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary font-bold" href="#">Navkriti AI</a>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-2 max-w-sm">
+            Enterprise AI consulting, custom software engineering, and intelligent operational systems.
+          </p>
+</div>
+<div class="flex flex-wrap gap-x-6 gap-y-3">
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">AI Consulting</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Engineering Services</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">AI Solutions</a>
+<a class="text-label-lg font-label-lg text-primary dark:text-inverse-primary transition-colors duration-200" href="#">Industries</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Company &amp; Resources</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Terms</a>
+</div>
+</div>
+<div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+<p class="text-body-sm font-body-sm text-on-surface-variant">© 2025 Navkriti AI. All rights reserved.</p>
+<span class="font-label-mono text-label-mono text-on-surface-variant">SWISS-INSPIRED ENTERPRISE ENGINEERING</span>
+</div>
+</div>
+</footer>
+<script>
+    function selectSlab(name, meta, btn) {
+      document.getElementById('active-slab-name').textContent = name;
+      document.getElementById('active-slab-meta').textContent = meta;
+      document.querySelectorAll('.slab-btn').forEach(el => {
+        el.classList.remove('border-2', 'border-primary', 'bg-surface-container-low');
+        el.classList.add('border', 'border-outline-variant', 'bg-surface-container-lowest');
+      });
+      btn.classList.remove('border', 'border-outline-variant', 'bg-surface-container-lowest');
+      btn.classList.add('border-2', 'border-primary', 'bg-surface-container-low');
+    }
+
+    function toggleFaq(btn) {
+      const answer = btn.nextElementSibling;
+      const icon = btn.querySelector('.faq-icon');
+      const isHidden = answer.classList.contains('hidden');
+      answer.classList.toggle('hidden');
+      icon.textContent = isHidden ? 'remove' : 'add';
+    }
+  </script>
+</body></html>

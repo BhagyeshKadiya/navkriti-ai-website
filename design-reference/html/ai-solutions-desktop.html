@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Solutions — Navkriti AI</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error": "#ffffff",
+            "on-primary-container": "#8683ba",
+            "primary-container": "#1e1b4b",
+            "on-secondary-container": "#5c2400",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "surface-bright": "#f8f9ff",
+            "surface-container-low": "#eff4ff",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed-variant": "#783200",
+            "on-primary-fixed": "#181445",
+            "on-surface-variant": "#47464f",
+            "surface-container": "#e5eeff",
+            "on-tertiary-container": "#8188a0",
+            "secondary-fixed": "#ffdbca",
+            "background": "#f8f9ff",
+            "tertiary-fixed": "#dae2fd",
+            "surface-container-highest": "#d3e4fe",
+            "error-container": "#ffdad6",
+            "primary": "#070235",
+            "outline-variant": "#c8c5d0",
+            "inverse-surface": "#213145",
+            "on-surface": "#0b1c30",
+            "surface": "#f8f9ff",
+            "on-tertiary-fixed-variant": "#3f465c",
+            "secondary-container": "#fd761a",
+            "surface-container-high": "#dce9ff",
+            "outline": "#787680",
+            "secondary": "#9d4300",
+            "tertiary-fixed-dim": "#bec6e0",
+            "primary-fixed": "#e3dfff",
+            "tertiary": "#030a1d",
+            "on-tertiary-fixed": "#131b2e",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-tint": "#5b598c",
+            "inverse-primary": "#c4c1fb",
+            "on-background": "#0b1c30",
+            "secondary-fixed-dim": "#ffb690",
+            "error": "#ba1a1a",
+            "primary-fixed-dim": "#c4c1fb",
+            "on-secondary-fixed": "#341100",
+            "surface-dim": "#cbdbf5",
+            "on-primary-fixed-variant": "#444173",
+            "surface-variant": "#d3e4fe",
+            "tertiary-container": "#192135",
+            "surface-container-lowest": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "gutter": "1.5rem",
+            "margin": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "display-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "display-lg-mobile": [
+              "Plus Jakarta Sans"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "headline-lg-mobile": [
+              "Plus Jakarta Sans"
+            ],
+            "label-mono": [
+              "Geist Mono"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "headline-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "headline-md": [
+              "Plus Jakarta Sans"
+            ]
+          },
+          "fontSize": {
+            "display-lg": [
+              "56px",
+              {
+                "lineHeight": "64px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "display-lg-mobile": [
+              "36px",
+              {
+                "lineHeight": "44px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-mono": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-sm": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg": [
+              "40px",
+              {
+                "lineHeight": "48px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "18px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-md": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-md": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 lg:px-8 py-4">
+<a class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary tracking-tight font-bold" href="/">
+        Navkriti AI
+      </a>
+<nav aria-label="Main navigation" class="hidden md:flex items-center gap-6">
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container px-2 py-1 rounded-lg transition-colors duration-200" href="/services">Services</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container px-2 py-1 rounded-lg transition-colors duration-200" href="/ai-consulting">AI Consulting</a>
+<a aria-current="page" class="text-label-lg font-label-lg text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pb-1 transition-colors duration-200" href="/ai-solutions">AI Solutions</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container px-2 py-1 rounded-lg transition-colors duration-200" href="/industries">Industries</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container px-2 py-1 rounded-lg transition-colors duration-200" href="/our-work">Our Work</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container px-2 py-1 rounded-lg transition-colors duration-200" href="/insights">Insights</a>
+</nav>
+<div class="flex items-center gap-3">
+<a class="hidden sm:inline-flex items-center justify-center bg-primary-container text-on-primary hover:bg-primary text-label-lg font-label-lg px-5 py-2.5 rounded-lg transition-colors duration-200" href="/book-consultation">
+          Book a Consultation
+        </a>
+<button aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Navigation Drawer -->
+<div class="hidden md:hidden border-t border-outline-variant bg-surface-container-lowest px-6 py-4 space-y-2" id="mobile-menu">
+<a class="block text-label-lg font-label-lg text-on-surface-variant py-2" href="/services">Services</a>
+<a class="block text-label-lg font-label-lg text-on-surface-variant py-2" href="/ai-consulting">AI Consulting</a>
+<a class="block text-label-lg font-label-lg text-primary font-semibold py-2" href="/ai-solutions">AI Solutions</a>
+<a class="block text-label-lg font-label-lg text-on-surface-variant py-2" href="/industries">Industries</a>
+<a class="block text-label-lg font-label-lg text-on-surface-variant py-2" href="/our-work">Our Work</a>
+<a class="block text-label-lg font-label-lg text-on-surface-variant py-2" href="/insights">Insights</a>
+<a class="mt-3 block w-full text-center bg-primary-container text-on-primary text-label-lg font-label-lg px-5 py-2.5 rounded-lg" href="/book-consultation">Book a Consultation</a>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="bg-surface-container-lowest border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-6 lg:px-8 pt-8 pb-16 lg:pb-24">
+<!-- Breadcrumbs -->
+<nav aria-label="Breadcrumb" class="mb-10">
+<ol class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors duration-200" href="/">Home</a></li>
+<li aria-hidden="true" class="text-outline">/</li>
+<li aria-current="page" class="text-primary font-medium">AI Solutions</li>
+</ol>
+</nav>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+<div class="lg:col-span-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-secondary-fixed text-secondary mb-6">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+<span class="font-label-mono text-label-mono">APPLIED ARTIFICIAL INTELLIGENCE</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface mb-6">
+              Artificial Intelligence That Works for Your Business.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mb-8">
+              We engineer practical, permission-aware AI systems—from RAG knowledge assistants and agentic workflows to domain-specific visualizers—integrated into your existing operations.
+            </p>
+<div class="flex flex-wrap items-center gap-4">
+<a class="inline-flex items-center justify-center bg-primary-container text-on-primary hover:bg-primary text-label-lg font-label-lg px-6 py-3 rounded-lg transition-colors duration-200" href="/ai-consulting">
+                Explore AI Consulting
+              </a>
+<a class="inline-flex items-center justify-center bg-secondary-container text-on-primary hover:bg-secondary text-label-lg font-label-lg px-6 py-3 rounded-lg transition-colors duration-200" href="/book-demo">
+                Book an AI Demo
+              </a>
+</div>
+</div>
+<div class="lg:col-span-4">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 space-y-4">
+<div class="flex items-center justify-between border-b border-outline-variant pb-3">
+<span class="font-label-mono text-label-mono text-on-surface-variant">SYSTEMS_OVERVIEW</span>
+<span class="font-label-mono text-label-mono text-secondary">PRODUCTION_READY</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<div class="font-headline-md text-headline-md text-primary">9</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Core AI Pillars</div>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-primary">100%</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Permission-Aware</div>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant">
+                Engineered for enterprise governance, deterministic tool execution, and measurable ROI.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 1: AI Capability Architecture Diagram (Dark Midnight #0F172A / tertiary) -->
+<section class="bg-tertiary text-on-tertiary py-20 lg:py-28 border-b border-tertiary-container">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+<div>
+<span class="font-label-mono text-label-mono text-secondary-container block mb-3">01 / ARCHITECTURE_BLUEPRINT</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-tertiary">
+              AI Capability Architecture
+            </h2>
+</div>
+<p class="font-body-md text-body-md text-on-tertiary-container max-w-xl">
+            Every system is architected with strict data boundaries, deterministic tool permissions, and full auditability from ingestion to outcome.
+          </p>
+</div>
+<!-- Horizontal Pipeline -->
+<div class="bg-tertiary-container border border-on-tertiary-fixed-variant rounded-xl p-6 lg:p-8">
+<!-- Governance Top Bar -->
+<div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-on-tertiary-fixed-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container text-base">verified_user</span>
+<span class="font-label-mono text-label-mono text-on-tertiary">GOVERNANCE LAYER: ACTIVE</span>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<span class="px-3 py-1 rounded-lg bg-tertiary border border-on-tertiary-fixed-variant font-label-mono text-label-mono text-secondary-container">
+                Human Oversight
+              </span>
+<span class="px-3 py-1 rounded-lg bg-tertiary border border-on-tertiary-fixed-variant font-label-mono text-label-mono text-on-tertiary">
+                Role-Based Permissions
+              </span>
+<span class="px-3 py-1 rounded-lg bg-tertiary border border-on-tertiary-fixed-variant font-label-mono text-label-mono text-on-tertiary">
+                Auditability
+              </span>
+</div>
+</div>
+<!-- 6-Stage Pipeline Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 items-stretch">
+<!-- Stage 1 -->
+<div class="relative bg-tertiary border border-on-tertiary-fixed-variant rounded-xl p-5 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-mono text-label-mono text-secondary-container">01</span>
+<span class="material-symbols-outlined text-on-tertiary-container text-lg">database</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-tertiary mb-2">Business Data</h3>
+<p class="font-body-sm text-body-sm text-on-tertiary-container">ERPs, CRMs, SOPs, catalogues &amp; SQL stores.</p>
+</div>
+<div class="mt-4 pt-3 border-t border-on-tertiary-fixed-variant font-label-mono text-label-mono text-on-tertiary-container">
+                INGESTION
+              </div>
+</div>
+<!-- Stage 2 -->
+<div class="relative bg-tertiary border border-on-tertiary-fixed-variant rounded-xl p-5 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-mono text-label-mono text-secondary-container">02</span>
+<span class="material-symbols-outlined text-on-tertiary-container text-lg">hub</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-tertiary mb-2">Knowledge &amp; Context</h3>
+<p class="font-body-sm text-body-sm text-on-tertiary-container">Vector indexing, chunking &amp; ACL filtering.</p>
+</div>
+<div class="mt-4 pt-3 border-t border-on-tertiary-fixed-variant font-label-mono text-label-mono text-on-tertiary-container">
+                GROUNDING
+              </div>
+</div>
+<!-- Stage 3 -->
+<div class="relative bg-tertiary border border-secondary-container rounded-xl p-5 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-mono text-label-mono text-secondary-container">03</span>
+<span class="material-symbols-outlined text-secondary-container text-lg">neurology</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-tertiary mb-2">AI Intelligence</h3>
+<p class="font-body-sm text-body-sm text-on-tertiary-container">Reasoning models, vision &amp; synthesis.</p>
+</div>
+<div class="mt-4 pt-3 border-t border-on-tertiary-fixed-variant font-label-mono text-label-mono text-secondary-container">
+                ORCHESTRATION
+              </div>
+</div>
+<!-- Stage 4 -->
+<div class="relative bg-tertiary border border-on-tertiary-fixed-variant rounded-xl p-5 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-mono text-label-mono text-secondary-container">04</span>
+<span class="material-symbols-outlined text-on-tertiary-container text-lg">build</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-tertiary mb-2">Approved Tools</h3>
+<p class="font-body-sm text-body-sm text-on-tertiary-container">Scoped APIs, webhooks &amp; internal functions.</p>
+</div>
+<div class="mt-4 pt-3 border-t border-on-tertiary-fixed-variant font-label-mono text-label-mono text-on-tertiary-container">
+                EXECUTION
+              </div>
+</div>
+<!-- Stage 5 -->
+<div class="relative bg-tertiary border border-on-tertiary-fixed-variant rounded-xl p-5 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-mono text-label-mono text-secondary-container">05</span>
+<span class="material-symbols-outlined text-on-tertiary-container text-lg">account_tree</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-tertiary mb-2">Workflows</h3>
+<p class="font-body-sm text-body-sm text-on-tertiary-container">Multi-step routing with human approval gates.</p>
+</div>
+<div class="mt-4 pt-3 border-t border-on-tertiary-fixed-variant font-label-mono text-label-mono text-on-tertiary-container">
+                AUTOMATION
+              </div>
+</div>
+<!-- Stage 6 -->
+<div class="relative bg-tertiary border border-on-tertiary-fixed-variant rounded-xl p-5 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-mono text-label-mono text-secondary-container">06</span>
+<span class="material-symbols-outlined text-secondary-container text-lg">monitoring</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-tertiary mb-2">Business Outcomes</h3>
+<p class="font-body-sm text-body-sm text-on-tertiary-container">Audited decisions, speed &amp; operational lift.</p>
+</div>
+<div class="mt-4 pt-3 border-t border-on-tertiary-fixed-variant font-label-mono text-label-mono text-secondary-container">
+                MEASURED_ROI
+              </div>
+</div>
+</div>
+<!-- Bottom Auditability Strip -->
+<div class="mt-6 pt-5 border-t border-on-tertiary-fixed-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<span class="font-label-mono text-label-mono text-on-tertiary-container">
+              TRACEABILITY: Every prompt, retrieval source, tool call, and human sign-off is logged.
+            </span>
+<span class="font-label-mono text-label-mono text-secondary-container">
+              ZERO_TRUST_BOUNDARY
+            </span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: 9 AI Solution Pillars (Editorial Bento Grid) -->
+<section class="bg-surface py-20 lg:py-28 border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+<div>
+<span class="font-label-mono text-label-mono text-secondary block mb-3">02 / SOLUTION_PILLARS</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
+              9 AI Solution Pillars
+            </h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
+            Modular, production-engineered capabilities designed to integrate cleanly with your existing data infrastructure and operational workflows.
+          </p>
+</div>
+<!-- Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- 1. Generative AI Development (Featured 2-col on lg) -->
+<article class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant hover:border-primary rounded-xl p-6 lg:p-8 transition-colors duration-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="font-label-mono text-label-mono px-2.5 py-1 rounded-lg bg-primary-fixed text-primary">01 / GENERATIVE_AI</span>
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3">Generative AI Development</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+                Summarize, draft, and transform business information across structured and unstructured formats with deterministic guardrails and brand-aligned outputs.
+              </p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-on-surface-variant">SUMMARIZE • DRAFT • TRANSFORM</span>
+<span class="material-symbols-outlined text-on-surface-variant text-base">arrow_forward</span>
+</div>
+</article>
+<!-- 2. Agentic AI Solutions -->
+<article class="bg-surface-container-lowest border border-outline-variant hover:border-primary rounded-xl p-6 lg:p-8 transition-colors duration-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="font-label-mono text-label-mono px-2.5 py-1 rounded-lg bg-secondary-fixed text-secondary">02 / AGENTIC_AI</span>
+<span class="material-symbols-outlined text-secondary-container">schema</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Agentic AI Solutions</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Multi-step task coordination with explicit tool permissions and human approval checkpoints.
+              </p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-on-surface-variant">TOOL_PERMISSIONS</span>
+<span class="material-symbols-outlined text-on-surface-variant text-base">arrow_forward</span>
+</div>
+</article>
+<!-- 3. RAG Knowledge Assistants -->
+<article class="bg-surface-container-lowest border border-outline-variant hover:border-primary rounded-xl p-6 lg:p-8 transition-colors duration-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="font-label-mono text-label-mono px-2.5 py-1 rounded-lg bg-primary-fixed text-primary">03 / RAG_SYSTEMS</span>
+<span class="material-symbols-outlined text-primary">menu_book</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">RAG Knowledge Assistants</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Connect AI to approved docs, catalogues, and SOPs with verifiable source citations.
+              </p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-on-surface-variant">SOURCE_CITATIONS</span>
+<span class="material-symbols-outlined text-on-surface-variant text-base">arrow_forward</span>
+</div>
+</article>
+<!-- 4. Custom AI Agents -->
+<article class="bg-surface-container-lowest border border-outline-variant hover:border-primary rounded-xl p-6 lg:p-8 transition-colors duration-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="font-label-mono text-label-mono px-2.5 py-1 rounded-lg bg-primary-fixed text-primary">04 / CUSTOM_AGENTS</span>
+<span class="material-symbols-outlined text-primary">smart_toy</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Custom AI Agents</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Task-specific agents engineered for operations, sales enablement, and internal support.
+              </p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-on-surface-variant">OPS • SALES • SUPPORT</span>
+<span class="material-symbols-outlined text-on-surface-variant text-base">arrow_forward</span>
+</div>
+</article>
+<!-- 5. AI Visualizers -->
+<article class="bg-surface-container-lowest border border-outline-variant hover:border-primary rounded-xl p-6 lg:p-8 transition-colors duration-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="font-label-mono text-label-mono px-2.5 py-1 rounded-lg bg-secondary-fixed text-secondary">05 / VISUALIZERS</span>
+<span class="material-symbols-outlined text-secondary-container">view_in_ar</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">AI Visualizers</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Room, interior, marble, tile, and product visualization tailored for architectural and retail catalogues.
+              </p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-on-surface-variant">DOMAIN_RENDERING</span>
+<span class="material-symbols-outlined text-on-surface-variant text-base">arrow_forward</span>
+</div>
+</article>
+<!-- 6. AI Workflow Automation -->
+<article class="bg-surface-container-lowest border border-outline-variant hover:border-primary rounded-xl p-6 lg:p-8 transition-colors duration-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="font-label-mono text-label-mono px-2.5 py-1 rounded-lg bg-primary-fixed text-primary">06 / AUTOMATION</span>
+<span class="material-symbols-outlined text-primary">alt_route</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">AI Workflow Automation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Connect APIs, databases, and agents into resilient, event-driven operational pipelines.
+              </p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-on-surface-variant">API_ORCHESTRATION</span>
+<span class="material-symbols-outlined text-on-surface-variant text-base">arrow_forward</span>
+</div>
+</article>
+<!-- 7. AI Customer Support -->
+<article class="bg-surface-container-lowest border border-outline-variant hover:border-primary rounded-xl p-6 lg:p-8 transition-colors duration-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="font-label-mono text-label-mono px-2.5 py-1 rounded-lg bg-primary-fixed text-primary">07 / SUPPORT_AI</span>
+<span class="material-symbols-outlined text-primary">support_agent</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">AI Customer Support</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Contextual assistance grounded in account history with seamless human escalation.
+              </p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-on-surface-variant">HUMAN_ESCALATION</span>
+<span class="material-symbols-outlined text-on-surface-variant text-base">arrow_forward</span>
+</div>
+</article>
+<!-- 8. Document Intelligence -->
+<article class="bg-surface-container-lowest border border-outline-variant hover:border-primary rounded-xl p-6 lg:p-8 transition-colors duration-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="font-label-mono text-label-mono px-2.5 py-1 rounded-lg bg-primary-fixed text-primary">08 / DOC_INTELLIGENCE</span>
+<span class="material-symbols-outlined text-primary">description</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Document Intelligence</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Extract, validate, and structure data from invoices, forms, and complex contracts.
+              </p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-on-surface-variant">STRUCTURED_EXTRACTION</span>
+<span class="material-symbols-outlined text-on-surface-variant text-base">arrow_forward</span>
+</div>
+</article>
+<!-- 9. AI Product Search & Discovery (Featured full-width or 2-col on lg) -->
+<article class="md:col-span-2 lg:col-span-3 bg-surface-container-low border border-outline-variant hover:border-primary rounded-xl p-6 lg:p-8 transition-colors duration-200 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+<div class="max-w-2xl">
+<div class="flex items-center gap-3 mb-4">
+<span class="font-label-mono text-label-mono px-2.5 py-1 rounded-lg bg-secondary-fixed text-secondary">09 / SEARCH_DISCOVERY</span>
+<span class="material-symbols-outlined text-secondary-container">manage_search</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">AI Product Search &amp; Discovery</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Natural-language catalogue search and intent-aware recommendations that understand technical specifications, SKUs, and buyer context.
+              </p>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<span class="font-label-mono text-label-mono text-on-surface-variant">SEMANTIC_CATALOGUE</span>
+<a class="inline-flex items-center justify-center bg-primary-container text-on-primary hover:bg-primary text-label-lg font-label-lg px-5 py-2.5 rounded-lg transition-colors duration-200" href="/book-demo">
+                Explore Search
+              </a>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- Section 3: Responsible AI & Human Oversight -->
+<section class="bg-surface-container-lowest py-20 lg:py-28 border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="max-w-2xl mb-14">
+<span class="font-label-mono text-label-mono text-secondary block mb-3">03 / GOVERNANCE_&amp;_CONTROL</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-4">
+            Responsible AI &amp; Human Oversight
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Enterprise AI requires deterministic boundaries. We build governance directly into the application layer—never as an afterthought.
+          </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Column 1 -->
+<div class="bg-surface border border-outline-variant rounded-xl p-6 lg:p-8">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Role-Based Access Control</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Every query, retrieval, and tool invocation respects existing user permissions and organizational data boundaries.
+            </p>
+</div>
+<!-- Column 2 -->
+<div class="bg-surface border border-outline-variant rounded-xl p-6 lg:p-8">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed text-secondary flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">fact_check</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Source Grounding &amp; Citations</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Responses are anchored to verified internal documents with inline citations so teams can audit every claim.
+            </p>
+</div>
+<!-- Column 3 -->
+<div class="bg-surface border border-outline-variant rounded-xl p-6 lg:p-8">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">person_check</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Human-in-the-Loop Validation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              High-impact actions and external communications pause for explicit human review and sign-off before execution.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Deep Indigo CTA Banner -->
+<section class="bg-primary-container text-on-primary py-16 lg:py-24">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+<div class="max-w-2xl">
+<span class="font-label-mono text-label-mono text-secondary-container block mb-3">READY_TO_BUILD</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-primary mb-4">
+              Deploy AI Systems Built for Production.
+            </h2>
+<p class="font-body-lg text-body-lg text-primary-fixed-dim">
+              Partner with our engineering team to scope, architect, and ship permission-aware AI tailored to your operations.
+            </p>
+</div>
+<div class="flex flex-wrap items-center gap-4 shrink-0">
+<a class="inline-flex items-center justify-center bg-secondary-container text-on-primary hover:bg-secondary text-label-lg font-label-lg px-6 py-3 rounded-lg transition-colors duration-200" href="/book-consultation">
+              Book a Consultation
+            </a>
+<a class="inline-flex items-center justify-center border border-on-primary-container text-on-primary hover:bg-primary text-label-lg font-label-lg px-6 py-3 rounded-lg transition-colors duration-200" href="/ai-consulting">
+              Explore AI Consulting
+            </a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low dark:bg-tertiary border-t border-outline-variant dark:border-outline">
+<div class="w-full max-w-7xl mx-auto px-6 lg:px-8 py-12">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-8 border-b border-outline-variant">
+<div>
+<a class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary font-bold" href="/">
+            Navkriti AI
+          </a>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-2 max-w-sm">
+            Enterprise AI consulting, custom technology engineering, and digital transformation.
+          </p>
+</div>
+<nav aria-label="Footer navigation" class="flex flex-wrap gap-x-6 gap-y-3">
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/ai-consulting">AI Consulting</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/services">Engineering Services</a>
+<a class="text-label-lg font-label-lg text-primary dark:text-inverse-primary transition-colors duration-200" href="/ai-solutions">AI Solutions</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/industries">Industries</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/company">Company &amp; Resources</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/privacy">Privacy Policy</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/terms">Terms</a>
+</nav>
+</div>
+<div class="pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+          © 2025 Navkriti AI. All rights reserved.
+        </p>
+<span class="font-label-mono text-label-mono text-on-surface-variant">
+          ENTERPRISE_AI_ENGINEERING
+        </span>
+</div>
+</div>
+</footer>
+<script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+  </script>
+</body></html>

@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+
+<html class="light scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Readiness Assessment | Navkriti AI</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "inverse-surface": "#213145",
+            "on-tertiary-container": "#8188a0",
+            "on-error": "#ffffff",
+            "surface-container-high": "#dce9ff",
+            "on-error-container": "#93000a",
+            "surface-dim": "#cbdbf5",
+            "on-tertiary-fixed": "#131b2e",
+            "primary": "#070235",
+            "secondary-fixed": "#ffdbca",
+            "surface-container-highest": "#d3e4fe",
+            "surface-container": "#e5eeff",
+            "background": "#f8f9ff",
+            "tertiary-fixed": "#dae2fd",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#783200",
+            "inverse-on-surface": "#eaf1ff",
+            "primary-container": "#1e1b4b",
+            "on-surface": "#0b1c30",
+            "on-tertiary": "#ffffff",
+            "surface-variant": "#d3e4fe",
+            "on-surface-variant": "#47464f",
+            "error-container": "#ffdad6",
+            "tertiary-container": "#192135",
+            "on-secondary-fixed": "#341100",
+            "on-primary-fixed-variant": "#444173",
+            "surface-bright": "#f8f9ff",
+            "inverse-primary": "#c4c1fb",
+            "on-tertiary-fixed-variant": "#3f465c",
+            "on-background": "#0b1c30",
+            "outline-variant": "#c8c5d0",
+            "surface-container-low": "#eff4ff",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#ffb690",
+            "tertiary-fixed-dim": "#bec6e0",
+            "primary-fixed": "#e3dfff",
+            "secondary-container": "#fd761a",
+            "surface-tint": "#5b598c",
+            "surface": "#f8f9ff",
+            "tertiary": "#030a1d",
+            "primary-fixed-dim": "#c4c1fb",
+            "on-primary-container": "#8683ba",
+            "secondary": "#9d4300",
+            "on-primary-fixed": "#181445",
+            "outline": "#787680",
+            "on-secondary-container": "#5c2400"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "label-mono": ["Geist Mono"]
+          },
+          "fontSize": {
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-mono": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 lg:px-8 py-4">
+<a class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary font-bold tracking-tight flex items-center gap-2" href="/">
+<span class="w-2.5 h-2.5 rounded-DEFAULT bg-secondary-container inline-block"></span>
+        Navkriti AI
+      </a>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-200 px-2 py-1 rounded-lg" href="/services">Services</a>
+<a class="text-label-lg font-label-lg text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pb-1 transition-colors duration-200 px-2 py-1" href="/ai-consulting">AI Consulting</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-200 px-2 py-1 rounded-lg" href="/ai-solutions">AI Solutions</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-200 px-2 py-1 rounded-lg" href="/industries">Industries</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-200 px-2 py-1 rounded-lg" href="/our-work">Our Work</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-200 px-2 py-1 rounded-lg" href="/insights">Insights</a>
+</nav>
+<div class="flex items-center gap-3">
+<a class="bg-primary-container text-on-primary text-label-lg font-label-lg px-4 py-2.5 rounded-lg hover:bg-tertiary transition-colors duration-200" href="#schedule-assessment">
+          Book a Consultation
+        </a>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="bg-surface-container-lowest border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-6 lg:px-8 pt-10 pb-16 lg:pt-14 lg:pb-24">
+<!-- Breadcrumbs -->
+<nav aria-label="Breadcrumb" class="mb-8">
+<ol class="flex flex-wrap items-center gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="/">Home</a></li>
+<li class="text-outline">/</li>
+<li><a class="hover:text-primary transition-colors" href="/ai-consulting">AI Consulting</a></li>
+<li class="text-outline">/</li>
+<li aria-current="page" class="text-primary font-medium">AI Readiness Assessment</li>
+</ol>
+</nav>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+<div class="lg:col-span-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-secondary-fixed/40 border border-secondary-fixed mb-6">
+<span class="font-label-mono text-label-mono text-secondary uppercase tracking-wider">AI CONSULTING • DIAGNOSTIC FRAMEWORK</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile lg:font-display-lg lg:text-display-lg text-primary mb-6">
+              AI Readiness Assessment: Know Where You Stand Before You Invest.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mb-10">
+              Evaluate your data quality, existing software, integrations, infrastructure, business processes, and organizational readiness before committing engineering budget.
+            </p>
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+<a class="inline-flex justify-center items-center gap-2 bg-secondary-container text-on-primary font-label-lg text-label-lg px-6 py-3.5 rounded-lg hover:bg-secondary transition-colors duration-200" href="#schedule-assessment">
+<span>Schedule a Readiness Assessment</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<a class="inline-flex justify-center items-center gap-2 bg-surface-container-lowest border border-outline-variant text-on-surface font-label-lg text-label-lg px-6 py-3.5 rounded-lg hover:bg-surface-container-low transition-colors duration-200" href="#deliverables">
+<span>Explore Consulting Deliverables</span>
+</a>
+</div>
+</div>
+<!-- Editorial Metadata Card -->
+<div class="lg:col-span-4 bg-surface-container-low border border-outline-variant rounded-xl p-6 lg:p-7">
+<div class="font-label-mono text-label-mono text-on-surface-variant mb-4">DIAGNOSTIC PARAMETERS</div>
+<dl class="space-y-4 divide-y divide-outline-variant">
+<div class="pt-0 flex justify-between items-baseline">
+<dt class="font-body-sm text-body-sm text-on-surface-variant">Typical Duration</dt>
+<dd class="font-label-mono text-label-mono text-primary font-medium">2–4 Weeks</dd>
+</div>
+<div class="pt-4 flex justify-between items-baseline">
+<dt class="font-body-sm text-body-sm text-on-surface-variant">Evaluation Domains</dt>
+<dd class="font-label-mono text-label-mono text-primary font-medium">6 Core Pillars</dd>
+</div>
+<div class="pt-4 flex justify-between items-baseline">
+<dt class="font-body-sm text-body-sm text-on-surface-variant">Primary Output</dt>
+<dd class="font-label-mono text-label-mono text-primary font-medium">Scorecard &amp; Roadmap</dd>
+</div>
+<div class="pt-4 flex justify-between items-baseline">
+<dt class="font-body-sm text-body-sm text-on-surface-variant">Target Stakeholders</dt>
+<dd class="font-label-mono text-label-mono text-primary font-medium">CTO, VP Eng, Data</dd>
+</div>
+</dl>
+</div>
+</div>
+</div>
+</section>
+<!-- 1. 6 Assessment Pillars Grid -->
+<section class="bg-surface py-16 lg:py-24 border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="max-w-3xl mb-12 lg:mb-16">
+<div class="font-label-mono text-label-mono text-secondary mb-3">01 / EVALUATION ARCHITECTURE</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile lg:font-headline-lg lg:text-headline-lg text-primary mb-4">
+            Six Pillars of Enterprise AI Readiness
+          </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            A rigorous, non-hyped inspection of the technical, operational, and governance foundations required to ship reliable production AI.
+          </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Pillar 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 hover:border-primary-container transition-colors duration-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-5">
+<span class="font-label-mono text-label-mono text-secondary bg-secondary-fixed/40 px-2.5 py-1 rounded-lg">PILLAR 01</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="database">database</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-3">Data Quality &amp; Accessibility</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Audit data completeness, lineage, labeling consistency, and warehouse accessibility to determine whether your data can support model training or RAG pipelines.
+              </p>
+</div>
+</div>
+<!-- Pillar 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 hover:border-primary-container transition-colors duration-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-5">
+<span class="font-label-mono text-label-mono text-secondary bg-secondary-fixed/40 px-2.5 py-1 rounded-lg">PILLAR 02</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="api">api</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-3">Existing Software &amp; APIs</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Evaluate ERP, CRM, and internal service interfaces for API maturity, webhook support, rate limits, and integration readiness without brittle workarounds.
+              </p>
+</div>
+</div>
+<!-- Pillar 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 hover:border-primary-container transition-colors duration-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-5">
+<span class="font-label-mono text-label-mono text-secondary bg-secondary-fixed/40 px-2.5 py-1 rounded-lg">PILLAR 03</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="security">security</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-3">Infrastructure &amp; Security</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Review cloud topology, compute provisioning, VPC isolation, IAM policies, and secrets management to ensure secure inference and data residency.
+              </p>
+</div>
+</div>
+<!-- Pillar 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 hover:border-primary-container transition-colors duration-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-5">
+<span class="font-label-mono text-label-mono text-secondary bg-secondary-fixed/40 px-2.5 py-1 rounded-lg">PILLAR 04</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="account_tree">account_tree</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-3">Business Process Maturity</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Map human-in-the-loop workflows, exception handling, and decision bottlenecks to identify where automation delivers measurable operational leverage.
+              </p>
+</div>
+</div>
+<!-- Pillar 5 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 hover:border-primary-container transition-colors duration-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-5">
+<span class="font-label-mono text-label-mono text-secondary bg-secondary-fixed/40 px-2.5 py-1 rounded-lg">PILLAR 05</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="groups">groups</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-3">Team &amp; Organizational Readiness</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Assess internal engineering capacity, MLOps/LLMOps skill gaps, executive sponsorship, and change-management readiness across product teams.
+              </p>
+</div>
+</div>
+<!-- Pillar 6 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 hover:border-primary-container transition-colors duration-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-5">
+<span class="font-label-mono text-label-mono text-secondary bg-secondary-fixed/40 px-2.5 py-1 rounded-lg">PILLAR 06</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="verified_user">verified_user</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-3">Governance &amp; Compliance</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Examine PII handling, audit logging, model evaluation guardrails, and regulatory alignment (SOC 2, GDPR, HIPAA, EU AI Act) before deployment.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Interactive Readiness Scorecard Preview -->
+<section class="bg-surface-container-low py-16 lg:py-24 border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+<div class="max-w-2xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-primary-fixed text-on-primary-fixed mb-3">
+<span class="font-label-mono text-label-mono">Illustrative Diagnostic Output</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile lg:font-headline-lg lg:text-headline-lg text-primary">
+              Interactive Readiness Scorecard Preview
+            </h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+            Select a domain below to inspect how Navkriti AI synthesizes technical findings into quantified readiness scores and prioritized actions.
+          </p>
+</div>
+<!-- Product Interface Preview Frame -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-full overflow-hidden">
+<!-- Top Chrome -->
+<div class="bg-surface-container-low border-b border-outline-variant px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
+<span class="font-label-mono text-label-mono text-primary">NAVKRT-DIAGNOSTIC-V2.4 // ENTERPRISE_READINESS_REPORT</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-mono text-label-mono text-on-surface-variant">OVERALL COMPOSITE:</span>
+<span class="font-label-mono text-label-mono bg-primary-container text-on-primary px-2.5 py-1 rounded-lg">68% — CONDITIONAL GO</span>
+</div>
+</div>
+<div class="p-6 lg:p-8">
+<!-- 4 Score Cards (Interactive Tabs) -->
+<div aria-label="Readiness Domains" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8" role="tablist">
+<button class="score-tab text-left p-4 rounded-xl border border-primary-container bg-primary-fixed/30 transition-all duration-200 focus:outline-none" data-domain="data" type="button">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-mono text-label-mono text-on-surface-variant">DATA</span>
+<span class="font-label-mono text-label-mono text-primary font-semibold">74%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 74%"></div>
+</div>
+</button>
+<button class="score-tab text-left p-4 rounded-xl border border-outline-variant bg-surface-container-lowest hover:border-primary-container transition-all duration-200 focus:outline-none" data-domain="systems" type="button">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-mono text-label-mono text-on-surface-variant">SYSTEMS</span>
+<span class="font-label-mono text-label-mono text-secondary font-semibold">61%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 61%"></div>
+</div>
+</button>
+<button class="score-tab text-left p-4 rounded-xl border border-outline-variant bg-surface-container-lowest hover:border-primary-container transition-all duration-200 focus:outline-none" data-domain="processes" type="button">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-mono text-label-mono text-on-surface-variant">PROCESSES</span>
+<span class="font-label-mono text-label-mono text-primary font-semibold">68%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 68%"></div>
+</div>
+</button>
+<button class="score-tab text-left p-4 rounded-xl border border-outline-variant bg-surface-container-lowest hover:border-primary-container transition-all duration-200 focus:outline-none" data-domain="governance" type="button">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-mono text-label-mono text-on-surface-variant">GOVERNANCE</span>
+<span class="font-label-mono text-label-mono text-primary font-semibold">70%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 70%"></div>
+</div>
+</button>
+</div>
+<!-- Dynamic Detail Panel -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 border-t border-outline-variant" id="scorecard-detail">
+<div class="lg:col-span-6">
+<div class="font-label-mono text-label-mono text-secondary mb-2" id="detail-eyebrow">DOMAIN 01 // DATA QUALITY &amp; ACCESSIBILITY (74%)</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4" id="detail-title">Key Diagnostic Findings</h3>
+<ul class="space-y-3" id="detail-findings">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-container text-[20px] mt-0.5" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Core transactional schemas in Snowflake are well-documented with 94% completeness.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-container text-[20px] mt-0.5" data-icon="warning">warning</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Unstructured PDFs and support transcripts lack standardized metadata tagging for RAG indexing.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-container text-[20px] mt-0.5" data-icon="warning">warning</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Cross-region replication introduces a 4-hour latency on customer entitlement updates.</span>
+</li>
+</ul>
+</div>
+<div class="lg:col-span-6 bg-surface-container-low border border-outline-variant rounded-xl p-6">
+<div class="font-label-mono text-label-mono text-primary mb-2">RECOMMENDED NEXT STEPS</div>
+<ul class="space-y-3" id="detail-actions">
+<li class="flex items-start gap-3">
+<span class="font-label-mono text-label-mono text-secondary mt-1">01</span>
+<span class="font-body-md text-body-md text-on-surface">Deploy an automated document-chunking and metadata enrichment pipeline before vector ingestion.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="font-label-mono text-label-mono text-secondary mt-1">02</span>
+<span class="font-body-md text-body-md text-on-surface">Establish a CDC (Change Data Capture) stream for real-time entitlement sync.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="font-label-mono text-label-mono text-secondary mt-1">03</span>
+<span class="font-body-md text-body-md text-on-surface">Define golden evaluation datasets (200+ QA pairs) from historical support tickets.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. What You Receive (Deliverables) -->
+<section class="bg-surface-container-lowest py-16 lg:py-24 border-b border-outline-variant" id="deliverables">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="max-w-3xl mb-12 lg:mb-16">
+<div class="font-label-mono text-label-mono text-secondary mb-3">02 / TANGIBLE OUTPUTS</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile lg:font-headline-lg lg:text-headline-lg text-primary mb-4">
+            What You Receive
+          </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            Every assessment concludes with executive-ready artifacts engineered for immediate decision-making and budget allocation.
+          </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="border border-outline-variant rounded-xl p-6 lg:p-8 bg-surface">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary-container" data-icon="assessment">assessment</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Readiness Scorecard</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Quantified maturity ratings across all 6 pillars, benchmarked against enterprise production standards with clear go/no-go thresholds.
+            </p>
+</div>
+<div class="border border-outline-variant rounded-xl p-6 lg:p-8 bg-surface">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary-container" data-icon="hub">hub</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Data &amp; Integration Audit</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              A technical inventory of data sources, schema health, API capabilities, and architectural bottlenecks affecting AI deployment.
+            </p>
+</div>
+<div class="border border-outline-variant rounded-xl p-6 lg:p-8 bg-surface">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary-container" data-icon="shield">shield</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Risk &amp; Gap Analysis</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Explicit identification of security exposures, compliance gaps, hallucination risks, and organizational skill deficits with mitigation strategies.
+            </p>
+</div>
+<div class="border border-outline-variant rounded-xl p-6 lg:p-8 bg-surface">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary-container" data-icon="route">route</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Prioritized Action Plan</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              A sequenced 90-day remediation and pilot roadmap detailing engineering effort, infrastructure prerequisites, and projected ROI.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Engagement Process & FAQs -->
+<section class="bg-surface py-16 lg:py-24 border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<!-- Engagement Process -->
+<div class="mb-20">
+<div class="max-w-3xl mb-12">
+<div class="font-label-mono text-label-mono text-secondary mb-3">03 / ENGAGEMENT PROCESS</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile lg:font-headline-lg lg:text-headline-lg text-primary">
+              Four-Step Diagnostic Cadence
+            </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="font-label-mono text-label-mono text-secondary mb-3">STEP 01</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Discovery &amp; Interviews</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Structured sessions with engineering, data, product, and compliance leads to align on business objectives and constraints.
+              </p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="font-label-mono text-label-mono text-secondary mb-3">STEP 02</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Technical &amp; Data Audit</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Hands-on inspection of repositories, data pipelines, APIs, cloud architecture, and security controls.
+              </p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="font-label-mono text-label-mono text-secondary mb-3">STEP 03</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Readiness Scoring</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Quantitative scoring across all 6 pillars, isolating high-leverage opportunities and critical blockers.
+              </p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="font-label-mono text-label-mono text-secondary mb-3">STEP 04</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Executive Readout</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Leadership presentation of the Scorecard, Risk Analysis, and 90-day Prioritized Action Plan.
+              </p>
+</div>
+</div>
+</div>
+<!-- FAQs -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+<div class="lg:col-span-4">
+<div class="font-label-mono text-label-mono text-secondary mb-3">04 / FAQ</div>
+<h2 class="font-headline-md text-headline-md text-primary mb-3">
+              Common Questions
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Clarity on scope, security, and how our assessment integrates with your internal engineering teams.
+            </p>
+</div>
+<div class="lg:col-span-8 divide-y divide-outline-variant border-t border-b border-outline-variant">
+<div class="py-5">
+<button aria-expanded="true" class="faq-toggle w-full flex justify-between items-center text-left gap-4" type="button">
+<span class="font-headline-sm text-headline-sm text-primary">How long does an AI Readiness Assessment take?</span>
+<span class="material-symbols-outlined text-primary-container transition-transform duration-200 rotate-180" data-icon="expand_more">expand_more</span>
+</button>
+<div class="faq-content mt-3 font-body-md text-body-md text-on-surface-variant">
+                Most assessments are completed in 2 to 4 weeks, depending on the number of data sources, legacy systems, and business units in scope.
+              </div>
+</div>
+<div class="py-5">
+<button aria-expanded="false" class="faq-toggle w-full flex justify-between items-center text-left gap-4" type="button">
+<span class="font-headline-sm text-headline-sm text-primary">Do we need to share sensitive production data?</span>
+<span class="material-symbols-outlined text-primary-container transition-transform duration-200" data-icon="expand_more">expand_more</span>
+</button>
+<div class="faq-content hidden mt-3 font-body-md text-body-md text-on-surface-variant">
+                No. We evaluate schema definitions, sample anonymized records, architecture diagrams, and metadata within your own secure environment under strict NDA.
+              </div>
+</div>
+<div class="py-5">
+<button aria-expanded="false" class="faq-toggle w-full flex justify-between items-center text-left gap-4" type="button">
+<span class="font-headline-sm text-headline-sm text-primary">What happens if our readiness score is low in certain areas?</span>
+<span class="material-symbols-outlined text-primary-container transition-transform duration-200" data-icon="expand_more">expand_more</span>
+</button>
+<div class="faq-content hidden mt-3 font-body-md text-body-md text-on-surface-variant">
+                Identifying gaps early is the primary value of the assessment. Your Prioritized Action Plan outlines exact remediation steps so you can fix foundational issues before spending engineering budget on AI models.
+              </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Deep Indigo Final CTA Section -->
+<section class="bg-primary-container text-on-primary py-16 lg:py-24" id="schedule-assessment">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="max-w-3xl">
+<div class="font-label-mono text-label-mono text-inverse-primary mb-4">NEXT STEP // DIAGNOSTIC ENGAGEMENT</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile lg:font-headline-lg lg:text-headline-lg text-on-primary mb-6">
+            Ready to Assess Your Organization's AI Readiness?
+          </h2>
+<p class="font-body-lg text-body-lg text-primary-fixed mb-8">
+            Schedule a technical scoping call with our principal architects to define your assessment timeline and evaluation scope.
+          </p>
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+<a class="inline-flex justify-center items-center gap-2 bg-secondary-container text-on-primary font-label-lg text-label-lg px-6 py-3.5 rounded-lg hover:bg-secondary transition-colors duration-200" href="/contact">
+<span>Schedule a Readiness Assessment</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<a class="inline-flex justify-center items-center gap-2 border border-on-primary-container text-on-primary font-label-lg text-label-lg px-6 py-3.5 rounded-lg hover:bg-tertiary-container transition-colors duration-200" href="/ai-consulting">
+<span>Back to AI Consulting</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low dark:bg-tertiary border-t border-outline-variant dark:border-outline">
+<div class="w-full max-w-7xl mx-auto px-6 lg:px-8 py-12">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-8 border-b border-outline-variant dark:border-outline">
+<div>
+<a class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary font-bold tracking-tight flex items-center gap-2" href="/">
+<span class="w-2.5 h-2.5 rounded-DEFAULT bg-secondary-container inline-block"></span>
+            Navkriti AI
+          </a>
+</div>
+<nav class="flex flex-wrap gap-x-6 gap-y-3">
+<a class="text-label-lg font-label-lg text-primary dark:text-inverse-primary hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/ai-consulting">AI Consulting</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/services">Engineering Services</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/ai-solutions">AI Solutions</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/industries">Industries</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/company">Company &amp; Resources</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/privacy-policy">Privacy Policy</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="/terms">Terms</a>
+</nav>
+</div>
+<div class="pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<p class="text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant">© 2025 Navkriti AI. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script>
+    // Interactive Scorecard Tabs
+    const domainData = {
+      data: {
+        eyebrow: "DOMAIN 01 // DATA QUALITY & ACCESSIBILITY (74%)",
+        findings: [
+          { icon: "check_circle", color: "text-primary-container", text: "Core transactional schemas in Snowflake are well-documented with 94% completeness." },
+          { icon: "warning", color: "text-secondary-container", text: "Unstructured PDFs and support transcripts lack standardized metadata tagging for RAG indexing." },
+          { icon: "warning", color: "text-secondary-container", text: "Cross-region replication introduces a 4-hour latency on customer entitlement updates." }
+        ],
+        actions: [
+          "Deploy an automated document-chunking and metadata enrichment pipeline before vector ingestion.",
+          "Establish a CDC (Change Data Capture) stream for real-time entitlement sync.",
+          "Define golden evaluation datasets (200+ QA pairs) from historical support tickets."
+        ]
+      },
+      systems: {
+        eyebrow: "DOMAIN 02 // EXISTING SOFTWARE & APIS (61%)",
+        findings: [
+          { icon: "warning", color: "text-secondary-container", text: "Legacy ERP exposes SOAP endpoints without rate-limiting or idempotency keys." },
+          { icon: "check_circle", color: "text-primary-container", text: "Internal microservices use OpenAPI 3.0 specs with OAuth2 service-to-service auth." },
+          { icon: "warning", color: "text-secondary-container", text: "No unified API gateway exists to meter or cache LLM-driven tool calls." }
+        ],
+        actions: [
+          "Wrap legacy ERP endpoints behind a lightweight REST/GraphQL facade with circuit breakers.",
+          "Introduce an AI gateway for centralized token metering, caching, and fallback routing.",
+          "Standardize webhook retry policies for asynchronous agentic workflows."
+        ]
+      },
+      processes: {
+        eyebrow: "DOMAIN 03 // BUSINESS PROCESS MATURITY (68%)",
+        findings: [
+          { icon: "check_circle", color: "text-primary-container", text: "Tier-1 triage workflows have clear SLAs and documented escalation trees." },
+          { icon: "warning", color: "text-secondary-container", text: "Exception handling in procurement relies on ad-hoc email approvals." },
+          { icon: "check_circle", color: "text-primary-container", text: "Operations leads have identified 3 high-volume bottlenecks with measurable baseline KPIs." }
+        ],
+        actions: [
+          "Codify procurement exception rules into deterministic guardrails before introducing AI.",
+          "Design human-in-the-loop review queues for confidence scores below 0.85.",
+          "Instrument baseline cycle-time telemetry prior to pilot launch."
+        ]
+      },
+      governance: {
+        eyebrow: "DOMAIN 04 // GOVERNANCE & COMPLIANCE (70%)",
+        findings: [
+          { icon: "check_circle", color: "text-primary-container", text: "SOC 2 Type II controls and VPC isolation are enforced across production workloads." },
+          { icon: "warning", color: "text-secondary-container", text: "No formal PII redaction layer exists prior to external model API calls." },
+          { icon: "warning", color: "text-secondary-container", text: "Prompt/response audit logging is not yet centralized for compliance review." }
+        ],
+        actions: [
+          "Deploy inline PII detection and masking middleware on all outbound inference requests.",
+          "Enable immutable prompt, context, and output logging with 90-day retention.",
+          "Establish an AI review board sign-off checklist for production model promotions."
+        ]
+      }
+    };
+
+    const tabs = document.querySelectorAll(".score-tab");
+    const detailEyebrow = document.getElementById("detail-eyebrow");
+    const detailFindings = document.getElementById("detail-findings");
+    const detailActions = document.getElementById("detail-actions");
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => {
+          t.classList.remove("border-primary-container", "bg-primary-fixed/30");
+          t.classList.add("border-outline-variant", "bg-surface-container-lowest");
+        });
+        tab.classList.remove("border-outline-variant", "bg-surface-container-lowest");
+        tab.classList.add("border-primary-container", "bg-primary-fixed/30");
+
+        const data = domainData[tab.dataset.domain];
+        detailEyebrow.textContent = data.eyebrow;
+
+        detailFindings.innerHTML = data.findings.map(f => `
+          <li class="flex items-start gap-3">
+            <span class="material-symbols-outlined ${f.color} text-[20px] mt-0.5" data-icon="${f.icon}">${f.icon}</span>
+            <span class="font-body-md text-body-md text-on-surface-variant">${f.text}</span>
+          </li>
+        `).join("");
+
+        detailActions.innerHTML = data.actions.map((a, idx) => `
+          <li class="flex items-start gap-3">
+            <span class="font-label-mono text-label-mono text-secondary mt-1">0${idx + 1}</span>
+            <span class="font-body-md text-body-md text-on-surface">${a}</span>
+          </li>
+        `).join("");
+      });
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll(".faq-toggle").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const expanded = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", !expanded);
+        const icon = btn.querySelector(".material-symbols-outlined");
+        const content = btn.nextElementSibling;
+        if (expanded) {
+          content.classList.add("hidden");
+          icon.classList.remove("rotate-180");
+        } else {
+          content.classList.remove("hidden");
+          icon.classList.add("rotate-180");
+        }
+      });
+    });
+  </script>
+</body></html>
