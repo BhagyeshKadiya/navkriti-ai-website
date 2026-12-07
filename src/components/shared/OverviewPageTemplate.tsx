@@ -61,25 +61,32 @@ export function OverviewPageTemplate({
     <>
       <JsonLd data={collectionSchema} />
 
-      <section className="swiss-grid-bg border-b border-border bg-surface-white py-16 lg:py-24">
+      <section className="hero-ambient border-b border-border bg-surface-white py-16 lg:py-24">
         <div className="container-editorial">
           <div className="max-w-3xl">
-            <Badge variant="default">{eyebrow}</Badge>
-            <h1 className="mt-5 text-display-lg text-ink-primary">{headline}</h1>
-            <p className="mt-5 text-base leading-7 text-ink-muted md:text-lg md:leading-8">
+            <div className="animate-hero-in">
+              <Badge variant="default">{eyebrow}</Badge>
+            </div>
+            <h1 className="animate-hero-in animate-hero-delay-1 mt-5 text-display-lg text-ink-primary">
+              {headline}
+            </h1>
+            <p className="animate-hero-in animate-hero-delay-2 mt-5 text-base leading-7 text-ink-muted md:text-lg md:leading-8">
               {subheadline}
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="animate-hero-in animate-hero-delay-3 mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact"
-                className="inline-flex h-12 items-center gap-2 rounded-sm bg-brand-secondary px-6 text-sm font-medium text-white transition-colors hover:bg-brand-secondary-hover"
+                className="btn-modern group inline-flex h-12 items-center gap-2 rounded-sm bg-brand-secondary px-6 text-sm font-medium text-white shadow-xs hover:bg-brand-secondary-hover"
               >
                 <span>Book AI Consultation</span>
-                <ArrowRight className="size-4" aria-hidden="true" />
+                <ArrowRight
+                  className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
               <Link
                 href="/work"
-                className="inline-flex h-12 items-center rounded-sm border border-border px-6 text-sm font-medium text-ink-primary transition-colors hover:bg-surface-light"
+                className="btn-modern inline-flex h-12 items-center rounded-sm border border-border bg-surface-white px-6 text-sm font-medium text-ink-primary hover:border-brand-primary/40 hover:bg-surface-light"
               >
                 View Case Studies
               </Link>
@@ -98,7 +105,7 @@ export function OverviewPageTemplate({
 
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
             {items.map((item) => (
-              <Card key={item.href} interactive className="h-full">
+              <Card key={item.href} interactive className="card-elevate h-full">
                 <CardHeader>
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-xs font-medium text-brand-secondary-accessible">
@@ -124,10 +131,13 @@ export function OverviewPageTemplate({
                 <CardFooter>
                   <Link
                     href={item.href}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-primary hover:underline"
+                    className="group inline-flex items-center gap-1.5 text-sm font-medium text-brand-primary hover:underline"
                   >
                     <span>Explore {item.title}</span>
-                    <ArrowRight className="size-4" aria-hidden="true" />
+                    <ArrowRight
+                      className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
                   </Link>
                 </CardFooter>
               </Card>
@@ -147,7 +157,7 @@ export function OverviewPageTemplate({
             {principles.map((p, idx) => (
               <div
                 key={p.title}
-                className="rounded-lg border border-border-dark bg-brand-tertiary-deep p-6"
+                className="card-elevate-dark rounded-lg border border-border-dark bg-brand-tertiary-deep p-6 hover:border-brand-secondary-bright/60"
               >
                 <span className="font-mono text-xs text-orange-400">
                   0{idx + 1}

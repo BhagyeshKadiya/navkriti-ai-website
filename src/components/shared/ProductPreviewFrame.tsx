@@ -55,7 +55,7 @@ export function ProductPreviewFrame({
         <div className="flex items-center gap-2">
           <span
             aria-hidden="true"
-            className="size-2 rounded-full bg-brand-secondary"
+            className="animate-telemetry-pulse size-2 rounded-full bg-brand-secondary-bright"
           />
           <span className="font-mono text-xs font-medium tracking-wider uppercase">
             {title}
@@ -77,10 +77,10 @@ export function ProductPreviewFrame({
             <div
               key={metric.label}
               className={cn(
-                "rounded-lg border p-3.5",
+                "rounded-lg border p-3.5 transition-colors duration-200",
                 isDark
-                  ? "border-border-dark bg-white/[0.03]"
-                  : "border-border bg-surface-light"
+                  ? "border-border-dark bg-white/[0.03] hover:border-slate-600 hover:bg-white/[0.06]"
+                  : "border-border bg-surface-light hover:border-brand-primary/30"
               )}
             >
               <div

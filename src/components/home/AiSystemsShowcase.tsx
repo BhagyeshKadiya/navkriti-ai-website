@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeader } from "@/components/shared/SectionHeader";
-import { Reveal } from "@/components/motion/Reveal";
+import { StaggerItem, StaggerList } from "@/components/motion/StaggerList";
 
 const SYSTEMS = [
   {
@@ -41,36 +41,37 @@ export function AiSystemsShowcase() {
           theme="dark"
         />
 
-        <Reveal className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <StaggerList className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
           {SYSTEMS.map((sys) => (
-            <Link
-              key={sys.href}
-              href={sys.href}
-              className="group flex flex-col justify-between rounded-lg border border-border-dark bg-brand-tertiary-deep p-6 transition-colors hover:border-brand-secondary"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-medium tracking-wider text-orange-400">
-                    {sys.tag}
-                  </span>
-                  <ArrowUpRight
-                    className="size-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
-                    aria-hidden="true"
-                  />
+            <StaggerItem key={sys.href} className="h-full">
+              <Link
+                href={sys.href}
+                className="card-elevate-dark group flex h-full flex-col justify-between rounded-lg border border-border-dark bg-brand-tertiary-deep p-6 hover:border-brand-secondary-bright/70"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-medium tracking-wider text-orange-400">
+                      {sys.tag}
+                    </span>
+                    <ArrowUpRight
+                      className="size-4 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <h3 className="mt-4 font-display text-xl font-semibold text-white">
+                    {sys.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-6 text-slate-400">
+                    {sys.summary}
+                  </p>
                 </div>
-                <h3 className="mt-4 font-display text-xl font-semibold text-white">
-                  {sys.title}
-                </h3>
-                <p className="mt-3 text-sm leading-6 text-slate-400">
-                  {sys.summary}
-                </p>
-              </div>
-              <div className="mt-6 border-t border-border-dark pt-4 font-mono text-xs text-indigo-200">
-                BENCHMARK &middot; {sys.metric}
-              </div>
-            </Link>
+                <div className="mt-6 border-t border-border-dark pt-4 font-mono text-xs text-indigo-200">
+                  BENCHMARK &middot; {sys.metric}
+                </div>
+              </Link>
+            </StaggerItem>
           ))}
-        </Reveal>
+        </StaggerList>
       </div>
     </section>
   );

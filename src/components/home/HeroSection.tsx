@@ -38,38 +38,49 @@ const TRUST_SIGNALS = [
 
 export function HeroSection() {
   return (
-    <section className="swiss-grid-bg border-b border-border bg-surface-white py-16 lg:py-24">
+    <section className="hero-ambient border-b border-border bg-surface-white py-16 lg:py-24">
       <div className="container-editorial">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <Badge variant="orange">Enterprise AI &amp; Software Engineering</Badge>
-            <h1 className="mt-5 text-display-lg text-ink-primary">
+            <div className="animate-hero-in">
+              <Badge variant="orange" className="gap-2">
+                <span
+                  aria-hidden="true"
+                  className="animate-telemetry-pulse inline-block size-1.5 rounded-full bg-brand-secondary"
+                />
+                Enterprise AI &amp; Software Engineering
+              </Badge>
+            </div>
+            <h1 className="animate-hero-in animate-hero-delay-1 mt-5 text-display-lg text-ink-primary">
               Transform Your Business with AI &amp; Intelligent Technology.
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-7 text-ink-muted md:text-lg md:leading-8">
+            <p className="animate-hero-in animate-hero-delay-2 mt-5 max-w-xl text-base leading-7 text-ink-muted md:text-lg md:leading-8">
               Navkriti AI partners with CTOs, founders, and operating leaders to
               design, build, and govern custom AI agents, RAG knowledge
               assistants, visualizers, and mission-critical web &amp; mobile
               platforms.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="animate-hero-in animate-hero-delay-3 mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact"
-                className="inline-flex h-12 items-center gap-2 rounded-sm bg-brand-secondary px-6 text-sm font-medium text-white transition-colors hover:bg-brand-secondary-hover focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2"
+                className="btn-modern group inline-flex h-12 items-center gap-2 rounded-sm bg-brand-secondary px-6 text-sm font-medium text-white shadow-xs hover:bg-brand-secondary-hover focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2"
               >
                 <span>Book AI Consultation</span>
-                <ArrowRight className="size-4" aria-hidden="true" />
+                <ArrowRight
+                  className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
               <Link
                 href="/work"
-                className="inline-flex h-12 items-center rounded-sm border border-border px-6 text-sm font-medium text-ink-primary transition-colors hover:bg-surface-light focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2"
+                className="btn-modern inline-flex h-12 items-center rounded-sm border border-border bg-surface-white px-6 text-sm font-medium text-ink-primary hover:border-brand-primary/40 hover:bg-surface-light focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2"
               >
                 Explore Case Studies
               </Link>
             </div>
 
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 border-t border-border pt-6 text-xs font-medium text-ink-muted">
+            <ul className="animate-hero-in animate-hero-delay-4 mt-8 flex flex-wrap gap-x-6 gap-y-2.5 border-t border-border pt-6 text-xs font-medium text-ink-muted">
               {TRUST_SIGNALS.map((signal) => (
                 <li key={signal} className="flex items-center gap-2">
                   <CheckCircle2
@@ -82,7 +93,7 @@ export function HeroSection() {
             </ul>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="animate-hero-in animate-hero-delay-2 lg:col-span-6">
             <ProductPreviewFrame
               title="Navkriti Production AI Control Plane"
               endpoint="vpc://enterprise-prod.navkriti.ai"

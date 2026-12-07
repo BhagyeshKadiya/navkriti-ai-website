@@ -1,9 +1,16 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OpenGraphImage() {
+  const logoBuffer = readFileSync(
+    join(process.cwd(), "public/images/navkriti-logo.png")
+  );
+  const logoSrc = `data:image/png;base64,${logoBuffer.toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
@@ -13,39 +20,30 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#0F172A",
-          color: "#FFFFFF",
-          padding: "72px",
+          backgroundColor: "#F8FAFC",
+          color: "#0F172A",
+          padding: "68px 72px",
           fontFamily: "sans-serif",
+          borderTop: "8px solid #C2410C",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "16px",
-            fontSize: "28px",
-            fontWeight: 700,
-          }}
-        >
-          <span
-            style={{
-              backgroundColor: "#1E1B4B",
-              padding: "10px 16px",
-              borderRadius: "6px",
-              border: "1px solid #334155",
-            }}
-          >
-            NA
-          </span>
-          <span>Navkriti.AI</span>
+        <div style={{ display: "flex", alignItems: "center" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- Satori ImageResponse requires standard img */}
+          <img
+            src={logoSrc}
+            alt="Navkriti AI"
+            width={248}
+            height={75}
+            style={{ objectFit: "contain" }}
+          />
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
-              fontSize: "20px",
-              color: "#F97316",
+              fontSize: "19px",
+              fontWeight: 600,
+              color: "#C2410C",
               letterSpacing: "0.08em",
               textTransform: "uppercase",
             }}
@@ -54,10 +52,11 @@ export default function OpenGraphImage() {
           </div>
           <div
             style={{
-              fontSize: "58px",
+              fontSize: "54px",
               fontWeight: 700,
               lineHeight: 1.12,
-              maxWidth: "960px",
+              color: "#111827",
+              maxWidth: "980px",
             }}
           >
             Production-grade AI systems engineered for real enterprise leverage.
@@ -69,13 +68,13 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             fontSize: "20px",
-            color: "#94A3B8",
-            borderTop: "1px solid #1E293B",
+            color: "#475569",
+            borderTop: "1px solid #E2E8F0",
             paddingTop: "24px",
           }}
         >
           <span>Agentic AI · Private RAG · Visualizers · Next.js Engineering</span>
-          <span>navkriti.ai</span>
+          <span style={{ fontWeight: 600, color: "#1E1B4B" }}>navkriti.ai</span>
         </div>
       </div>
     ),

@@ -95,10 +95,10 @@ export function CapabilitiesGrid() {
             const Icon = pillar.icon;
             return (
               <StaggerItem key={pillar.code} className="h-full">
-                <Card interactive className="h-full">
+                <Card interactive className="card-elevate group/card h-full">
                   <CardHeader>
                     <div className="flex items-center justify-between">
-                      <span className="flex size-10 items-center justify-center rounded-sm bg-tint-indigo text-brand-primary">
+                      <span className="flex size-10 items-center justify-center rounded-sm bg-tint-indigo text-brand-primary transition-transform duration-300 group-hover/card:scale-105">
                         <Icon className="size-5" aria-hidden="true" />
                       </span>
                       <span className="font-mono text-xs font-medium text-ink-muted">
@@ -114,11 +114,11 @@ export function CapabilitiesGrid() {
                         <li key={item.href}>
                           <Link
                             href={item.href}
-                            className="flex items-center justify-between py-2.5 text-sm font-medium text-ink-primary transition-colors hover:text-brand-primary"
+                            className="group/link flex items-center justify-between py-2.5 text-sm font-medium text-ink-primary transition-colors hover:text-brand-primary"
                           >
                             <span>{item.label}</span>
                             <ArrowRight
-                              className="size-3.5 text-ink-muted"
+                              className="size-3.5 text-ink-muted transition-transform duration-200 group-hover/link:translate-x-1 group-hover/link:text-brand-primary"
                               aria-hidden="true"
                             />
                           </Link>
@@ -129,10 +129,13 @@ export function CapabilitiesGrid() {
                   <CardFooter>
                     <Link
                       href={pillar.href}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-primary hover:underline"
+                      className="group/cta inline-flex items-center gap-1.5 text-sm font-medium text-brand-primary hover:underline"
                     >
                       <span>Explore {pillar.title}</span>
-                      <ArrowRight className="size-4" aria-hidden="true" />
+                      <ArrowRight
+                        className="size-4 transition-transform duration-200 group-hover/cta:translate-x-1"
+                        aria-hidden="true"
+                      />
                     </Link>
                   </CardFooter>
                 </Card>

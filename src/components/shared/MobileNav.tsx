@@ -41,10 +41,10 @@ export function MobileNav() {
             <Image
               src="/images/navkriti-logo.png"
               alt="Navkriti AI"
-              width={801}
-              height={198}
-              sizes="136px"
-              className="h-7 w-auto"
+              width={909}
+              height={275}
+              sizes="144px"
+              className="h-8 w-auto"
             />
           </SheetHeader>
           <nav aria-label="Mobile navigation" className="flex flex-col p-6">

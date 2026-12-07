@@ -25,7 +25,7 @@ export function StaggerList({
       className={className}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: "some" }}
       variants={{
         hidden: {},
         visible: {
@@ -57,11 +57,12 @@ export function StaggerItem({
     <motion.div
       className={className}
       variants={{
-        hidden: { opacity: 0, y: 14 },
+        hidden: { opacity: 0, y: 18, scale: 0.985 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] },
+          scale: 1,
+          transition: { duration: 0.52, ease: [0.22, 1, 0.36, 1] },
         },
       }}
     >

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { SectionHeader } from "@/components/shared/SectionHeader";
+import { StaggerItem, StaggerList } from "@/components/motion/StaggerList";
 
 const ENGAGEMENT_STEPS = [
   {
@@ -61,29 +62,28 @@ export function ProcessAndProof() {
           description="No open-ended R&D black boxes. Every milestone produces verifiable engineering artifacts."
         />
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <StaggerList className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
           {ENGAGEMENT_STEPS.map((item) => (
-            <div
-              key={item.step}
-              className="flex flex-col rounded-lg border border-border bg-surface-white p-6"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-sm font-medium text-brand-secondary-accessible">
-                  {item.step}
-                </span>
-                <span className="font-mono text-xs text-ink-muted">
-                  {item.duration}
-                </span>
+            <StaggerItem key={item.step} className="h-full">
+              <div className="card-elevate flex h-full flex-col rounded-lg border border-border bg-surface-white p-6 hover:border-brand-primary/40">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-sm font-medium text-brand-secondary-accessible">
+                    {item.step}
+                  </span>
+                  <span className="font-mono text-xs text-ink-muted">
+                    {item.duration}
+                  </span>
+                </div>
+                <h3 className="mt-4 font-display text-lg font-semibold text-ink-primary">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-ink-muted">
+                  {item.detail}
+                </p>
               </div>
-              <h3 className="mt-4 font-display text-lg font-semibold text-ink-primary">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-ink-muted">
-                {item.detail}
-              </p>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerList>
 
         <div className="mt-20 border-t border-border pt-16">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
@@ -93,43 +93,48 @@ export function ProcessAndProof() {
             />
             <Link
               href="/work"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-primary hover:underline"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-brand-primary hover:underline"
             >
               <span>All case studies</span>
-              <ArrowRight className="size-4" aria-hidden="true" />
+              <ArrowRight
+                className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </Link>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <StaggerList className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
             {FEATURED_OUTCOMES.map((study) => (
-              <div
-                key={study.title}
-                className="flex flex-col justify-between rounded-lg border border-border bg-surface-light p-8"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Badge variant="default">{study.sector}</Badge>
-                    <Badge variant="orange">{study.metric}</Badge>
+              <StaggerItem key={study.title} className="h-full">
+                <div className="card-elevate flex h-full flex-col justify-between rounded-lg border border-border bg-surface-light p-8 hover:border-brand-primary/40">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <Badge variant="default">{study.sector}</Badge>
+                      <Badge variant="orange">{study.metric}</Badge>
+                    </div>
+                    <h3 className="mt-5 font-display text-xl font-semibold text-ink-primary">
+                      {study.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-6 text-ink-muted">
+                      {study.summary}
+                    </p>
                   </div>
-                  <h3 className="mt-5 font-display text-xl font-semibold text-ink-primary">
-                    {study.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-6 text-ink-muted">
-                    {study.summary}
-                  </p>
+                  <div className="mt-6 pt-4">
+                    <Link
+                      href="/work"
+                      className="group inline-flex items-center gap-1.5 text-sm font-medium text-brand-primary hover:underline"
+                    >
+                      <span>Read architecture breakdown</span>
+                      <ArrowRight
+                        className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </div>
                 </div>
-                <div className="mt-6 pt-4">
-                  <Link
-                    href="/work"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-primary hover:underline"
-                  >
-                    <span>Read architecture breakdown</span>
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerList>
         </div>
       </div>
     </section>
