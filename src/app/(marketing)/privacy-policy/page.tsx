@@ -35,14 +35,24 @@ export default function PrivacyPolicyPage() {
             </h2>
             <p className="mt-2">
               {businessConfig.name} ({businessConfig.address.formattedAddress})
-              provides custom software development, artificial intelligence
-              solutions, business automation and technology consulting services.
-              You can reach us by telephone on{" "}
+              provides custom software development, website and mobile app
+              development, artificial intelligence solutions, business
+              automation and technology consulting services. You can reach us by
+              telephone on{" "}
               <a
                 href={businessConfig.contact.phoneHref}
                 className="font-medium text-brand-primary underline"
               >
                 {businessConfig.contact.phoneDisplay}
+              </a>{" "}
+              or on WhatsApp at{" "}
+              <a
+                href={businessConfig.contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#15803d] underline"
+              >
+                {businessConfig.contact.whatsappDisplay}
               </a>
               .
             </p>
@@ -53,44 +63,62 @@ export default function PrivacyPolicyPage() {
               2. Information Collected Through Enquiries
             </h2>
             <p className="mt-2">
-              When you contact us by telephone or submit an active online
-              enquiry form, we collect only the business contact details you
-              choose to provide—such as your name, company or practice name,
-              email address, telephone number, industry and general project
-              requirements—for the purpose of responding to your enquiry.
+              When you contact us by telephone, WhatsApp or our website enquiry
+              form, we collect only the business contact details you choose to
+              provide—such as your full name, company or clinic name, email
+              address, telephone number, industry, service interest, business
+              location, general project requirements and non-personal page
+              referral context.
             </p>
             <p className="mt-2">
-              Please do not submit patient medical records, sensitive personal
-              health data, passwords or confidential documents through public
-              website forms.
-            </p>
-          </div>
-
-          <div>
-            <h2 className="text-headline-sm text-ink-primary">
-              3. How We Use Your Information
-            </h2>
-            <p className="mt-2">
-              We use enquiry details solely to understand your business
-              requirements, communicate with you about requested services or
-              consultations, and protect our website against automated spam or
-              misuse. We do not sell visitor contact details to third parties.
+              Please do not include confidential business records or sensitive
+              patient information, medical records, passwords or payment
+              credentials in website enquiries.
             </p>
           </div>
 
           <div>
             <h2 className="text-headline-sm text-ink-primary">
-              4. Contacting Us About Privacy
+              3. How We Store, Access &amp; Use Your Information
             </h2>
             <p className="mt-2">
-              If you have questions about how your enquiry information is
-              handled or wish to request correction or deletion of details
-              shared with us, please call{" "}
+              Enquiry details are stored securely using managed cloud database
+              infrastructure and accessed strictly by authorised{" "}
+              {businessConfig.name} personnel solely to understand your business
+              requirements, respond to your consultation request and protect the
+              website against automated spam.
+            </p>
+            <p className="mt-2">
+              We do not sell visitor contact details, expose customer enquiry
+              records to search engines or AI crawlers, or use submitted
+              enquiry data for AI model training.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-headline-sm text-ink-primary">
+              4. Data Retention &amp; Privacy Requests
+            </h2>
+            <p className="mt-2">
+              We retain business enquiry records only as long as reasonably
+              needed to respond to your enquiry or maintain ordinary business
+              communication, after which records are reviewed for archival or
+              deletion. If you wish to request access, correction or deletion of
+              details shared with us, please call{" "}
               <a
                 href={businessConfig.contact.phoneHref}
                 className="font-medium text-brand-primary underline"
               >
                 {businessConfig.contact.phoneDisplay}
+              </a>{" "}
+              or message us on WhatsApp at{" "}
+              <a
+                href={businessConfig.contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#15803d] underline"
+              >
+                {businessConfig.contact.whatsappDisplay}
               </a>
               .
             </p>

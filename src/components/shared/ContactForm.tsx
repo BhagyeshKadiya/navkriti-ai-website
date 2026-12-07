@@ -49,7 +49,24 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
 
   async function onSubmit(values: ContactFormValues) {
     setServerError(null);
-    const result = await submitConsultationRequest(values);
+    const searchParams =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search)
+        : null;
+    const payload: ContactFormValues = {
+      ...values,
+      sourcePath:
+        typeof window !== "undefined" ? window.location.pathname : "/contact",
+      referralSource:
+        typeof document !== "undefined" && document.referrer
+          ? document.referrer.slice(0, 200)
+          : "",
+      utmSource: searchParams?.get("utm_source")?.slice(0, 100) ?? "",
+      utmMedium: searchParams?.get("utm_medium")?.slice(0, 100) ?? "",
+      utmCampaign: searchParams?.get("utm_campaign")?.slice(0, 100) ?? "",
+    };
+
+    const result = await submitConsultationRequest(payload);
     if (!result.success) {
       trackConversionEvent("contact_form_submit_error", {
         location: "contact_form",
@@ -149,9 +166,8 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
           </h2>
         </div>
         <p className="mt-3 text-sm leading-6 text-ink-primary">
-          Thank you for sharing your requirements with {businessConfig.name}.
-          Your enquiry has been recorded and our team will get in touch to
-          discuss suitable options.
+          Thank you for sharing your requirements. Your enquiry has been
+          received.
         </p>
         <p className="mt-4 font-mono text-xs text-brand-primary">
           REFERENCE ID: {submittedRef}
@@ -179,8 +195,9 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
           Share Your Project or Business Requirements
         </h2>
         <p className="mt-1 text-xs leading-5 text-ink-muted">
-          All fields marked with * are required. Please do not submit patient
-          medical records, passwords or confidential documents.
+          All fields marked with * are required. Please do not include
+          confidential business records or sensitive patient information in your
+          enquiry.
         </p>
       </div>
 
@@ -408,7 +425,39 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
           role="alert"
           className="rounded-sm border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"
         >
-          {serverError}
+          <p>{serverError}</p>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <a
+              href={businessConfig.contact.phoneHref}
+              onClick={() =>
+                trackConversionEvent("phone_click", {
+                  location: "contact_form_error",
+                  pagePath: "/contact",
+                })
+              }
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-primary underline hover:text-brand-secondary"
+            >
+              <Phone className="size-3.5" aria-hidden="true" />
+              <span>Call {businessConfig.contact.phoneDisplay}</span>
+            </a>
+            <a
+              href={buildWhatsAppUrl(
+                "Hello Navkriti AI, I would like to discuss a project requirement."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackConversionEvent("whatsapp_click", {
+                  location: "contact_form_error",
+                  pagePath: "/contact",
+                })
+              }
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#15803d] underline hover:text-[#166534]"
+            >
+              <WhatsAppIcon className="size-3.5 shrink-0" />
+              <span>WhatsApp {businessConfig.contact.whatsappDisplay}</span>
+            </a>
+          </div>
         </div>
       ) : null}
 
@@ -434,7 +483,7 @@ export function ContactForm({ isBackendConfigured = true }: ContactFormProps) {
             </>
           ) : (
             <>
-              <span>Submit Enquiry</span>
+              <span>Discuss My Project</span>
               <ArrowRight className="size-4" aria-hidden="true" />
             </>
           )}

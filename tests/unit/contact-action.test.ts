@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { submitConsultationRequest } from "@/actions/contact";
+import * as enquiriesDb from "@/lib/db/enquiries";
 import { isLeadDeliveryConfigured } from "@/lib/lead-delivery";
 import { resetRateLimitStore } from "@/lib/rate-limit";
 import {
@@ -19,7 +20,7 @@ const validInput = {
   email: "rohan@stoneexports.example",
   phone: "+91 90000 11111",
   industry: INDUSTRY_OPTIONS[0],
-  service: SERVICE_INTEREST_OPTIONS[8],
+  service: SERVICE_INTEREST_OPTIONS[9],
   location: "Vapi, Gujarat",
   requirements:
     "Looking to explore an AI surface visualizer and slab catalogue for our showroom.",
@@ -27,6 +28,7 @@ const validInput = {
 };
 
 const ENV_KEYS = [
+  "DATABASE_URL",
   "RESEND_API_KEY",
   "CONTACT_TO_EMAIL",
   "CONTACT_FROM_EMAIL",
@@ -48,12 +50,57 @@ describe("submitConsultationRequest Server Action", () => {
     }
   });
 
-  it("never simulates success when no backend delivery provider is configured", async () => {
+  it("never simulates success when no database or backend delivery provider is configured", async () => {
     expect(isLeadDeliveryConfigured()).toBe(false);
     const res = await submitConsultationRequest(validInput);
     expect(res.success).toBe(false);
     if (!res.success) {
       expect(res.error).toContain("+91 92135 60608");
+      expect(res.error).toContain("+91 90231 00608");
+    }
+  });
+
+  it("persists to Neon PostgreSQL when DATABASE_URL is set even if email notifications fail", async () => {
+    process.env.DATABASE_URL =
+      "postgresql://user:pass@host.neon.tech/navkriti?sslmode=require";
+    process.env.RESEND_API_KEY = "re_test_key";
+    process.env.CONTACT_TO_EMAIL = "owner@verified-domain.example";
+    process.env.CONTACT_FROM_EMAIL = "Website <no-reply@verified-domain.example>";
+
+    expect(isLeadDeliveryConfigured()).toBe(true);
+
+    vi.spyOn(enquiriesDb, "insertEnquiry").mockResolvedValueOnce({
+      id: "11111111-1111-4111-8111-111111111111",
+      referenceId: "NK-DBOK",
+      createdAt: "2026-12-07T09:00:00.000Z",
+      deduplicated: false,
+    });
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      new Response("Email timeout", { status: 502 })
+    );
+
+    const res = await submitConsultationRequest(validInput);
+    expect(res.success).toBe(true);
+    if (res.success) {
+      expect(res.data.referenceId).toBe("NK-DBOK");
+      expect(res.data.persistedToDatabase).toBe(true);
+    }
+  });
+
+  it("returns safe error without leaking DATABASE_URL when database persistence fails", async () => {
+    process.env.DATABASE_URL =
+      "postgresql://user:supersecret@host.neon.tech/navkriti?sslmode=require";
+
+    vi.spyOn(enquiriesDb, "insertEnquiry").mockRejectedValueOnce(
+      new Error("connection failed to secret host")
+    );
+
+    const res = await submitConsultationRequest(validInput);
+    expect(res.success).toBe(false);
+    if (!res.success) {
+      expect(res.error).toContain("We couldn't submit your enquiry");
+      expect(res.error).not.toContain("supersecret");
+      expect(res.error).not.toContain("postgresql://");
     }
   });
 
