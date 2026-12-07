@@ -234,10 +234,24 @@ test.describe("Verified NAP, click-to-call, Contact compliance, SEO & headers", 
     const robots = await request.get("/robots.txt");
     expect(robots.status()).toBe(200);
     const robotsText = await robots.text();
-    expect(robotsText).toContain("Allow: /");
-    expect(robotsText).toContain("Disallow: /admin/");
-    expect(robotsText).toContain("Disallow: /api/");
-    expect(robotsText).not.toContain("Disallow: /_next/");
+    for (const bot of [
+      "*",
+      "Googlebot",
+      "Google-Extended",
+      "OAI-SearchBot",
+      "ChatGPT-User",
+      "GPTBot",
+      "PerplexityBot",
+      "Perplexity-User",
+      "Claude-SearchBot",
+      "Claude-User",
+      "ClaudeBot",
+      "Applebot",
+      "Applebot-Extended",
+    ]) {
+      expect(robotsText).toContain(`User-Agent: ${bot}\nAllow: /`);
+    }
+    expect(robotsText).not.toContain("Disallow:");
     expect(robotsText).toContain(
       `Sitemap: ${businessConfig.siteUrl}/sitemap.xml`
     );
