@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { businessConfig } from "@/lib/business-config";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Use",
   description: `Website terms of use for ${businessConfig.name}.`,
-  alternates: { canonical: `${businessConfig.siteUrl}/terms` },
-};
+  routePath: "/terms",
+});
 
 export default function TermsPage() {
   return (
@@ -70,6 +71,15 @@ export default function TermsPage() {
                 className="font-medium text-brand-primary underline"
               >
                 {businessConfig.contact.phoneDisplay}
+              </a>{" "}
+              or message us on WhatsApp at{" "}
+              <a
+                href={businessConfig.contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#15803d] underline"
+              >
+                {businessConfig.contact.whatsappDisplay}
               </a>
               .
             </p>

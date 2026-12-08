@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { businessConfig } from "@/lib/business-config";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description: `Learn how ${businessConfig.name} handles enquiry information and respects visitor privacy.`,
-  alternates: { canonical: `${businessConfig.siteUrl}/privacy-policy` },
-};
+  routePath: "/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (

@@ -16,16 +16,15 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { businessConfig } from "@/lib/business-config";
 import { LOCATION_PAGES } from "@/lib/data/locations";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
-  title: {
-    absolute:
-      "Locations We Serve — Silvassa, Gujarat, Mumbai & India | Navkriti AI",
-  },
+export const metadata: Metadata = buildPageMetadata({
+  title: "Locations We Serve — Silvassa, Gujarat, Mumbai & India | Navkriti AI",
   description:
     "Based in Naroli, Silvassa, Navkriti AI works with businesses across Dadra & Nagar Haveli, Gujarat, Mumbai, India and international markets for websites, mobile apps, software and AI.",
-  alternates: { canonical: `${businessConfig.siteUrl}/locations` },
-};
+  routePath: "/locations",
+  absoluteTitle: true,
+});
 
 const REGIONAL_LIST = [
   LOCATION_PAGES.silvassa,
@@ -43,11 +42,20 @@ export default function LocationsOverviewPage() {
     description:
       "Supporting businesses across Silvassa, Dadra & Nagar Haveli, Gujarat, Mumbai, India and international markets.",
     url: pageUrl,
+    isPartOf: {
+      "@id": `${businessConfig.siteUrl}/#website`,
+    },
   };
+
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Locations We Serve", path: "/locations" },
+  ]);
 
   return (
     <>
       <JsonLd data={schema} />
+      <JsonLd data={breadcrumbSchema} />
 
       <section className="hero-ambient border-b border-border bg-surface-white py-16 lg:py-24">
         <div className="container-editorial">

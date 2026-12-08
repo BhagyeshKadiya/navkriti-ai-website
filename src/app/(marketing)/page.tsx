@@ -6,18 +6,17 @@ import { IndustriesMatrix } from "@/components/home/IndustriesMatrix";
 import { ProcessAndProof } from "@/components/home/ProcessAndProof";
 import { CtaBanner } from "@/components/shared/CtaBanner";
 import { FaqSection, type FaqItem } from "@/components/shared/FaqSection";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { businessConfig } from "@/lib/business-config";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "AI, Websites, Mobile Apps & Custom Software | Navkriti AI",
-  },
+export const metadata: Metadata = buildPageMetadata({
+  title: "AI, Websites, Mobile Apps & Custom Software | Navkriti AI",
   description:
     "Based in Naroli, Silvassa, Navkriti AI develops custom websites, Android and iOS mobile apps, business software, CRM systems and AI solutions across India and internationally.",
-  alternates: {
-    canonical: businessConfig.siteUrl,
-  },
-};
+  routePath: "/",
+  absoluteTitle: true,
+});
 
 const HOME_FAQS: FaqItem[] = [
   {
@@ -75,9 +74,27 @@ const HOME_FAQS: FaqItem[] = [
   },
 ];
 
+const homePageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${businessConfig.siteUrl}/#webpage`,
+  name: "AI, Websites, Mobile Apps & Custom Software | Navkriti AI",
+  description:
+    "Based in Naroli, Silvassa, Navkriti AI develops custom websites, Android and iOS mobile apps, business software, CRM systems and AI solutions across India and internationally.",
+  url: businessConfig.siteUrl,
+  inLanguage: "en-IN",
+  isPartOf: {
+    "@id": `${businessConfig.siteUrl}/#website`,
+  },
+  about: {
+    "@id": `${businessConfig.siteUrl}/#organization`,
+  },
+};
+
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={homePageSchema} />
       <HeroSection />
       <CapabilitiesGrid />
       <AiSystemsShowcase />

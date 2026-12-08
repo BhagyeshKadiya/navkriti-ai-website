@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SolutionPageTemplate } from "@/components/shared/SolutionPageTemplate";
 import { AI_SOLUTIONS_PAGES } from "@/lib/data/ai-solutions";
-import { SITE_CONFIG } from "@/lib/navigation";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
 export function generateStaticParams() {
   return Object.keys(AI_SOLUTIONS_PAGES).map((slug) => ({ slug }));
@@ -16,11 +16,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const page = AI_SOLUTIONS_PAGES[slug];
   if (!page) return {};
-  return {
+  return buildPageMetadata({
     title: page.seoTitle,
     description: page.seoDescription,
-    alternates: { canonical: `${SITE_CONFIG.url}${page.routePath}` },
-  };
+    routePath: page.routePath,
+  });
 }
 
 export default async function AiSolutionDetailPage({

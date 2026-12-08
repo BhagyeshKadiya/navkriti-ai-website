@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import { OverviewPageTemplate } from "@/components/shared/OverviewPageTemplate";
 import { businessConfig } from "@/lib/business-config";
 import { SERVICES_OVERVIEW_ITEMS } from "@/lib/data/services";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Custom Software Development Services | Navkriti AI",
-  },
+export const metadata: Metadata = buildPageMetadata({
+  title: "Custom Software Development Services | Navkriti AI",
   description:
     "Explore custom software, web applications, mobile apps, CRM development, business management systems and application integration services.",
-  alternates: { canonical: `${businessConfig.siteUrl}/services` },
-};
+  routePath: "/services",
+  absoluteTitle: true,
+});
 
 export default function ServicesOverviewPage() {
   return (

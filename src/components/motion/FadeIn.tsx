@@ -25,8 +25,8 @@ export function FadeIn({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y: 10 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true, amount: "some" }}
       transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
     >

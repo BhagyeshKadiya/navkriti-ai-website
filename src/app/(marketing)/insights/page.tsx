@@ -14,15 +14,15 @@ import { CtaBanner } from "@/components/shared/CtaBanner";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { businessConfig } from "@/lib/business-config";
 import { INSIGHT_ARTICLES } from "@/lib/data/insights";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Insights & Business Technology Guides | Navkriti AI",
-  },
+export const metadata: Metadata = buildPageMetadata({
+  title: "Insights & Business Technology Guides | Navkriti AI",
   description:
     "Plain-English educational guides from Navkriti AI answering practical questions on Agentic AI, RAG knowledge assistants, custom software, visual search and search optimisation.",
-  alternates: { canonical: `${businessConfig.siteUrl}/insights` },
-};
+  routePath: "/insights",
+  absoluteTitle: true,
+});
 
 export default function InsightsPage() {
   const blogSchema = {
@@ -32,11 +32,20 @@ export default function InsightsPage() {
     description:
       "Educational guides answering practical business questions on custom software, AI applications and digital visibility.",
     url: `${businessConfig.siteUrl}/insights`,
+    isPartOf: {
+      "@id": `${businessConfig.siteUrl}/#website`,
+    },
   };
+
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Insights", path: "/insights" },
+  ]);
 
   return (
     <>
       <JsonLd data={blogSchema} />
+      <JsonLd data={breadcrumbSchema} />
 
       <section className="hero-ambient border-b border-border bg-surface-white py-16 lg:py-24">
         <div className="container-editorial max-w-3xl">

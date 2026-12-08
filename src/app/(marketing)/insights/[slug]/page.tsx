@@ -7,6 +7,7 @@ import { CtaBanner } from "@/components/shared/CtaBanner";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { businessConfig } from "@/lib/business-config";
 import { INSIGHT_ARTICLES, INSIGHTS_BY_SLUG } from "@/lib/data/insights";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo-metadata";
 
 export function generateStaticParams() {
   return INSIGHT_ARTICLES.map((article) => ({ slug: article.slug }));
@@ -20,11 +21,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = INSIGHTS_BY_SLUG[slug];
   if (!article) return {};
-  return {
+  return buildPageMetadata({
     title: article.seoTitle,
     description: article.seoDescription,
-    alternates: { canonical: `${businessConfig.siteUrl}/insights/${article.slug}` },
-  };
+    routePath: `/insights/${article.slug}`,
+    type: "article",
+  });
 }
 
 export default async function InsightArticlePage({
@@ -43,47 +45,28 @@ export default async function InsightArticlePage({
     "@type": "Article",
     headline: article.title,
     description: article.seoDescription,
+    datePublished: "2026-12-07",
+    dateModified: "2026-12-08",
+    image: {
+      "@type": "ImageObject",
+      url: `${businessConfig.siteUrl}/opengraph-image`,
+      width: 1200,
+      height: 630,
+    },
     author: {
-      "@type": "Organization",
-      name: businessConfig.name,
-      url: businessConfig.siteUrl,
+      "@id": `${businessConfig.siteUrl}/#organization`,
     },
     publisher: {
-      "@type": "Organization",
-      name: businessConfig.name,
-      url: businessConfig.siteUrl,
-      logo: {
-        "@type": "ImageObject",
-        url: `${businessConfig.siteUrl}/images/navkriti-logo.png`,
-      },
+      "@id": `${businessConfig.siteUrl}/#organization`,
     },
     mainEntityOfPage: articleUrl,
   };
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: businessConfig.siteUrl,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Insights",
-        item: `${businessConfig.siteUrl}/insights`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: article.title,
-        item: articleUrl,
-      },
-    ],
-  };
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Insights", path: "/insights" },
+    { name: article.title, path: `/insights/${article.slug}` },
+  ]);
 
   return (
     <>

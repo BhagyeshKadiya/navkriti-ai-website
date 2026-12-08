@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import { OverviewPageTemplate } from "@/components/shared/OverviewPageTemplate";
-import { businessConfig } from "@/lib/business-config";
 import { INDUSTRIES_OVERVIEW_ITEMS } from "@/lib/data/industries";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Industry Software & AI Solutions | Navkriti AI",
-  },
+export const metadata: Metadata = buildPageMetadata({
+  title: "Industry Software & AI Solutions | Navkriti AI",
   description:
     "Explore custom software, CRM systems, visualizers and practical AI solutions across healthcare clinics, marble and stone, real estate, salons and enterprises.",
-  alternates: { canonical: `${businessConfig.siteUrl}/industries` },
-};
+  routePath: "/industries",
+  absoluteTitle: true,
+});
 
 export default function IndustriesOverviewPage() {
   return (

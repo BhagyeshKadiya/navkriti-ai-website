@@ -20,15 +20,15 @@ import {
   PRODUCT_SOLUTION_GROUPS,
   PRODUCT_STATUS_LABELS,
 } from "@/lib/data/products";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Products & Industry Software Solutions | Navkriti AI",
-  },
+export const metadata: Metadata = buildPageMetadata({
+  title: "Products & Industry Software Solutions | Navkriti AI",
   description:
     "Explore adaptable software and AI solution blueprints across marble and stone, healthcare clinics, e-commerce, enterprises, real estate and salons.",
-  alternates: { canonical: `${businessConfig.siteUrl}/products-solutions` },
-};
+  routePath: "/products-solutions",
+  absoluteTitle: true,
+});
 
 export default function ProductsSolutionsPage() {
   const pageUrl = `${businessConfig.siteUrl}/products-solutions`;
@@ -40,11 +40,43 @@ export default function ProductsSolutionsPage() {
     description:
       "Industry-specific applications and software solutions that can be adapted around your business requirements.",
     url: pageUrl,
+    isPartOf: {
+      "@id": `${businessConfig.siteUrl}/#website`,
+    },
   };
+
+  const allProductItems = PRODUCT_SOLUTION_GROUPS.flatMap((group) =>
+    group.items.map((item) => ({
+      name: item.name,
+      description: item.summary,
+      url: `${pageUrl}#${group.id}`,
+    }))
+  );
+
+  const itemListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Products & Industry Software Solutions",
+    numberOfItems: allProductItems.length,
+    itemListElement: allProductItems.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      description: item.description,
+      url: item.url,
+    })),
+  };
+
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Products & Solutions", path: "/products-solutions" },
+  ]);
 
   return (
     <>
       <JsonLd data={pageSchema} />
+      <JsonLd data={itemListSchema} />
+      <JsonLd data={breadcrumbSchema} />
 
       <section className="hero-ambient border-b border-border bg-surface-white py-16 lg:py-24">
         <div className="container-editorial">

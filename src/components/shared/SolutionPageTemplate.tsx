@@ -17,6 +17,7 @@ import { FaqSection, type FaqItem } from "@/components/shared/FaqSection";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { businessConfig } from "@/lib/business-config";
+import { buildBreadcrumbSchema } from "@/lib/seo-metadata";
 
 export interface SolutionPageData {
   slug: string;
@@ -57,39 +58,17 @@ export function SolutionPageTemplate({ data }: { data: SolutionPageData }) {
     name: data.title,
     description: data.seoDescription,
     provider: {
-      "@type": "Organization",
-      name: businessConfig.name,
-      url: businessConfig.siteUrl,
-      telephone: businessConfig.contact.phoneE164,
+      "@id": `${businessConfig.siteUrl}/#organization`,
     },
     areaServed: businessConfig.serviceAreas,
     url: pageUrl,
   };
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: businessConfig.siteUrl,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: data.category,
-        item: `${businessConfig.siteUrl}${data.categoryHref}`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: data.title,
-        item: pageUrl,
-      },
-    ],
-  };
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: data.category, path: data.categoryHref },
+    { name: data.title, path: data.routePath },
+  ]);
 
   return (
     <>

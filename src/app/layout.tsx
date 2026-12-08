@@ -63,7 +63,10 @@ const organizationSchema = {
   slogan: businessConfig.tagline,
   description: businessConfig.description,
   url: businessConfig.siteUrl,
-  logo: `${businessConfig.siteUrl}/images/navkriti-logo.png`,
+  logo: {
+    "@type": "ImageObject",
+    url: `${businessConfig.siteUrl}/images/navkriti-logo.png`,
+  },
   telephone: businessConfig.contact.phoneE164,
   ...(businessConfig.contact.email
     ? { email: businessConfig.contact.email }
@@ -110,6 +113,7 @@ const websiteSchema = {
   "@id": `${businessConfig.siteUrl}/#website`,
   name: businessConfig.name,
   url: businessConfig.siteUrl,
+  inLanguage: "en-IN",
   description: businessConfig.description,
   publisher: {
     "@id": `${businessConfig.siteUrl}/#organization`,
