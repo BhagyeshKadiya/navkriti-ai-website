@@ -17,6 +17,8 @@ const PUBLIC_CRAWLER_USER_AGENTS = [
   "Applebot-Extended",
 ] as const;
 
+const PROTECTED_PATHS = ["/admin/", "/api/"];
+
 export default function robots(): MetadataRoute.Robots {
   if (isPreviewDeployment()) {
     // Allow crawlers to inspect preview HTML so they honour meta noindex.
@@ -25,6 +27,7 @@ export default function robots(): MetadataRoute.Robots {
         {
           userAgent: "*",
           allow: "/",
+          disallow: PROTECTED_PATHS,
         },
       ],
     };
@@ -34,6 +37,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: PUBLIC_CRAWLER_USER_AGENTS.map((userAgent) => ({
       userAgent,
       allow: "/",
+      disallow: PROTECTED_PATHS,
     })),
     sitemap: `${businessConfig.siteUrl}/sitemap.xml`,
   };

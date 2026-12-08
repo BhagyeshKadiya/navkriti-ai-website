@@ -19,15 +19,15 @@ import {
   AI_CONSULTING_OVERVIEW_ITEMS,
   CONSULTING_AREAS,
 } from "@/lib/data/ai-consulting";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "AI & Business Technology Consulting | Navkriti AI",
-  },
+export const metadata: Metadata = buildPageMetadata({
+  title: "AI & Business Technology Consulting | Navkriti AI",
   description:
     "Explore AI opportunities, understand software requirements and plan custom technology solutions around your business challenges.",
-  alternates: { canonical: `${businessConfig.siteUrl}/ai-consulting` },
-};
+  routePath: "/ai-consulting",
+  absoluteTitle: true,
+});
 
 export default function AiConsultingOverviewPage() {
   const pageUrl = `${businessConfig.siteUrl}/ai-consulting`;
@@ -39,11 +39,23 @@ export default function AiConsultingOverviewPage() {
     description:
       "Explore AI opportunities, understand software requirements and plan custom technology solutions around your business challenges.",
     url: pageUrl,
+    isPartOf: {
+      "@id": `${businessConfig.siteUrl}/#website`,
+    },
+    about: {
+      "@id": `${businessConfig.siteUrl}/#organization`,
+    },
   };
+
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Consulting", path: "/ai-consulting" },
+  ]);
 
   return (
     <>
       <JsonLd data={consultingSchema} />
+      <JsonLd data={breadcrumbSchema} />
 
       <section className="hero-ambient border-b border-border bg-surface-white py-16 lg:py-24">
         <div className="container-editorial">

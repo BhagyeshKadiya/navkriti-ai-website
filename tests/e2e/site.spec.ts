@@ -249,11 +249,46 @@ test.describe("Verified NAP, click-to-call, Contact compliance, SEO & headers", 
       "Applebot",
       "Applebot-Extended",
     ]) {
-      expect(robotsText).toContain(`User-Agent: ${bot}\nAllow: /`);
+      expect(robotsText).toContain(
+        `User-Agent: ${bot}\nAllow: /\nDisallow: /admin/\nDisallow: /api/`
+      );
     }
-    expect(robotsText).not.toContain("Disallow:");
+    expect(robotsText).toContain("Disallow: /admin/");
+    expect(robotsText).toContain("Disallow: /api/");
     expect(robotsText).toContain(
       `Sitemap: ${businessConfig.siteUrl}/sitemap.xml`
+    );
+
+    // Verify non-JS SSR HTML includes FAQ answers and zero opacity:0 motion wrappers
+    const homeHtml = await home.text();
+    expect(homeHtml).toContain('data-slot="accordion-content"');
+    expect(homeHtml).toContain(
+      "Navkriti AI is an AI solutions, website development, mobile application development"
+    );
+    expect(homeHtml).not.toMatch(/style="[^"]*opacity:\s*0(?![.\d])/i);
+
+    // Verify closed FAQ panels stay visually collapsed while opening on click
+    const firstFaqPanel = page.locator('[data-slot="accordion-content"]').first();
+    await expect(firstFaqPanel).toBeHidden();
+    const firstFaqTrigger = page
+      .locator('[data-slot="accordion-trigger"]')
+      .first();
+    await firstFaqTrigger.click();
+    await expect(firstFaqPanel).toBeVisible();
+
+    // Verify subpage OpenGraph tags on /services
+    await page.goto("/services", { waitUntil: "networkidle" });
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      "content",
+      `${businessConfig.siteUrl}/services`
+    );
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      "content",
+      "Custom Software Development Services | Navkriti AI"
+    );
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      /opengraph-image/
     );
 
     const llms = await request.get("/llms.txt");

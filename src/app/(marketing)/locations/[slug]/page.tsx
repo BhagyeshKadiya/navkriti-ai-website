@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { businessConfig } from "@/lib/business-config";
 import { LOCATION_PAGES } from "@/lib/data/locations";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo-metadata";
 
 export function generateStaticParams() {
   return Object.keys(LOCATION_PAGES).map((slug) => ({ slug }));
@@ -22,13 +23,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const loc = LOCATION_PAGES[slug];
   if (!loc) return {};
-  return {
-    title: {
-      absolute: `${loc.seoTitle} | Navkriti AI`,
-    },
+  return buildPageMetadata({
+    title: `${loc.seoTitle} | Navkriti AI`,
     description: loc.seoDescription,
-    alternates: { canonical: `${businessConfig.siteUrl}${loc.routePath}` },
-  };
+    routePath: loc.routePath,
+    absoluteTitle: true,
+  });
 }
 
 export default async function LocationDetailPage({
@@ -65,30 +65,11 @@ export default async function LocationDetailPage({
     url: pageUrl,
   };
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: businessConfig.siteUrl,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Locations We Serve",
-        item: `${businessConfig.siteUrl}/locations`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: loc.title,
-        item: pageUrl,
-      },
-    ],
-  };
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Locations We Serve", path: "/locations" },
+    { name: loc.title, path: loc.routePath },
+  ]);
 
   return (
     <>

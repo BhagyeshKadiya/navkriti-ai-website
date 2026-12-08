@@ -9,15 +9,15 @@ import {
   type IllustrativeScenarioItem,
 } from "@/components/shared/WorkCaseStudiesTabs";
 import { businessConfig } from "@/lib/business-config";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Illustrative Solution Use Cases | Navkriti AI",
-  },
+export const metadata: Metadata = buildPageMetadata({
+  title: "Illustrative Solution Use Cases | Navkriti AI",
   description:
     "Explore illustrative business scenarios showing how custom software, CRM systems, visualizers and AI assistants apply across industries.",
-  alternates: { canonical: `${businessConfig.siteUrl}/work` },
-};
+  routePath: "/work",
+  absoluteTitle: true,
+});
 
 const ILLUSTRATIVE_SCENARIOS: IllustrativeScenarioItem[] = [
   {
@@ -148,11 +148,20 @@ export default function WorkPage() {
     "@type": "CollectionPage",
     name: "Illustrative Solution Use Cases | Navkriti AI",
     url: `${businessConfig.siteUrl}/work`,
+    isPartOf: {
+      "@id": `${businessConfig.siteUrl}/#website`,
+    },
   };
+
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Illustrative Use Cases", path: "/work" },
+  ]);
 
   return (
     <>
       <JsonLd data={workSchema} />
+      <JsonLd data={breadcrumbSchema} />
 
       <section className="hero-ambient border-b border-border bg-surface-white py-16 lg:py-24">
         <div className="container-editorial max-w-3xl">

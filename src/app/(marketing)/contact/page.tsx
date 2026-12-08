@@ -10,6 +10,7 @@ import { TrackedAnchor } from "@/components/shared/TrackedLink";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { businessConfig } from "@/lib/business-config";
 import { isLeadDeliveryConfigured } from "@/lib/lead-delivery";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo-metadata";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const ContactForm = dynamic(
@@ -22,14 +23,13 @@ const ContactForm = dynamic(
   }
 );
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Contact Navkriti AI | AI & Software Development in Silvassa",
-  },
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact Navkriti AI | AI & Software Development in Silvassa",
   description:
     "Contact Navkriti AI in Nava Faliya, Naroli, Silvassa. Call +91 92135 60608 or message on WhatsApp +91 90231 00608 to discuss websites, mobile apps, custom software and AI solutions.",
-  alternates: { canonical: `${businessConfig.siteUrl}/contact` },
-};
+  routePath: "/contact",
+  absoluteTitle: true,
+});
 
 export default function ContactPage() {
   const backendReady = isLeadDeliveryConfigured();
@@ -44,39 +44,23 @@ export default function ContactPage() {
     description:
       "Contact Navkriti AI in Nava Faliya, Naroli, Silvassa. Call +91 92135 60608 or WhatsApp +91 90231 00608 to discuss custom software, AI solutions and technology consulting.",
     url: `${businessConfig.siteUrl}/contact`,
+    isPartOf: {
+      "@id": `${businessConfig.siteUrl}/#website`,
+    },
     mainEntity: {
-      "@type": "Organization",
-      name: businessConfig.name,
-      url: businessConfig.siteUrl,
-      telephone: businessConfig.contact.phoneE164,
-      ...(businessConfig.contact.email
-        ? { email: businessConfig.contact.email }
-        : {}),
-      contactPoint: [
-        {
-          "@type": "ContactPoint",
-          telephone: businessConfig.contact.phoneE164,
-          contactType: "sales",
-        },
-        {
-          "@type": "ContactPoint",
-          telephone: businessConfig.contact.whatsappE164,
-          contactType: "customer support",
-          url: businessConfig.contact.whatsappHref,
-        },
-      ],
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: businessConfig.address.streetAddress,
-        addressLocality: businessConfig.address.locality,
-        addressCountry: businessConfig.address.countryCode,
-      },
+      "@id": `${businessConfig.siteUrl}/#organization`,
     },
   };
+
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Contact Us", path: "/contact" },
+  ]);
 
   return (
     <>
       <JsonLd data={contactSchema} />
+      <JsonLd data={breadcrumbSchema} />
 
       <section className="hero-ambient border-b border-border bg-surface-white py-16 lg:py-20">
         <div className="container-editorial max-w-3xl">

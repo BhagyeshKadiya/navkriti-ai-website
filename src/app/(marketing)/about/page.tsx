@@ -6,15 +6,15 @@ import { CtaBanner } from "@/components/shared/CtaBanner";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { businessConfig } from "@/lib/business-config";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "About Navkriti AI | AI & Software Company in Silvassa",
-  },
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Navkriti AI | AI & Software Company in Silvassa",
   description:
     "Learn about Navkriti AI, a software development and AI solutions company based in Naroli, Silvassa, serving businesses in India and internationally.",
-  alternates: { canonical: `${businessConfig.siteUrl}/about` },
-};
+  routePath: "/about",
+  absoluteTitle: true,
+});
 
 const PRINCIPLES = [
   {
@@ -71,11 +71,26 @@ export default function AboutPage() {
     description:
       "Learn about Navkriti AI, a software development and AI solutions company based in Naroli, Silvassa, serving businesses in India and internationally.",
     url: `${businessConfig.siteUrl}/about`,
+    isPartOf: {
+      "@id": `${businessConfig.siteUrl}/#website`,
+    },
+    about: {
+      "@id": `${businessConfig.siteUrl}/#organization`,
+    },
+    mainEntity: {
+      "@id": `${businessConfig.siteUrl}/#organization`,
+    },
   };
+
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "About Us", path: "/about" },
+  ]);
 
   return (
     <>
       <JsonLd data={aboutSchema} />
+      <JsonLd data={breadcrumbSchema} />
 
       {/* Hero */}
       <section className="hero-ambient border-b border-border bg-surface-white py-16 lg:py-24">

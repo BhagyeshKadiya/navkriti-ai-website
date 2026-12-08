@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import { OverviewPageTemplate } from "@/components/shared/OverviewPageTemplate";
-import { businessConfig } from "@/lib/business-config";
 import { AI_SOLUTIONS_OVERVIEW_ITEMS } from "@/lib/data/ai-solutions";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "AI Development & Business AI Solutions | Navkriti AI",
-  },
+export const metadata: Metadata = buildPageMetadata({
+  title: "AI Development & Business AI Solutions | Navkriti AI",
   description:
     "Explore agentic AI, RAG knowledge assistants, visual intelligence, conversational AI and custom automation solutions for business workflows.",
-  alternates: { canonical: `${businessConfig.siteUrl}/ai-solutions` },
-};
+  routePath: "/ai-solutions",
+  absoluteTitle: true,
+});
 
 export default function AiSolutionsOverviewPage() {
   return (

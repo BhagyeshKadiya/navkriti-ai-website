@@ -14,6 +14,7 @@ import { FaqSection, type FaqItem } from "@/components/shared/FaqSection";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { businessConfig } from "@/lib/business-config";
+import { buildBreadcrumbSchema } from "@/lib/seo-metadata";
 
 export interface OverviewCardItem {
   categoryTag: string;
@@ -74,34 +75,33 @@ export function OverviewPageTemplate({
     description: subheadline,
     url: pageUrl,
     isPartOf: {
-      "@type": "WebSite",
-      name: businessConfig.name,
-      url: businessConfig.siteUrl,
+      "@id": `${businessConfig.siteUrl}/#website`,
     },
   };
 
-  const breadcrumbSchema = {
+  const itemListSchema = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: businessConfig.siteUrl,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: eyebrow,
-        item: pageUrl,
-      },
-    ],
+    "@type": "ItemList",
+    name: sectionTitle,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.title,
+      description: item.description,
+      url: `${businessConfig.siteUrl}${item.href}`,
+    })),
   };
+
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: eyebrow, path: routePath },
+  ]);
 
   return (
     <>
       <JsonLd data={collectionSchema} />
+      <JsonLd data={itemListSchema} />
       <JsonLd data={breadcrumbSchema} />
 
       <section className="hero-ambient border-b border-border bg-surface-white py-16 lg:py-24">
