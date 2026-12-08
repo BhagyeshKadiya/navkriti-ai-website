@@ -16,7 +16,7 @@ export const AI_SOLUTIONS_VISUAL_DATA_PAGES: Record<string, SolutionPageData> = 
       "Choosing a stone slab, floor tile or wall finish from a small sample photo is difficult for homeowners, architects and buyers. Custom AI visualizers help customers preview how catalogue materials could look across floors, walls and countertops during product exploration.",
     overviewParagraphs: [
       "In marble, natural stone, tile and interior product businesses, customers often hesitate because they cannot picture how veining, patterns or tones will feel across an entire living room, kitchen countertop, bathroom wall or commercial lobby.",
-      "Navkriti AI develops browser-friendly AI visualizers connected to your digital product catalogue—helping showroom visitors, architects and online buyers compare options, shortlist favourites and share selections with your sales team.",
+      "Navkriti AI develops browser-friendly AI visualizers (often searched as a tile or stone visualiser) connected to your digital product catalogue—helping showroom visitors, architects and online buyers compare options, shortlist favourites and share selections with your sales team for physical sample inspection.",
     ],
     oversightCallout: {
       heading: "Visual Exploration Aid — Important Representation Note",
@@ -67,7 +67,7 @@ export const AI_SOLUTIONS_VISUAL_DATA_PAGES: Record<string, SolutionPageData> = 
     capabilities: [
       {
         title: "Floor, Wall & Countertop Previews",
-        description: "Explore how marble, granite, quartz, porcelain tiles, wood or wall finishes appear in interior spaces.",
+        description: "Explore how marble, granite, quartzite, quartz, porcelain tiles, wood or wall finishes appear in interior spaces, paired with physical sample verification.",
       },
       {
         title: "Curated Sample Rooms & Photo Upload",
@@ -93,8 +93,8 @@ export const AI_SOLUTIONS_VISUAL_DATA_PAGES: Record<string, SolutionPageData> = 
     applicationsTitle: "Industries that use AI visualizers",
     applications: [
       {
-        title: "Marble, Natural Stone & Quartz",
-        detail: "Support slab exploration, bookmatch concepts and trade discussions with dealers and architects.",
+        title: "Marble, Natural Stone, Quartzite & Quartz",
+        detail: "Support slab exploration, bookmatch concepts and trade discussions with dealers and architects before physical sample or slab inspection.",
       },
       {
         title: "Ceramic, Porcelain & Surface Tiles",
@@ -249,7 +249,7 @@ export const AI_SOLUTIONS_VISUAL_DATA_PAGES: Record<string, SolutionPageData> = 
     applications: [
       {
         title: "Marble, Stone & Tile Companies",
-        detail: "Match architect moodboards and sample photos against your stone, quartz and tile collections.",
+        detail: "Match architect moodboards and sample photos against your marble, quartzite, granite, quartz and tile collections, then confirm selections with physical sample inspection.",
       },
       {
         title: "Architecture & Interior Studios",

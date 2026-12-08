@@ -13,7 +13,7 @@ export const SERVICES_CORE_PAGES: Record<string, SolutionPageData> = {
     eyebrow: "Services · Custom Software",
     headline: "Custom Software Built Around the Way Your Business Works",
     subheadline:
-      "Off-the-shelf software often forces teams to change how they work or juggle spreadsheets on the side. We start by understanding your operations and build software shaped around your actual processes.",
+      "Off-the-shelf software often forces teams to change how they work or juggle Excel spreadsheets on the side. We start by understanding your operations and build software shaped around your actual processes.",
     overviewParagraphs: [
       "Every growing organisation develops its own way of quoting customers, coordinating teams, tracking stock or managing service delivery. When generic software does not match those steps, staff spend hours copying information between files and chasing updates manually.",
       "At Navkriti AI, we consult with business owners, operations managers and department leads before designing anything. Together we map what your team needs day to day, keep the interface straightforward, and introduce automation or AI only where it genuinely simplifies work.",
@@ -55,7 +55,7 @@ export const SERVICES_CORE_PAGES: Record<string, SolutionPageData> = {
       ],
     },
     challenges: [
-      "Teams managing critical orders, bookings or client records across disconnected spreadsheets and chat messages.",
+      "Teams trying to replace Excel trackers and chat messages used for managing critical orders, bookings or client records.",
       "Rigid packaged software that charges per user while still missing essential steps in your business process.",
       "Lack of clear visibility into pending approvals, branch activity or customer follow-ups.",
       "Difficulty connecting customer-facing enquiries with internal fulfilment, billing or service teams.",
@@ -313,11 +313,11 @@ export const SERVICES_CORE_PAGES: Record<string, SolutionPageData> = {
     title: "Mobile Application Development",
     seoTitle: "Mobile Application Development Company",
     seoDescription:
-      "Custom mobile application development for customer engagement, bookings, field operations and business workflows by Navkriti AI.",
+      "Custom Android and iOS mobile application development for customer engagement, bookings, field operations and business workflows by Navkriti AI.",
     eyebrow: "Services · Mobile Applications",
     headline: "Mobile Applications for Customers, Field Teams and Daily Operations",
     subheadline:
-      "When your customers or staff work primarily from their phones, a dedicated mobile app makes booking, capturing site photos, checking stock and receiving updates simple and reliable.",
+      "When your customers or staff work primarily from their phones, a dedicated Android and iOS mobile app makes booking, capturing site photos, checking stock and receiving updates simple and reliable.",
     overviewParagraphs: [
       "Mobile applications are particularly helpful when users interact with your business repeatedly—such as salon memberships, clinic appointment companions, field sales visits, warehouse stock checks or dealer ordering.",
       "Before recommending a mobile app, we discuss whether your audience is better served by a mobile-friendly web application, a dedicated mobile app, or both working together.",
@@ -413,7 +413,7 @@ export const SERVICES_CORE_PAGES: Record<string, SolutionPageData> = {
     approachSteps: [
       {
         title: "Assess Mobile vs Web Fit",
-        detail: "Confirm whether a native/cross-platform mobile app or a mobile web app best suits your users.",
+        detail: "Confirm whether a dedicated Android and iOS mobile app or a mobile-friendly web app best suits your users.",
       },
       {
         title: "Screen Flow & Prototype Review",
@@ -431,7 +431,7 @@ export const SERVICES_CORE_PAGES: Record<string, SolutionPageData> = {
     faqs: [
       {
         question: "Do our customers always need to download an app?",
-        answer: "Not always. For one-time visitors or showroom discovery, a mobile-friendly web application is often easier because nothing needs to be installed. For repeat customers or internal field staff, a dedicated mobile app offers convenience and push notifications.",
+        answer: "Not always. For one-time visitors or showroom discovery, a mobile-friendly web application is often easier because nothing needs to be installed. For repeat customers or internal field staff, a dedicated Android and iOS mobile app offers convenience and push notifications.",
       },
       {
         question: "Can our office team manage the mobile app from a desktop computer?",
@@ -666,7 +666,7 @@ export const SERVICES_CORE_PAGES: Record<string, SolutionPageData> = {
       "Sales teams quoting items without knowing whether stock is physically available or already reserved.",
       "Industry-specific inventory attributes—such as stone slab dimensions, batch shades or clinic consumables—not fitting standard stock tools.",
       "Purchase orders, vendor follow-ups and dispatch approvals happening informally over phone calls.",
-      "Hours spent every week reconciling branch spreadsheets for management review.",
+      "Hours spent every week reconciling branch Excel sheets and manual trackers for management review.",
     ],
     capabilities: [
       {

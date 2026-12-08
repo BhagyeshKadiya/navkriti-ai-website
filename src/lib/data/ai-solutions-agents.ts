@@ -319,11 +319,11 @@ export const AI_SOLUTIONS_AGENTS_PAGES: Record<string, SolutionPageData> = {
     title: "RAG & Business Knowledge Assistants",
     seoTitle: "RAG & AI Knowledge Assistant Development",
     seoDescription:
-      "Custom Retrieval-Augmented Generation (RAG) business knowledge assistants that help teams and customers find answers from approved company documents.",
+      "Custom Retrieval-Augmented Generation (RAG) business knowledge assistants—an AI chatbot trained on company documents so teams and customers find answers from approved files.",
     eyebrow: "AI Solutions · Knowledge Assistants (RAG)",
     headline: "Help Your Team Find Clear Answers from Your Own Business Documents",
     subheadline:
-      "Retrieval-Augmented Generation (RAG) connects AI search with your approved company manuals, SOPs, policies and product catalogues—so answers are based on your business information and show where the details came from.",
+      "Retrieval-Augmented Generation (RAG) powers an AI chatbot trained on company documents—connecting AI search with your approved company manuals, SOPs, policies and product catalogues so answers are based on your business information and show where the details came from.",
     overviewParagraphs: [
       "In many organisations, valuable knowledge sits buried inside PDF manuals, product specification sheets, clinic protocols, HR policies and training folders. Staff interrupt senior colleagues repeatedly just to confirm basic details.",
       "A RAG knowledge assistant works in two plain steps: first, it searches your approved documents for the most relevant passages; second, it summarises an answer using those passages and displays source references so the reader can double-check the original page.",
@@ -440,7 +440,7 @@ export const AI_SOLUTIONS_AGENTS_PAGES: Record<string, SolutionPageData> = {
     faqs: [
       {
         question: "What does RAG stand for and why is it useful for businesses?",
-        answer: "RAG stands for Retrieval-Augmented Generation. Instead of relying on general internet memory, the AI first retrieves relevant pages from your own approved business documents and uses those pages to form an answer with source references.",
+        answer: "RAG stands for Retrieval-Augmented Generation—often described in plain terms as a chatbot trained on company documents. Instead of relying on general internet memory, the AI first retrieves relevant pages from your own approved business documents and uses those pages to form an answer with source references.",
       },
       {
         question: "What happens if someone asks a question that is not in our documents?",
@@ -624,11 +624,11 @@ export const AI_SOLUTIONS_AGENTS_PAGES: Record<string, SolutionPageData> = {
     title: "AI Voice Agents",
     seoTitle: "AI Voice Agent Development for Business Enquiries",
     seoDescription:
-      "Explore custom AI voice agents for customer enquiries, call routing, appointment booking and lead qualification with clear consent and human handover.",
+      "Explore custom AI voice agents and AI receptionist workflows for customer enquiries, call routing, appointment booking and lead qualification with clear consent and human handover.",
     eyebrow: "AI Solutions · Voice Assistants",
     headline: "Spoken AI Assistants for Call Routing, Bookings and Enquiries",
     subheadline:
-      "When phone lines are busy or callers ring outside office hours, a thoughtfully designed AI voice agent can greet callers transparently, answer basic approved questions, capture callback details or route urgent calls to staff.",
+      "When phone lines are busy or callers ring outside office hours, a thoughtfully designed AI voice agent—acting as an overflow AI receptionist—can greet callers transparently, answer basic approved questions, capture callback details or route urgent calls to staff.",
     overviewParagraphs: [
       "Phone calls remain the primary way many customers in India and internationally reach clinics, showrooms, property offices and service businesses. When receptionists are occupied with walk-in visitors, incoming calls can go unanswered.",
       "Navkriti AI helps businesses explore and build voice assistants for clearly bounded administrative call flows—always considering caller transparency, consent, language needs and straightforward transfer to a real person.",
@@ -744,7 +744,7 @@ export const AI_SOLUTIONS_AGENTS_PAGES: Record<string, SolutionPageData> = {
     faqs: [
       {
         question: "Should an AI voice agent replace our human receptionists?",
-        answer: "No. Personal human warmth matters greatly, especially in healthcare, hospitality and high-value sales. Voice agents work best as a helpful backup when lines are busy or closed, and for routing routine administrative calls.",
+        answer: "No. Personal human warmth matters greatly, especially in healthcare, hospitality and high-value sales. An AI receptionist or voice agent works best as a helpful backup when lines are busy or closed, and for routing routine administrative calls.",
       },
       {
         question: "How are privacy and consent handled on voice calls?",

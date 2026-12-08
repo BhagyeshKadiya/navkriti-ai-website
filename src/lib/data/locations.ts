@@ -294,10 +294,10 @@ export const LOCATION_PAGES: Record<string, LocationPageData> = {
     subheadline:
       "Serving commercial enterprises, real estate developers, healthcare clinics, D2C brands and service businesses across Mumbai, Navi Mumbai and Thane from our base in Naroli, Silvassa.",
     relationshipNote:
-      "Service Market Clarification: Mumbai, Navi Mumbai and Thane are key service markets served by Navkriti AI from our Silvassa base (Nava Faliya, Naroli, Silvassa, India)—not a separate Mumbai office.",
+      "Service Market Clarification: Mumbai (including Andheri and Borivali), Navi Mumbai and Thane are key service markets served by Navkriti AI from our sole physical office in Naroli, Silvassa (Nava Faliya, Naroli, Silvassa, India)—not physical offices in Mumbai.",
     introParagraphs: [
       "Organisations in Mumbai move quickly across real estate, financial and professional services, healthcare chains, architectural studios and high-SKU digital commerce. Off-the-shelf templates often create bottlenecks when sales teams, clinic branches or partner networks need coordinated tools.",
-      "Navkriti AI collaborates with founders, executives and operations leaders across Mumbai, Navi Mumbai and Thane—starting with a consultancy-led review of your requirements before designing websites, Android and iOS mobile apps, custom CRM systems, enterprise knowledge assistants and workflow automation.",
+      "From our base in Naroli, Silvassa, Navkriti AI collaborates with founders, executives and operations leaders across Mumbai—including Andheri and Borivali—as well as Navi Mumbai and Thane, starting with a consultancy-led review of your requirements before designing websites, Android and iOS mobile apps, custom CRM systems, enterprise knowledge assistants and workflow automation.",
     ],
     serviceHighlights: [
       {
@@ -362,8 +362,8 @@ export const LOCATION_PAGES: Record<string, LocationPageData> = {
       "Collaborating with businesses across the wider Mumbai Metropolitan Region:",
     supportingAreas: [
       {
-        name: "Mumbai City & Suburban Commercial Hubs",
-        focus: "Corporate websites, enterprise AI assistants, real estate CRMs, clinic platforms and salon apps.",
+        name: "Mumbai City, Andheri, Borivali & Suburban Hubs",
+        focus: "Corporate websites, enterprise AI assistants, real estate CRMs, clinic platforms and salon apps—supported from our sole office in Naroli, Silvassa.",
       },
       {
         name: "Navi Mumbai",
@@ -384,7 +384,7 @@ export const LOCATION_PAGES: Record<string, LocationPageData> = {
       {
         question: "Does Navkriti AI have a physical office in Mumbai?",
         answer:
-          "No. Our business address is Nava Faliya, Naroli, Silvassa, India. Mumbai is a regional service market we serve closely alongside Gujarat, India and international clients.",
+          "No. Our sole physical office is at Nava Faliya, Naroli, Silvassa, India. Mumbai (including Andheri and Borivali), Navi Mumbai and Thane are regional service markets we support closely alongside Gujarat, wider India and international clients.",
       },
       {
         question:

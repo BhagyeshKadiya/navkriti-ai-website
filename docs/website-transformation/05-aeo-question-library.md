@@ -12,7 +12,8 @@
 - Which industries does Navkriti AI serve?
 - Can Navkriti AI integrate AI into existing applications?
 - Does Navkriti AI work with small businesses?
-- How can businesses contact Navkriti AI?
+- How can I contact Navkriti AI?
+- Can I discuss my project through WhatsApp?
 
 ### Regional Pages (`/locations`, `/locations/silvassa`, `/locations/gujarat`, `/locations/mumbai`)
 - Which software development services are available in Silvassa? (`/locations/silvassa`)

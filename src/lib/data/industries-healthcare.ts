@@ -168,14 +168,14 @@ export const HEALTHCARE_INDUSTRY_PAGES: Record<string, SolutionPageData> = {
     title: "Homeopathy Clinics",
     seoTitle: "Homeopathy Clinic Management Software & AI Solutions",
     seoDescription:
-      "Custom software for homeopathy clinics covering patient records, structured case documentation, appointments, follow-ups and practitioner-reviewed knowledge retrieval.",
+      "Custom software for homeopathy and homoeopathy clinics covering patient records, structured case documentation, appointments, follow-ups and practitioner-reviewed knowledge retrieval.",
     eyebrow: "Industries · Homeopathy Clinics",
     headline: "Organised Case Records, Scheduling and Practice Software for Homeopathy Clinics",
     subheadline:
-      "Homeopathic consultations rely on detailed case histories and long-term follow-up continuity. We build custom clinic software that keeps patient records, appointments and practitioner reference notes neatly organised.",
+      "Homeopathic and homoeopathy consultations rely on detailed case histories and long-term follow-up continuity. We build custom clinic software that keeps patient records, appointments and practitioner reference notes neatly organised under qualified doctor oversight.",
     overviewParagraphs: [
       "Paper files and generic outpatient software rarely accommodate the thorough initial case-taking and periodic follow-up notes that homeopathy practitioners maintain over months of care.",
-      "Navkriti AI develops clean web and mobile clinic systems tailored to single-doctor practices and multi-branch homeopathy clinics—supporting structured intake forms, longitudinal visit history, appointment reminders and practitioner-reviewed reference search.",
+      "Navkriti AI develops clean web and mobile clinic systems tailored to single-doctor practices and multi-branch homeopathy (homoeopathy) clinics—supporting structured intake forms, longitudinal visit history, appointment reminders and practitioner-reviewed reference search.",
     ],
     oversightCallout: CLINICAL_SAFETY_NOTE,
     diagram: {

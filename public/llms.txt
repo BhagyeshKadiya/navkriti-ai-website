@@ -1,62 +1,92 @@
 # Navkriti AI
 
-> Navkriti AI (meaning "New Creation" — *Innovate. Automate. Transform.*) is a consultancy-led software engineering, AI solutions, and digital technology partner based in Naroli, Silvassa, India.
+> Navkriti AI (meaning "New Creation" — *Innovate. Automate. Transform.*) is a consultancy-led software engineering, AI solutions, and digital technology partner based in Nava Faliya, Naroli, Silvassa, India.
 
 Navkriti AI develops custom websites, Android and iOS mobile applications, web applications, custom CRM and ERP-related business management software, AI agents, RAG knowledge assistants, AI visualizers, and business process automation systems for businesses across Silvassa, Dadra & Nagar Haveli, Gujarat, Mumbai, India, and international markets. Navkriti AI welcomes both conventional software and website projects (without AI) as well as AI-enabled applications where AI fits the operational requirement.
 
-## Services & Capabilities
-- Website Design & Development: https://www.navkritiai.com/services/website-development
-- SEO, AEO & GEO Website Optimisation: https://www.navkritiai.com/services/seo-aeo-geo-website-development
-- Android & iOS Mobile Application Development: https://www.navkritiai.com/services/mobile-application-development
-- Web Application Development: https://www.navkritiai.com/services/web-application-development
+## Home & Company Overview
+- Home — AI, Websites, Mobile Apps & Custom Software: https://www.navkritiai.com/
+- Products & Industry Solutions Overview: https://www.navkritiai.com/products-solutions
+- Illustrative Use Cases (Work): https://www.navkritiai.com/work
+- About Navkriti AI: https://www.navkritiai.com/about
+- Contact Navkriti AI: https://www.navkritiai.com/contact
+- Privacy Policy: https://www.navkritiai.com/privacy-policy
+- Terms of Use: https://www.navkritiai.com/terms
+
+## Core Software & Technology Services
+- All Services Overview: https://www.navkritiai.com/services
 - Custom Software Development: https://www.navkritiai.com/services/custom-software-development
+- Web Application Development: https://www.navkritiai.com/services/web-application-development
+- Android & iOS Mobile Application Development: https://www.navkritiai.com/services/mobile-application-development
 - Custom CRM Development: https://www.navkritiai.com/services/custom-crm-development
 - ERP & Business Management Solutions: https://www.navkritiai.com/services/erp-business-management-solutions
 - AI-Powered Application Development: https://www.navkritiai.com/services/ai-powered-application-development
 - E-commerce Development: https://www.navkritiai.com/services/ecommerce-development
+- Website Design & Development: https://www.navkritiai.com/services/website-development
+- SEO, AEO & GEO Website Optimisation: https://www.navkritiai.com/services/seo-aeo-geo-website-development
 - Business Process Automation: https://www.navkritiai.com/services/business-process-automation
-- All Services Overview: https://www.navkritiai.com/services
+- Application Modernisation: https://www.navkritiai.com/services/application-modernisation
+- API & System Integration: https://www.navkritiai.com/services/api-system-integration
+- Software Maintenance & Support: https://www.navkritiai.com/services/software-maintenance-support
 
-## AI Solutions & Consulting
+## AI Solutions & Capabilities
+- All AI Solutions Overview: https://www.navkritiai.com/ai-solutions
 - Agentic AI Workflow Automation: https://www.navkritiai.com/ai-solutions/agentic-ai-workflow-automation
 - Multi-Agent AI Systems: https://www.navkritiai.com/ai-solutions/multi-agent-ai-systems
 - RAG & Business Knowledge Assistants: https://www.navkritiai.com/ai-solutions/rag-knowledge-assistants
-- AI Visualizers: https://www.navkritiai.com/ai-solutions/ai-visualizers
-- AI Visual Similarity Search: https://www.navkritiai.com/ai-solutions/ai-visual-similarity-search
 - Conversational AI & Chatbots: https://www.navkritiai.com/ai-solutions/conversational-ai-chatbots
 - AI Voice Agents: https://www.navkritiai.com/ai-solutions/ai-voice-agents
+- AI Visualizers: https://www.navkritiai.com/ai-solutions/ai-visualizers
+- AI Visual Similarity Search: https://www.navkritiai.com/ai-solutions/ai-visual-similarity-search
+- Computer Vision & Visual Intelligence: https://www.navkritiai.com/ai-solutions/computer-vision-visual-intelligence
 - Intelligent Document Processing: https://www.navkritiai.com/ai-solutions/intelligent-document-processing
-- All AI Solutions Overview: https://www.navkritiai.com/ai-solutions
-- AI & Technology Consulting: https://www.navkritiai.com/ai-consulting
-- Industry Platforms & Solutions Overview: https://www.navkritiai.com/products-solutions
+- AI Workflow Automation: https://www.navkritiai.com/ai-solutions/ai-workflow-automation
+- Generative AI Applications: https://www.navkritiai.com/ai-solutions/generative-ai-applications
+- Multimodal AI Solutions: https://www.navkritiai.com/ai-solutions/multimodal-ai-solutions
+- AI Commerce & Shopping Assistants: https://www.navkritiai.com/ai-solutions/ai-commerce-shopping-assistants
+- AI Analytics & Business Intelligence: https://www.navkritiai.com/ai-solutions/ai-analytics-business-intelligence
+- AI Computer-Use & Task Automation: https://www.navkritiai.com/ai-solutions/ai-computer-use-task-automation
+- AI Evaluation & Governance: https://www.navkritiai.com/ai-solutions/ai-evaluation-governance
+- Custom AI Development & Integration: https://www.navkritiai.com/ai-solutions/custom-ai-development-integration
+
+## AI & Business Technology Consulting
+- AI & Technology Consulting Overview: https://www.navkritiai.com/ai-consulting
+- AI Readiness Assessment: https://www.navkritiai.com/ai-consulting/ai-readiness-assessment
+- AI Strategy & Roadmap: https://www.navkritiai.com/ai-consulting/ai-strategy-roadmap
 
 ## Industries Served
-- Marble, Stone & Tiles: https://www.navkritiai.com/industries/marble-stone-tiles
-- Architecture & Interior Design: https://www.navkritiai.com/industries/architecture-interior-design
-- Manufacturing & Distribution: https://www.navkritiai.com/industries/manufacturing-distribution
+- All Industries Overview: https://www.navkritiai.com/industries
 - Enterprises: https://www.navkritiai.com/industries/enterprises
-- Real Estate: https://www.navkritiai.com/industries/real-estate
-- E-commerce & Retail: https://www.navkritiai.com/industries/ecommerce-retail
 - IVF & Fertility Centres: https://www.navkritiai.com/industries/ivf-fertility-centres
 - Homeopathy Clinics: https://www.navkritiai.com/industries/homeopathy-clinics
 - Dental Clinics: https://www.navkritiai.com/industries/dental-clinics
 - Dermatology & Skincare Clinics: https://www.navkritiai.com/industries/dermatology-skincare-clinics
 - Healthcare & Medical Practices: https://www.navkritiai.com/industries/healthcare-medical-practices
+- Marble, Stone & Tiles: https://www.navkritiai.com/industries/marble-stone-tiles
+- Architecture & Interior Design: https://www.navkritiai.com/industries/architecture-interior-design
+- E-commerce & Retail: https://www.navkritiai.com/industries/ecommerce-retail
+- Real Estate: https://www.navkritiai.com/industries/real-estate
 - Salons & Beauty: https://www.navkritiai.com/industries/salons-beauty
-- All Industries Overview: https://www.navkritiai.com/industries
+- Manufacturing & Distribution: https://www.navkritiai.com/industries/manufacturing-distribution
+- Other Businesses & Custom Solutions: https://www.navkritiai.com/industries/other-businesses-custom-solutions
 
-## Geographic Focus
-- Physical Office Address: Nava Faliya, Naroli, Silvassa, India
-- Silvassa & Dadra & Nagar Haveli: https://www.navkritiai.com/locations/silvassa
-- Gujarat: https://www.navkritiai.com/locations/gujarat
-- Mumbai: https://www.navkritiai.com/locations/mumbai
+## Locations & Geographic Focus
+- Sole Physical Office Address: Nava Faliya, Naroli, Silvassa, India
 - Locations Overview: https://www.navkritiai.com/locations
+- Silvassa & Dadra & Nagar Haveli: https://www.navkritiai.com/locations/silvassa
+- Gujarat (Service Market): https://www.navkritiai.com/locations/gujarat
+- Mumbai (Service Market): https://www.navkritiai.com/locations/mumbai
 
-## Company & Contact Information
-- Official Website: https://www.navkritiai.com/
-- Contact Page: https://www.navkritiai.com/contact
-- About Navkriti AI: https://www.navkritiai.com/about
-- Insights & Educational Guides: https://www.navkritiai.com/insights
+## Insights & Educational Guides
+- Insights Overview: https://www.navkritiai.com/insights
+- What Is Agentic AI and How Can Businesses Use AI Agents Practically?: https://www.navkritiai.com/insights/what-is-agentic-ai-and-how-businesses-use-it
+- How Does a RAG Knowledge Assistant Work with Company Documents?: https://www.navkritiai.com/insights/how-rag-knowledge-assistants-work
+- Custom Software vs Ready-Made Software: https://www.navkritiai.com/insights/custom-software-vs-ready-made-software
+- How AI Visualizers and Visual Similarity Search Support Marble and Stone Businesses: https://www.navkritiai.com/insights/ai-visualizers-and-visual-search-for-marble-and-stone
+- What Should Businesses Consider Before Adopting AI?: https://www.navkritiai.com/insights/what-businesses-should-consider-before-adopting-ai
+- What Is the Difference Between SEO, AEO and GEO for Business Websites?: https://www.navkritiai.com/insights/difference-between-seo-aeo-and-geo
+
+## Sitemap & Direct Contact Channels
 - XML Sitemap: https://www.navkritiai.com/sitemap.xml
 - Voice Calling: +91 92135 60608 (tel:+919213560608)
 - WhatsApp: +91 90231 00608 (https://wa.me/919023100608)

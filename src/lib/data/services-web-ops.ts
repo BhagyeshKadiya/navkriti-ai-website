@@ -9,11 +9,11 @@ export const SERVICES_WEB_OPS_PAGES: Record<string, SolutionPageData> = {
     title: "Website Development",
     seoTitle: "Business Website Development Services",
     seoDescription:
-      "Professional, responsive business website development by Navkriti AI, designed to explain your offerings clearly and generate genuine customer enquiries.",
+      "Professional web design and responsive business website development by Navkriti AI, designed to explain your offerings clearly and generate genuine customer enquiries.",
     eyebrow: "Services · Business Websites",
     headline: "Clear, Trustworthy Websites That Explain Your Business Properly",
     subheadline:
-      "Your website is often the first place prospective customers, partners or patients learn about your work. We build fast, readable, responsive websites that communicate what you offer and make getting in touch straightforward.",
+      "Your website is often the first place prospective customers, partners or patients learn about your work. Through clear web design and responsive website development, we build fast, readable websites that communicate what you offer and make getting in touch straightforward.",
     overviewParagraphs: [
       "Many business websites either look dated on mobile phones or hide simple answers behind vague marketing slogans. Visitors leave when they cannot quickly tell what you offer, whom you serve or how to contact you.",
       "We combine thoughtful content structure, clean visual design and accessible engineering so your website represents your business credibly across desktop, tablet and mobile screens.",
@@ -112,7 +112,7 @@ export const SERVICES_WEB_OPS_PAGES: Record<string, SolutionPageData> = {
         detail: "Understand your offerings, audience questions and confirmed business details.",
       },
       {
-        title: "Navigation & Visual Design",
+        title: "Navigation & Visual Web Design",
         detail: "Structure page layouts, typography and brand visuals for clarity and trust.",
       },
       {

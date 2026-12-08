@@ -68,10 +68,10 @@ export function HeroSection() {
               AI, Software &amp; Digital Solutions Built Around Your Business
             </h1>
             <p className="animate-hero-in animate-hero-delay-2 mt-5 max-w-xl text-base leading-7 text-ink-muted md:text-lg md:leading-8">
-              Every business has different requirements. At Navkriti AI, we
-              understand your challenges and develop custom websites, mobile
-              apps, business software and AI solutions around the way your
-              business works.
+              Based in Silvassa, we partner with businesses across Dadra &amp;
+              Nagar Haveli, Gujarat, Mumbai and India—developing custom websites,
+              mobile apps and software, with or without AI, around the way you
+              work.
             </p>
 
             <div className="animate-hero-in animate-hero-delay-3 mt-8 flex flex-wrap items-center gap-4">

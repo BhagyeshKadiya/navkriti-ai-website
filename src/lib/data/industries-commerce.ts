@@ -164,7 +164,7 @@ export const COMMERCE_INDUSTRY_PAGES: Record<string, SolutionPageData> = {
     eyebrow: "Industries · Marble, Stone & Tiles",
     headline: "Software and Visual AI Built Around How Stone and Tile Businesses Work",
     subheadline:
-      "Natural marble, granite, quartz and tile businesses deal with unique visual inventory—every block, bundle and slab has its own veining, dimensions and finish. We build visualizers, visual search, digital catalogues and yard/dealer software tailored to your trade.",
+      "Natural marble, granite, quartzite, quartz and tile businesses deal with unique visual inventory—every block, bundle and slab has its own veining, dimensions and finish. We build visualizers, visual search, digital catalogues and yard/dealer software tailored to your trade.",
     overviewParagraphs: [
       "Generic e-commerce and inventory tools treat products as identical boxes. In a stone yard or tile showroom, buyers care about how veining looks across a floor or feature wall, architects search using moodboard photos, and sales teams need to know exact slab dimensions and lot availability.",
       "Navkriti AI combines visual AI exploration tools with practical operational software—helping stone processors, showrooms, exporters and tile brands connect product discovery with real inventory and trade relationships.",
@@ -218,7 +218,7 @@ export const COMMERCE_INDUSTRY_PAGES: Record<string, SolutionPageData> = {
     capabilities: [
       {
         title: "AI Surface & Room Visualizers",
-        description: "Preview marble, stone, quartz and tiles on floors, walls and countertops in sample scenes or uploaded room photos.",
+        description: "Preview marble, stone, quartzite, quartz and tiles on floors, walls and countertops in sample scenes or uploaded room photos, always paired with physical sample or slab inspection.",
       },
       {
         title: "AI Visual Similarity Search (Stone Finder)",
@@ -281,7 +281,7 @@ export const COMMERCE_INDUSTRY_PAGES: Record<string, SolutionPageData> = {
     faqs: [
       {
         question: "Can AI visualizers show exact natural marble colours and veining scale?",
-        answer: "Visualizers provide a helpful conceptual preview for comparing tones and styles, but screen colours, room lighting and natural lot variations always differ from physical stone. Final confirmation should always be done using physical samples or slab inspection.",
+        answer: "Visualizers (and surface visualiser tools) provide a helpful conceptual preview for comparing tones and styles, but screen colours, room lighting and natural lot variations always differ from physical stone. Final confirmation should always be done using physical samples or slab inspection.",
       },
       {
         question: "Can we adopt slab inventory or CRM first and add AI visualizers later?",
