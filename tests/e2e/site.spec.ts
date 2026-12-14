@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { businessConfig } from "../../src/lib/business-config";
 import { ALL_PUBLIC_ROUTES, NAV_GROUPS } from "../../src/lib/navigation";
 
-test.describe("All 67 public routes health, unique metadata & semantics", () => {
+test.describe("All 68 public routes health, unique metadata & semantics", () => {
   for (const route of ALL_PUBLIC_ROUTES) {
     test(`route ${route} returns 200 with Navkriti AI title, one h1, and zero console errors`, async ({
       page,
@@ -310,7 +310,7 @@ test.describe("Verified NAP, click-to-call, Contact compliance, SEO & headers", 
     );
   });
 
-  test("Organization JSON-LD, OG image, icons, sitemap (all 67 routes), robots, and security headers", async ({
+  test("Organization JSON-LD, OG image, icons, sitemap (all 68 routes), robots, and security headers", async ({
     page,
     request,
   }) => {

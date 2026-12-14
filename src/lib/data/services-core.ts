@@ -440,6 +440,12 @@ export const SERVICES_CORE_PAGES: Record<string, SolutionPageData> = {
     ],
     relatedLinks: [
       {
+        label: "Explore Commerce 360",
+        href: "/commerce360",
+        description:
+          "Launch a branded Android & iOS shopping app connected with your e-commerce store.",
+      },
+      {
         label: "Web Application Development",
         href: "/services/web-application-development",
         description: "Companion web dashboards and browser portals.",
@@ -1047,6 +1053,12 @@ export const SERVICES_CORE_PAGES: Record<string, SolutionPageData> = {
       },
     ],
     relatedLinks: [
+      {
+        label: "Explore Commerce 360",
+        href: "/commerce360",
+        description:
+          "Connected website, mobile app, AI catalogue, WhatsApp & retention suite for brands.",
+      },
       {
         label: "E-commerce & Retail Industry",
         href: "/industries/ecommerce-retail",

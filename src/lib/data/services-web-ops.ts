@@ -136,6 +136,12 @@ export const SERVICES_WEB_OPS_PAGES: Record<string, SolutionPageData> = {
     ],
     relatedLinks: [
       {
+        label: "Explore Commerce 360",
+        href: "/commerce360",
+        description:
+          "Complete e-commerce website, branded mobile app, AI product catalogue and retention suite.",
+      },
+      {
         label: "SEO, AEO & GEO Website Optimisation",
         href: "/services/seo-aeo-geo-website-development",
         description: "Help search engines and answer platforms understand your site.",

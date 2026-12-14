@@ -40,8 +40,16 @@ yarn-error.log*
 # vercel
 .vercel
 
+# google cloud credentials
+*service-account*.json
+*credentials*.json
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
 
 .vercel
+
+# google cloud credentials
+*service-account*.json
+*credentials*.json

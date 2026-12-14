@@ -467,6 +467,7 @@ export const ALL_PUBLIC_ROUTES: string[] = [
   ...SERVICE_SLUGS.map((s) => `/services/${s}`),
   "/ai-solutions",
   ...AI_SOLUTION_SLUGS.map((s) => `/ai-solutions/${s}`),
+  "/commerce360",
   "/products-solutions",
   "/industries",
   ...INDUSTRY_SLUGS.map((s) => `/industries/${s}`),

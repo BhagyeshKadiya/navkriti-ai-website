@@ -167,7 +167,7 @@ export function IndustriesMatrix() {
                     ))}
                   </ul>
                 </div>
-                <div className="mt-6 pt-2">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-2 pt-2">
                   <Link
                     href={`/products-solutions#${group.id}`}
                     className="group inline-flex items-center gap-1.5 text-sm font-medium text-brand-primary hover:underline"
@@ -178,6 +178,14 @@ export function IndustriesMatrix() {
                       aria-hidden="true"
                     />
                   </Link>
+                  {group.id === "ecommerce-retail" ? (
+                    <Link
+                      href="/commerce360"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-brand-secondary hover:underline"
+                    >
+                      <span>Explore Commerce 360</span>
+                    </Link>
+                  ) : null}
                 </div>
               </div>
             ))}

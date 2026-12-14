@@ -5,7 +5,13 @@ export type ConversionEventName =
   | "whatsapp_fallback_click"
   | "contact_form_submit_success"
   | "contact_form_submit_error"
-  | "discuss_project_click";
+  | "discuss_project_click"
+  | "commerce360_page_view"
+  | "commerce360_cta_click"
+  | "commerce360_form_start"
+  | "commerce360_submit_attempt"
+  | "generate_lead"
+  | "commerce360_whatsapp_click";
 
 export interface ConversionEventMetadata {
   location?: string;

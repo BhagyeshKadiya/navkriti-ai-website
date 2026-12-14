@@ -65,11 +65,14 @@ export default function PrivacyPolicyPage() {
             </h2>
             <p className="mt-2">
               When you contact us by telephone, WhatsApp or our website enquiry
-              form, we collect only the business contact details you choose to
-              provide—such as your full name, company or clinic name, email
-              address, telephone number, industry, service interest, business
-              location, general project requirements and non-personal page
-              referral context.
+              forms (including the Commerce 360 brand qualification form), we
+              collect only the business contact details you choose to
+              provide—such as your full name, brand, company or clinic name,
+              email address, telephone number, existing website URL (where
+              provided), approximate product SKU volume, investment readiness
+              indication, industry, service interest, business location,
+              general project requirements and non-personal page or campaign
+              attribution context.
             </p>
             <p className="mt-2">
               Please do not include confidential business records or sensitive
@@ -84,10 +87,13 @@ export default function PrivacyPolicyPage() {
             </h2>
             <p className="mt-2">
               Enquiry details are stored securely using managed cloud database
-              infrastructure and accessed strictly by authorised{" "}
-              {businessConfig.name} personnel solely to understand your business
-              requirements, respond to your consultation request and protect the
-              website against automated spam.
+              infrastructure and, for Commerce 360 enquiries, synchronized into
+              a private, access-controlled Google Sheets operational lead
+              workspace accessible strictly by authorised{" "}
+              {businessConfig.name} personnel and a dedicated server integration
+              solely to understand your business requirements, respond to your
+              consultation request and protect the website against automated
+              spam.
             </p>
             <p className="mt-2">
               We do not sell visitor contact details, expose customer enquiry

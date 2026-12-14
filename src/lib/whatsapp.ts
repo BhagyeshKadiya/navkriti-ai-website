@@ -45,6 +45,8 @@ const EXACT_PATH_MESSAGES: Record<string, string> = {
     "Hello Navkriti AI, I visited your contact page and would like to discuss a project requirement.",
   "/products-solutions":
     "Hello Navkriti AI, I would like to learn more about your AI platforms and business solutions.",
+  "/commerce360":
+    "Hello Navkriti AI, I would like to discuss Navkriti AI Commerce 360 for our e-commerce brand.",
 };
 
 const PREFIX_PATH_MESSAGES: ReadonlyArray<readonly [string, string]> = [
