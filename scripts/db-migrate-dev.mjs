@@ -80,7 +80,6 @@ async function main() {
   for (const migrationFile of [
     "db/migrations/001_create_enquiries.sql",
     "db/migrations/002_add_atomic_dedup_bucket.sql",
-    "db/migrations/003_create_commerce_enquiries.sql",
   ]) {
     const fullPath = resolve(process.cwd(), migrationFile);
     const statements = splitSqlStatements(readFileSync(fullPath, "utf8"));
@@ -90,28 +89,26 @@ async function main() {
     console.log(`Applied ${migrationFile} (${statements.length} statements).`);
   }
 
-  for (const tableName of ["enquiries", "commerce_enquiries"]) {
-    const columns = await sql`
-      SELECT column_name, data_type, is_nullable
-      FROM information_schema.columns
-      WHERE table_schema = 'public' AND table_name = ${tableName}
-      ORDER BY ordinal_position
-    `;
-    const indexes = await sql`
-      SELECT indexname
-      FROM pg_indexes
-      WHERE schemaname = 'public' AND tablename = ${tableName}
-      ORDER BY indexname
-    `;
+  const columns = await sql`
+    SELECT column_name, data_type, is_nullable
+    FROM information_schema.columns
+    WHERE table_schema = 'public' AND table_name = 'enquiries'
+    ORDER BY ordinal_position
+  `;
+  const indexes = await sql`
+    SELECT indexname
+    FROM pg_indexes
+    WHERE schemaname = 'public' AND tablename = 'enquiries'
+    ORDER BY indexname
+  `;
 
-    console.log(`Verified ${tableName} columns (${columns.length}):`);
-    for (const col of columns) {
-      console.log(`  - ${col.column_name} (${col.data_type})`);
-    }
-    console.log(`Verified ${tableName} indexes (${indexes.length}):`);
-    for (const idx of indexes) {
-      console.log(`  - ${idx.indexname}`);
-    }
+  console.log(`Verified enquiries columns (${columns.length}):`);
+  for (const col of columns) {
+    console.log(`  - ${col.column_name} (${col.data_type})`);
+  }
+  console.log(`Verified enquiries indexes (${indexes.length}):`);
+  for (const idx of indexes) {
+    console.log(`  - ${idx.indexname}`);
   }
 }
 
