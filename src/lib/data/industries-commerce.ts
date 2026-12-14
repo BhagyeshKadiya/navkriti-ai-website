@@ -742,6 +742,12 @@ export const COMMERCE_INDUSTRY_PAGES: Record<string, SolutionPageData> = {
     ],
     relatedLinks: [
       {
+        label: "Explore Commerce 360",
+        href: "/commerce360",
+        description:
+          "Connected storefront website, branded app, AI catalogue, WhatsApp & retention suite.",
+      },
+      {
         label: "E-commerce Development Service",
         href: "/services/ecommerce-development",
         description: "Explore our custom storefront and B2B portal engineering.",

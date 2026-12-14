@@ -76,6 +76,11 @@ const nextConfig: NextConfig = {
         destination: "/products-solutions",
         permanent: true,
       },
+      {
+        source: "/commerce-enquiry",
+        destination: "/commerce360",
+        permanent: true,
+      },
     ];
   },
   async headers() {

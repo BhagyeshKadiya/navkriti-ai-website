@@ -168,9 +168,9 @@ describe("Site-wide Business Context, No-Claims, No-Pricing & Tech-Stack Policy"
     expect(violations).toEqual([]);
   });
 
-  it("registers all 67 expected public routes cleanly without duplicates", () => {
+  it("registers all 68 expected public routes cleanly without duplicates", () => {
     const unique = new Set(ALL_PUBLIC_ROUTES);
     expect(unique.size).toBe(ALL_PUBLIC_ROUTES.length);
-    expect(ALL_PUBLIC_ROUTES.length).toBe(67);
+    expect(ALL_PUBLIC_ROUTES.length).toBe(68);
   });
 });

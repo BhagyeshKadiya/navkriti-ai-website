@@ -65,11 +65,14 @@ export default function PrivacyPolicyPage() {
             </h2>
             <p className="mt-2">
               When you contact us by telephone, WhatsApp or our website enquiry
-              form, we collect only the business contact details you choose to
-              provide—such as your full name, company or clinic name, email
-              address, telephone number, industry, service interest, business
-              location, general project requirements and non-personal page
-              referral context.
+              forms (including the Commerce 360 brand qualification form), we
+              collect only the business contact details you choose to
+              provide—such as your full name, brand, company or clinic name,
+              email address, telephone number, existing website URL (where
+              provided), approximate product SKU volume, investment readiness
+              indication, industry, service interest, business location,
+              general project requirements and non-personal page or campaign
+              attribution context.
             </p>
             <p className="mt-2">
               Please do not include confidential business records or sensitive
@@ -83,11 +86,16 @@ export default function PrivacyPolicyPage() {
               3. How We Store, Access &amp; Use Your Information
             </h2>
             <p className="mt-2">
-              Enquiry details are stored securely using managed cloud database
-              infrastructure and accessed strictly by authorised{" "}
+              General website enquiry details submitted through our standard
+              contact form are stored securely using managed cloud database
+              infrastructure accessible strictly by authorised{" "}
               {businessConfig.name} personnel solely to understand your business
               requirements, respond to your consultation request and protect the
-              website against automated spam.
+              website against automated spam. For Commerce 360 enquiries, your
+              details are not saved in a website database or Google Sheets;
+              instead, they are transferred directly into a prefilled WhatsApp
+              message for you to review and manually send to our team via
+              WhatsApp (a third-party communication service).
             </p>
             <p className="mt-2">
               We do not sell visitor contact details, expose customer enquiry

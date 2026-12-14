@@ -172,16 +172,30 @@ export default function ProductsSolutionsPage() {
                 title={group.title}
                 description={group.description}
               />
-              <Link
-                href={group.industryHref}
-                className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-brand-primary hover:underline"
-              >
-                <span>View {group.title} industry overview</span>
-                <ArrowRight
-                  className="size-4 transition-transform duration-200 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </Link>
+              <div className="flex flex-wrap items-center gap-4">
+                {group.id === "ecommerce-retail" ? (
+                  <Link
+                    href="/commerce360"
+                    className="group inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-brand-secondary px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-secondary-hover"
+                  >
+                    <span>Explore Commerce 360</span>
+                    <ArrowRight
+                      className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                ) : null}
+                <Link
+                  href={group.industryHref}
+                  className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-brand-primary hover:underline"
+                >
+                  <span>View {group.title} industry overview</span>
+                  <ArrowRight
+                    className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </div>
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

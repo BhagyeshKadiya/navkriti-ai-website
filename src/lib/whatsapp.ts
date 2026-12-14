@@ -45,6 +45,8 @@ const EXACT_PATH_MESSAGES: Record<string, string> = {
     "Hello Navkriti AI, I visited your contact page and would like to discuss a project requirement.",
   "/products-solutions":
     "Hello Navkriti AI, I would like to learn more about your AI platforms and business solutions.",
+  "/commerce360":
+    "Hello Navkriti AI, I would like to discuss Navkriti AI Commerce 360 for our e-commerce brand.",
 };
 
 const PREFIX_PATH_MESSAGES: ReadonlyArray<readonly [string, string]> = [
@@ -136,4 +138,67 @@ export function buildEnquiryWhatsAppUrl(params: {
   serviceInterest: string;
 }): string {
   return buildWhatsAppUrl(buildEnquiryWhatsAppMessage(params));
+}
+
+export const COMMERCE360_WHATSAPP_NUMBER = "916351557173";
+export const COMMERCE360_WHATSAPP_DISPLAY = "+91 63515 57173";
+
+function sanitizeWhatsAppLineValue(value: string, maxLen: number): string {
+  return value.replace(/[\r\n]+/g, " ").replace(/\s+/g, " ").trim().slice(0, maxLen);
+}
+
+export interface Commerce360WhatsAppPayload {
+  brand_name: string;
+  contact_person: string;
+  contact_number: string;
+  email: string;
+  website_link: string;
+  approx_skus: number;
+  budget_150000: "Yes" | "No";
+}
+
+export function buildCommerce360WhatsAppMessage(
+  data: Commerce360WhatsAppPayload
+): string {
+  const brandName = sanitizeWhatsAppLineValue(data.brand_name, 100);
+  const contactPerson = sanitizeWhatsAppLineValue(data.contact_person, 100);
+  const contactNumber = sanitizeWhatsAppLineValue(data.contact_number, 25);
+  const email = sanitizeWhatsAppLineValue(data.email, 254);
+  const website = data.website_link
+    ? sanitizeWhatsAppLineValue(data.website_link, 500)
+    : "Not Available";
+  const approxSkus = String(Math.trunc(data.approx_skus));
+  const budget = data.budget_150000 === "Yes" ? "Yes" : "No";
+
+  return [
+    "Hello Navkriti AI Team,",
+    "",
+    "I am interested in your Commerce 360 solution.",
+    "",
+    "NEW COMMERCE 360 ENQUIRY",
+    "",
+    "Business Details",
+    `Brand Name: ${brandName}`,
+    `Contact Person: ${contactPerson}`,
+    `Contact Number: ${contactNumber}`,
+    `Email Address: ${email}`,
+    `Existing Website: ${website}`,
+    `Approximate SKUs: ${approxSkus}`,
+    "",
+    "Investment Qualification",
+    `Willing to invest ₹1,50,000: ${budget}`,
+    "Contact Consent: Yes",
+    "Source: Navkriti AI Commerce 360 Website",
+    "",
+    "Please contact me to discuss the suitable e-commerce solution for my business.",
+    "",
+    "Thank you.",
+  ].join("\n");
+}
+
+export function buildCommerce360WhatsAppUrl(
+  data: Commerce360WhatsAppPayload
+): string {
+  const message = buildCommerce360WhatsAppMessage(data);
+  return `https://wa.me/${COMMERCE360_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
