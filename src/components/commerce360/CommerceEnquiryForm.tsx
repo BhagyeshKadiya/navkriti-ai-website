@@ -1,26 +1,19 @@
 "use client";
 
-import { useId, useMemo, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Loader2, Phone, ShieldCheck } from "lucide-react";
+import { Check, CheckCircle2, Copy, ExternalLink, ShieldCheck } from "lucide-react";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { trackConversionEvent } from "@/lib/analytics";
-import { businessConfig } from "@/lib/business-config";
 import {
   commerceEnquirySchema,
   type CommerceBudgetOption,
 } from "@/lib/schemas/commerce-enquiry";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
-
-const COMMERCE360_WHATSAPP_MESSAGE =
-  "Hello Navkriti AI, I have submitted an enquiry for Commerce 360 and would like to discuss my e-commerce requirements.";
-
-function generateIdempotencyKey(): string {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-    return crypto.randomUUID();
-  }
-  return `c360_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
-}
+import {
+  buildCommerce360WhatsAppMessage,
+  buildCommerce360WhatsAppUrl,
+  COMMERCE360_WHATSAPP_DISPLAY,
+} from "@/lib/whatsapp";
 
 interface FormFieldsState {
   brand_name: string;
@@ -48,50 +41,22 @@ const INITIAL_FIELDS: FormFieldsState = {
   website_hp: "",
 };
 
-interface SubmissionSuccessState {
-  referenceId: string;
-  deduplicated: boolean;
-}
-
-function getUtmParamsFromLocation() {
-  if (typeof window === "undefined") {
-    return {
-      utm_source: "",
-      utm_medium: "",
-      utm_campaign: "",
-      utm_content: "",
-      utm_term: "",
-    };
-  }
-  const params = new URLSearchParams(window.location.search);
-  return {
-    utm_source: params.get("utm_source")?.slice(0, 100) ?? "",
-    utm_medium: params.get("utm_medium")?.slice(0, 100) ?? "",
-    utm_campaign: params.get("utm_campaign")?.slice(0, 100) ?? "",
-    utm_content: params.get("utm_content")?.slice(0, 100) ?? "",
-    utm_term: params.get("utm_term")?.slice(0, 100) ?? "",
-  };
+interface PreparedEnquiryState {
+  message: string;
+  whatsappUrl: string;
 }
 
 export function CommerceEnquiryForm() {
   const formId = useId();
+  const formRef = useRef<HTMLFormElement>(null);
   const [fields, setFields] = useState<FormFieldsState>(INITIAL_FIELDS);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState<SubmissionSuccessState | null>(
-    null
-  );
+  const [preparedEnquiry, setPreparedEnquiry] =
+    useState<PreparedEnquiryState | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const formStartedRef = useRef(false);
-  const firedLeadRef = useRef<Set<string>>(new Set());
-  const idempotencyKeyRef = useRef<string>(generateIdempotencyKey());
-  const inFlightRef = useRef(false);
-
-  const whatsappSuccessUrl = useMemo(
-    () => buildWhatsAppUrl(COMMERCE360_WHATSAPP_MESSAGE),
-    []
-  );
 
   function markFormStarted() {
     if (!formStartedRef.current) {
@@ -124,13 +89,11 @@ export function CommerceEnquiryForm() {
     }
   }
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (inFlightRef.current || isSubmitting) return;
 
     setSubmitError(null);
-
-    const utmParams = getUtmParamsFromLocation();
+    setCopied(false);
 
     const parsed = commerceEnquirySchema.safeParse({
       brand_name: fields.brand_name,
@@ -142,172 +105,128 @@ export function CommerceEnquiryForm() {
       approx_skus: fields.approx_skus,
       budget_150000: fields.budget_150000 || undefined,
       contact_consent: fields.contact_consent ? true : false,
-      source_path: "/commerce360",
-      ...utmParams,
-      idempotency_key: idempotencyKeyRef.current,
-      website_hp: fields.website_hp,
     });
 
     if (!parsed.success) {
-      setFieldErrors(parsed.error.flatten().fieldErrors);
+      const errors = parsed.error.flatten().fieldErrors;
+      setFieldErrors(errors);
       setSubmitError("Please review the highlighted fields and try again.");
+      trackConversionEvent("commerce360_form_validation_error", {
+        location: "commerce360_form",
+        pagePath: "/commerce360",
+      });
+
+      const firstKey = Object.keys(errors)[0];
+      if (firstKey && formRef.current) {
+        const target = formRef.current.querySelector<HTMLElement>(
+          `[name="${firstKey}"]`
+        );
+        target?.focus();
+      }
       return;
     }
 
     setFieldErrors({});
-    inFlightRef.current = true;
-    setIsSubmitting(true);
+    const message = buildCommerce360WhatsAppMessage(parsed.data);
+    const whatsappUrl = buildCommerce360WhatsAppUrl(parsed.data);
 
-    trackConversionEvent("commerce360_submit_attempt", {
+    setPreparedEnquiry({ message, whatsappUrl });
+    trackConversionEvent("commerce360_form_validated", {
+      location: "commerce360_form",
+      pagePath: "/commerce360",
+    });
+    trackConversionEvent("commerce360_whatsapp_click", {
       location: "commerce360_form",
       pagePath: "/commerce360",
     });
 
-    try {
-      const response = await fetch("/api/commerce-enquiry", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          brand_name: fields.brand_name,
-          contact_person: fields.contact_person,
-          contact_number: fields.contact_number,
-          email: fields.email,
-          no_website: fields.no_website,
-          website_link: fields.no_website ? "" : fields.website_link,
-          approx_skus: fields.approx_skus,
-          budget_150000: fields.budget_150000,
-          contact_consent: fields.contact_consent,
-          source_path: "/commerce360",
-          ...utmParams,
-          idempotency_key: idempotencyKeyRef.current,
-          website_hp: fields.website_hp,
-        }),
-      });
-
-      const data = (await response.json()) as {
-        success?: boolean;
-        referenceId?: string;
-        deduplicated?: boolean;
-        error?: string;
-        fieldErrors?: Record<string, string[]>;
-      };
-
-      if (!response.ok || !data.success || !data.referenceId) {
-        if (data.fieldErrors) {
-          setFieldErrors(data.fieldErrors);
-        }
-        setSubmitError(
-          data.error ??
-            `We could not submit your enquiry right now. Please try again or reach us on WhatsApp (${businessConfig.contact.whatsappDisplay}) or phone (${businessConfig.contact.phoneDisplay}).`
-        );
-        return;
-      }
-
-      if (!firedLeadRef.current.has(data.referenceId)) {
-        firedLeadRef.current.add(data.referenceId);
-        trackConversionEvent("generate_lead", {
-          location: "commerce360_form",
-          pagePath: "/commerce360",
-          serviceCategory: "Commerce 360",
-        });
-
-        const win = window as unknown as {
-          fbq?: (...args: unknown[]) => void;
-        };
-        if (typeof win.fbq === "function") {
-          win.fbq("track", "Lead", {
-            content_name: "Navkriti AI Commerce 360",
-          });
-        }
-      }
-
-      setSubmitted({
-        referenceId: data.referenceId,
-        deduplicated: Boolean(data.deduplicated),
-      });
-    } catch {
-      setSubmitError(
-        `A network interruption prevented submitting your enquiry. Your details are preserved—please try again or contact us on WhatsApp (${businessConfig.contact.whatsappDisplay}) or phone (${businessConfig.contact.phoneDisplay}).`
-      );
-    } finally {
-      inFlightRef.current = false;
-      setIsSubmitting(false);
-    }
+    window.location.assign(whatsappUrl);
   }
 
-  if (submitted) {
-    return (
-      <div
-        role="status"
-        aria-live="polite"
-        data-testid="commerce360-thank-you"
-        className="rounded-2xl border border-emerald-200 bg-surface-white p-6 shadow-(--shadow-overlay) sm:p-8"
-      >
-        <div className="flex items-start gap-3">
-          <CheckCircle2
-            className="mt-1 size-6 shrink-0 text-[#15803d]"
-            aria-hidden="true"
-          />
-          <div>
-            <p className="font-mono text-xs tracking-wider uppercase text-[#15803d]">
-              Enquiry Recorded
-            </p>
-            <h3 className="mt-1 font-display text-2xl font-semibold text-ink-primary">
-              Thank You for Your Enquiry!
-            </h3>
-            <p className="mt-2 text-sm leading-6 text-slate-600">
-              Our team will review your requirements and connect with you to
-              discuss your e-commerce solution.
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-6 rounded-lg border border-border bg-surface-light px-4 py-3 text-sm">
-          <span className="font-mono text-xs uppercase text-ink-muted">
-            Enquiry Reference:{" "}
-          </span>
-          <span className="font-mono font-semibold text-brand-primary">
-            {submitted.referenceId}
-          </span>
-        </div>
-
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a
-            href={whatsappSuccessUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() =>
-              trackConversionEvent("commerce360_whatsapp_click", {
-                location: "commerce360_thank_you",
-                pagePath: "/commerce360",
-              })
-            }
-            className="btn-modern inline-flex h-11 items-center gap-2 rounded-sm bg-[#15803d] px-5 text-sm font-medium text-white hover:bg-[#166534]"
-          >
-            <WhatsAppIcon className="size-4" />
-            <span>Continue on WhatsApp</span>
-          </a>
-          <Link
-            href="/"
-            className="btn-modern inline-flex h-11 items-center gap-2 rounded-sm border border-border bg-surface-white px-5 text-sm font-medium text-ink-primary hover:bg-surface-light"
-          >
-            <span>Return to Homepage</span>
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-    );
+  async function handleCopyMessage() {
+    if (!preparedEnquiry) return;
+    try {
+      await navigator.clipboard.writeText(preparedEnquiry.message);
+      setCopied(true);
+      trackConversionEvent("commerce360_copy_enquiry", {
+        location: "commerce360_fallback",
+        pagePath: "/commerce360",
+      });
+    } catch {
+      setCopied(false);
+    }
   }
 
   return (
     <form
+      ref={formRef}
       onSubmit={handleSubmit}
       noValidate
       data-testid="commerce360-enquiry-form"
       className="rounded-2xl border border-border bg-surface-white p-6 shadow-(--shadow-overlay) sm:p-8"
     >
+      {preparedEnquiry ? (
+        <div
+          role="status"
+          aria-live="polite"
+          data-testid="commerce360-whatsapp-fallback"
+          className="mb-6 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4"
+        >
+          <div className="flex items-start gap-2.5">
+            <CheckCircle2
+              className="mt-0.5 size-5 shrink-0 text-[#15803d]"
+              aria-hidden="true"
+            />
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-semibold text-ink-primary">
+                Your enquiry is ready. Please send the prepared message in
+                WhatsApp.
+              </p>
+              <p className="mt-1 text-xs text-slate-600">
+                WhatsApp destination:{" "}
+                <span className="font-mono font-semibold text-ink-primary">
+                  {COMMERCE360_WHATSAPP_DISPLAY}
+                </span>
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2.5">
+                <a
+                  href={preparedEnquiry.whatsappUrl}
+                  onClick={() =>
+                    trackConversionEvent("commerce360_whatsapp_click", {
+                      location: "commerce360_fallback",
+                      pagePath: "/commerce360",
+                    })
+                  }
+                  className="btn-modern inline-flex h-9 items-center gap-1.5 rounded-sm bg-[#15803d] px-3.5 text-xs font-semibold text-white hover:bg-[#166534]"
+                >
+                  <ExternalLink className="size-3.5" aria-hidden="true" />
+                  <span>Open WhatsApp Again</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyMessage}
+                  className="btn-modern inline-flex h-9 items-center gap-1.5 rounded-sm border border-border bg-surface-white px-3.5 text-xs font-semibold text-ink-primary hover:bg-surface-light"
+                >
+                  {copied ? (
+                    <>
+                      <Check
+                        className="size-3.5 text-[#15803d]"
+                        aria-hidden="true"
+                      />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="size-3.5" aria-hidden="true" />
+                      <span>Copy Enquiry Message</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
       <div className="border-b border-border pb-4">
         <h3 className="font-display text-xl font-semibold text-ink-primary">
           Commerce 360 Enquiry
@@ -340,24 +259,6 @@ export function CommerceEnquiryForm() {
           className="mt-5 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-900"
         >
           <p className="font-medium">{submitError}</p>
-          <div className="mt-3 flex flex-wrap gap-3 text-xs">
-            <a
-              href={whatsappSuccessUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-semibold text-[#15803d] underline"
-            >
-              <WhatsAppIcon className="size-3.5" />
-              <span>WhatsApp {businessConfig.contact.whatsappDisplay}</span>
-            </a>
-            <a
-              href={businessConfig.contact.phoneHref}
-              className="inline-flex items-center gap-1.5 font-semibold text-brand-primary underline"
-            >
-              <Phone className="size-3.5" aria-hidden="true" />
-              <span>Call {businessConfig.contact.phoneDisplay}</span>
-            </a>
-          </div>
         </div>
       ) : null}
 
@@ -611,8 +512,8 @@ export function CommerceEnquiryForm() {
             className="mt-0.5 size-4 shrink-0 accent-brand-primary"
           />
           <span>
-            I agree to be contacted by Navkriti AI regarding my enquiry and
-            acknowledge the{" "}
+            I agree to share the information above with Navkriti AI via WhatsApp
+            and consent to being contacted regarding my enquiry.{" "}
             <Link
               href="/privacy-policy"
               className="font-medium text-brand-primary underline"
@@ -622,6 +523,11 @@ export function CommerceEnquiryForm() {
             .
           </span>
         </label>
+        <p className="mt-2 text-xs leading-5 text-ink-muted">
+          Your details will be included in a WhatsApp message for you to review
+          and send. This enquiry form does not save your details in a website
+          database.
+        </p>
         {fieldErrors.contact_consent?.[0] ? (
           <p className="mt-1 text-xs text-red-700">
             {fieldErrors.contact_consent[0]}
@@ -631,18 +537,16 @@ export function CommerceEnquiryForm() {
 
       <button
         type="submit"
-        disabled={isSubmitting}
-        className="btn-modern mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-sm bg-brand-secondary px-6 text-sm font-semibold text-white shadow-xs hover:bg-brand-secondary-hover disabled:cursor-not-allowed disabled:opacity-70"
+        className="btn-modern mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-sm bg-[#15803d] px-6 text-sm font-semibold text-white shadow-xs hover:bg-[#166534]"
       >
-        {isSubmitting ? (
-          <>
-            <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-            <span>Submitting your enquiry...</span>
-          </>
-        ) : (
-          <span>Submit Enquiry &rarr;</span>
-        )}
+        <WhatsAppIcon className="size-4" />
+        <span>Submit Enquiry on WhatsApp</span>
       </button>
+
+      <p className="mt-2.5 text-center text-xs text-ink-muted">
+        You will be redirected to WhatsApp. Please press Send to share your
+        enquiry with our team.
+      </p>
 
       <div className="mt-4 flex items-center gap-2 text-xs text-ink-muted">
         <ShieldCheck
@@ -650,8 +554,8 @@ export function CommerceEnquiryForm() {
           aria-hidden="true"
         />
         <span>
-          Your details are used solely to review your requirements and respond
-          to your Commerce 360 enquiry.
+          Your details are used solely to prepare your WhatsApp enquiry for
+          Navkriti AI Commerce 360.
         </span>
       </div>
     </form>

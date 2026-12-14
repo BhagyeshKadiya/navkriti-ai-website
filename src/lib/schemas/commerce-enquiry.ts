@@ -43,11 +43,13 @@ export function validateSafeWebsiteUrl(raw: string): string | null {
   if (!trimmed || trimmed.length > 500) return null;
   if (DANGEROUS_SCHEME_PATTERN.test(trimmed)) return null;
 
-  // Require explicit protocol or allow bare domain only if valid host cleanly prefixed with https://?
-  // Prompt requires HTTP and HTTPS URLs only; normalize missing scheme? Keep explicit http/https check!
+  // Reject any explicit non-http(s) scheme like ftp:, mailto:, tel:
+  const hasScheme = /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed);
+  const candidate = hasScheme ? trimmed : `https://${trimmed}`;
+
   let parsed: URL;
   try {
-    parsed = new URL(trimmed);
+    parsed = new URL(candidate);
   } catch {
     return null;
   }
@@ -86,12 +88,12 @@ export const commerceEnquirySchema = z
       .string()
       .trim()
       .min(2, "Please enter your brand name (at least 2 characters).")
-      .max(120, "Brand name must be 120 characters or fewer."),
+      .max(100, "Brand name must be 100 characters or fewer."),
     contact_person: z
       .string()
       .trim()
       .min(2, "Please enter the contact person's name (at least 2 characters).")
-      .max(120, "Contact person name must be 120 characters or fewer.")
+      .max(100, "Contact person name must be 100 characters or fewer.")
       .refine(
         (value) => !/[<>[\]{}]/.test(value),
         "Please enter a valid contact person name."

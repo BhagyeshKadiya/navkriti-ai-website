@@ -1,183 +1,146 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { businessConfig } from "../../src/lib/business-config";
+import AxeBuilder from "@axe-core/playwright";
 
-const APPROVED_NINE_HEADLINES = [
-  "Turn Browsing Into a Better Shopping Experience.",
-  "Stay Close to Your Customers.",
-  "Two Storefronts. One Dashboard.",
-  "Present Your Products at Their Best.",
-  "Show the Product. Tell the Story.",
-  "Reconnect at the Right Moment.",
-  "Make Your Marketing Easier to Measure.",
-  "Be Easier to Discover.",
-  "Give Customers a Reason to Return.",
-];
-
-test.describe("Navkriti AI Commerce 360 Landing Page & Lead Flow", () => {
+test.describe("Navkriti AI Commerce 360 Landing Page & Direct WhatsApp Flow", () => {
   test("renders canonical metadata, official logo, all 9 pillars, strict scope, and sitemap/redirect", async ({
     page,
     request,
   }) => {
-    const redirectRes = await request.get("/commerce-enquiry", {
-      maxRedirects: 0,
-    });
-    expect(redirectRes.status()).toBe(308);
-    expect(redirectRes.headers()["location"]).toContain("/commerce360");
-
-    await page.goto("/commerce360", { waitUntil: "networkidle" });
+    const response = await page.goto("/commerce360");
+    expect(response?.status()).toBe(200);
 
     await expect(page).toHaveTitle(
-      "E-commerce Website, App & Growth Solutions | Navkriti AI"
-    );
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-      "href",
-      `${businessConfig.siteUrl}/commerce360`
+      /E-commerce Website, App & Growth Solutions \| Navkriti AI/i
     );
 
-    const h1s = page.locator("h1");
-    expect(await h1s.count()).toBe(1);
-    await expect(h1s.first()).toContainText("Your Brand.");
+    const canonicalHref = await page
+      .locator('link[rel="canonical"]')
+      .getAttribute("href");
+    expect(canonicalHref).toBe("https://www.navkritiai.com/commerce360");
 
-    // Original Navkriti logo must load cleanly without broken image
-    const heroLogo = page.locator(
-      'main img[alt*="Navkriti AI"]'
-    ).first();
-    await expect(heroLogo).toBeVisible();
-    const logoLoaded = await heroLogo.evaluate(
+    const logo = page.locator("header img").first();
+    await expect(logo).toBeVisible();
+    const logoLoaded = await logo.evaluate(
       (img: HTMLImageElement) => img.complete && img.naturalWidth > 0
     );
     expect(logoLoaded).toBe(true);
 
-    // All 9 service headlines + Managed by Navkriti AI badges visible
-    for (const headline of APPROVED_NINE_HEADLINES) {
-      await expect(page.getByRole("heading", { name: headline })).toBeVisible();
+    const serviceIds = [
+      "premium-ecommerce-website",
+      "branded-mobile-app",
+      "central-business-dashboard",
+      "ai-product-catalogue",
+      "ai-product-ugc-videos",
+      "whatsapp-sales-automation",
+      "ads-readiness",
+      "seo-aeo-geo-aso",
+      "customer-retention",
+    ];
+    for (const id of serviceIds) {
+      await expect(page.locator(`#${id}`)).toBeVisible();
     }
-    expect(
-      await page.getByText("MANAGED BY NAVKRITI AI", { exact: true }).count()
-    ).toBe(2);
 
-    // Excluded upsell / internal product concepts must never appear
-    const mainText = await page.locator("main").innerText();
-    expect(mainText).not.toMatch(
-      /Sales Intelligence|Ads Intelligence|Profitability Intelligence|AI Business Owner Assistant/i
+    const bodyText = await page.locator("body").innerText();
+    expect(bodyText).toContain("MANAGED BY NAVKRITI AI");
+    expect(bodyText).not.toContain("AI Business Owner Assistant");
+    expect(bodyText).not.toContain("Profitability Intelligence");
+    expect(bodyText).not.toContain("Product Opportunity Scoring");
+
+    const sitemapRes = await request.get("/sitemap.xml");
+    expect(sitemapRes.status()).toBe(200);
+    expect(await sitemapRes.text()).toContain(
+      "https://www.navkritiai.com/commerce360"
     );
+
+    const legacyRes = await request.get("/commerce-enquiry", {
+      maxRedirects: 0,
+    });
+    expect(legacyRes.status()).toBe(308);
   });
 
-  test("has zero horizontal overflow across 320px to 1440px and clears floating WhatsApp on mobile", async ({
+  test("has zero horizontal overflow across 320px to 1440px", async ({
     page,
   }) => {
-    await page.goto("/commerce360", { waitUntil: "networkidle" });
-
-    for (const width of [320, 360, 375, 414, 768, 1024, 1440]) {
-      await page.setViewportSize({ width, height: 812 });
-      const hasOverflow = await page.evaluate(
-        () => document.documentElement.scrollWidth > window.innerWidth
+    for (const width of [320, 375, 390, 430, 768, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto("/commerce360");
+      const overflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth >
+          document.documentElement.clientWidth
       );
-      expect(hasOverflow, `Overflow at width ${width}`).toBe(false);
+      expect(overflow, `Horizontal overflow detected at ${width}px`).toBe(
+        false
+      );
     }
-
-    // Mobile sticky CTA must not collide with Floating WhatsApp button
-    await page.setViewportSize({ width: 375, height: 812 });
-    const floatingWa = page.getByTestId("floating-whatsapp-button");
-    const stickyCta = page.getByText("Navkriti AI Commerce 360");
-    await expect(floatingWa).toBeVisible();
-    await expect(stickyCta).toBeVisible();
   });
 
-  test("scrolls CTA anchors, honors reduced-motion, and passes axe-core accessibility audit", async ({
+  test("passes axe-core accessibility audit and honors reduced-motion", async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/commerce360", { waitUntil: "networkidle" });
+    await page.goto("/commerce360");
 
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa"])
       .analyze();
-    const seriousOrCritical = results.violations.filter(
+
+    const serious = results.violations.filter(
       (v) => v.impact === "serious" || v.impact === "critical"
     );
-    expect(seriousOrCritical).toEqual([]);
+    expect(serious).toEqual([]);
   });
 
-  test("validates form errors, handles database outage honestly, and completes Yes/No submissions cleanly", async ({
+  test("validates errors and redirects directly to WhatsApp 916351557173 without API or storage", async ({
     page,
   }) => {
-    await page.goto("/commerce360#enquiry", { waitUntil: "networkidle" });
-
-    const form = page.getByTestId("commerce360-enquiry-form");
-
-    // Submit empty -> client validation errors shown
-    await form.getByRole("button", { name: /Submit Enquiry/i }).click();
-    await expect(form.getByRole("alert")).toContainText(
-      /review the highlighted fields/i
-    );
-
-    // Simulate backend 503 failure -> must preserve values & avoid Thank You
-    await page.route("**/api/commerce-enquiry", async (route) => {
-      await route.fulfill({
-        status: 503,
-        contentType: "application/json",
-        body: JSON.stringify({
-          success: false,
-          error: "Our online enquiry database is temporarily offline.",
-        }),
-      });
+    let apiRequests = 0;
+    await page.route("**/api/commerce-enquiry**", async (route) => {
+      apiRequests += 1;
+      await route.abort();
     });
 
-    await form.getByLabel(/Brand Name/i).fill("Saffron Loom Studio");
-    await form.getByLabel(/Contact Person Name/i).fill("Aanya Mehta");
-    await form.getByLabel(/Contact Number/i).fill("9876543210");
-    await form.getByLabel(/Email Address/i).fill("aanya@saffronloom.example");
-    await form.getByLabel(/Website Link/i).fill("https://saffronloom.example");
-    await form.getByLabel(/Approximate Number of SKUs/i).fill("180");
-    await form.getByRole("radio", { name: "Yes" }).check();
-    await form.getByRole("checkbox", { name: /I agree to be contacted/i }).check();
-    await form.getByRole("button", { name: /Submit Enquiry/i }).click();
-
-    await expect(form.getByRole("alert")).toContainText(/temporarily offline/i);
-    await expect(page.getByTestId("commerce360-thank-you")).toHaveCount(0);
-    await expect(form.getByLabel(/Brand Name/i)).toHaveValue("Saffron Loom Studio");
-
-    // Simulate verified persistence success -> Thank You panel & non-PII WhatsApp CTA
-    await page.unroute("**/api/commerce-enquiry");
-    await page.route("**/api/commerce-enquiry", async (route) => {
-      await route.fulfill({
-        status: 201,
-        contentType: "application/json",
-        body: JSON.stringify({
-          success: true,
-          referenceId: "C360-20261214-E2E777",
-          deduplicated: false,
-        }),
-      });
+    const redirectedUrls: string[] = [];
+    await page.route("https://wa.me/**", async (route) => {
+      redirectedUrls.push(route.request().url());
+      await route.fulfill({ status: 200, body: "Intercepted WhatsApp Redirect" });
     });
 
-    await form.getByRole("button", { name: /Submit Enquiry/i }).click();
-    await expect(page.getByTestId("commerce360-thank-you")).toBeVisible();
-    await expect(page.getByText("Thank You for Your Enquiry!")).toBeVisible();
-    await expect(page.getByText("C360-20261214-E2E777")).toBeVisible();
+    await page.goto("/commerce360");
 
-    const waHref = await page
-      .getByRole("link", { name: /Continue on WhatsApp/i })
-      .getAttribute("href");
-    expect(waHref).toContain("https://wa.me/919023100608?text=");
-    expect(decodeURIComponent(waHref ?? "")).not.toContain("saffronloom");
-  });
-
-  test("thank-you route renders cleanly with noindex protection", async ({
-    page,
-  }) => {
-    const res = await page.goto("/commerce360/thank-you", {
-      waitUntil: "networkidle",
-    });
-    expect(res?.status()).toBe(200);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-      "content",
-      /noindex/i
-    );
+    // Empty submit triggers inline validation
+    await page
+      .getByRole("button", { name: /Submit Enquiry on WhatsApp/i })
+      .click();
     await expect(
-      page.getByRole("heading", { name: "Thank You for Your Enquiry!" })
+      page.getByText(/Please review the highlighted fields and try again\./i)
     ).toBeVisible();
+    expect(redirectedUrls).toHaveLength(0);
+
+    // Fill valid Yes enquiry
+    await page.getByLabel(/Brand Name/i).fill("Aurelia Crafts");
+    await page.getByLabel(/Contact Person Name/i).fill("Rohan Mehta");
+    await page.getByLabel(/Contact Number/i).fill("9876543210");
+    await page.getByLabel(/Email Address/i).fill("rohan@aureliacrafts.in");
+    await page.getByLabel(/Website Link/i).fill("aureliacrafts.in");
+    await page.getByLabel(/Approximate Number of SKUs/i).fill("250");
+    await page.getByRole("radio", { name: "Yes" }).click();
+    await page
+      .getByRole("checkbox", {
+        name: /I agree to share the information above with Navkriti AI via WhatsApp/i,
+      })
+      .check();
+
+    await page
+      .getByRole("button", { name: /Submit Enquiry on WhatsApp/i })
+      .click();
+
+    await expect.poll(() => redirectedUrls.length).toBe(1);
+    const url = redirectedUrls[0] ?? "";
+    expect(url.startsWith("https://wa.me/916351557173?text=")).toBe(true);
+    const decoded = decodeURIComponent(url.split("?text=")[1] ?? "");
+    expect(decoded).toContain("Brand Name: Aurelia Crafts");
+    expect(decoded).toContain("Willing to invest ₹1,50,000: Yes");
+    expect(apiRequests).toBe(0);
   });
 });

@@ -9,9 +9,12 @@ export type ConversionEventName =
   | "commerce360_page_view"
   | "commerce360_cta_click"
   | "commerce360_form_start"
+  | "commerce360_form_validation_error"
+  | "commerce360_form_validated"
   | "commerce360_submit_attempt"
   | "generate_lead"
-  | "commerce360_whatsapp_click";
+  | "commerce360_whatsapp_click"
+  | "commerce360_copy_enquiry";
 
 export interface ConversionEventMetadata {
   location?: string;

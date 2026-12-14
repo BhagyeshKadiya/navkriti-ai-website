@@ -86,14 +86,16 @@ export default function PrivacyPolicyPage() {
               3. How We Store, Access &amp; Use Your Information
             </h2>
             <p className="mt-2">
-              Enquiry details are stored securely using managed cloud database
-              infrastructure and, for Commerce 360 enquiries, synchronized into
-              a private, access-controlled Google Sheets operational lead
-              workspace accessible strictly by authorised{" "}
-              {businessConfig.name} personnel and a dedicated server integration
-              solely to understand your business requirements, respond to your
-              consultation request and protect the website against automated
-              spam.
+              General website enquiry details submitted through our standard
+              contact form are stored securely using managed cloud database
+              infrastructure accessible strictly by authorised{" "}
+              {businessConfig.name} personnel solely to understand your business
+              requirements, respond to your consultation request and protect the
+              website against automated spam. For Commerce 360 enquiries, your
+              details are not saved in a website database or Google Sheets;
+              instead, they are transferred directly into a prefilled WhatsApp
+              message for you to review and manually send to our team via
+              WhatsApp (a third-party communication service).
             </p>
             <p className="mt-2">
               We do not sell visitor contact details, expose customer enquiry
