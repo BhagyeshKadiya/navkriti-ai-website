@@ -153,7 +153,7 @@ test.describe("Desktop navigation & dropdown scroller boundaries", () => {
             if (style.overflowY === "auto" || style.overflowY === "scroll") {
               break;
             }
-            const parent = panel.parentElement;
+            const parent: HTMLElement | null = panel.parentElement;
             if (parent) {
               const parentStyle = window.getComputedStyle(parent);
               if (
@@ -192,7 +192,9 @@ test.describe("Desktop navigation & dropdown scroller boundaries", () => {
           );
         }
 
+        await trigger.focus();
         await page.keyboard.press("Escape");
+        await page.mouse.move(0, 0);
         await expect(trigger).toHaveAttribute("aria-expanded", "false");
       }
     });

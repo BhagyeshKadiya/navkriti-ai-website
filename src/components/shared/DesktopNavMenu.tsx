@@ -58,7 +58,10 @@ function NavDropdownItem({
 }
 
 export function DesktopNavMenu() {
-  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [openMenu, setOpenMenu] = useState<{
+    label: string;
+    source: "hover" | "click";
+  } | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname() || "/";
 
@@ -73,10 +76,10 @@ export function DesktopNavMenu() {
         setOpenMenu(null);
       }
     }
-    document.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
     document.addEventListener("mousedown", handleClickOutside);
     return () => {
-      document.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
@@ -98,7 +101,7 @@ export function DesktopNavMenu() {
       </Link>
 
       {NAV_GROUPS.map((group) => {
-        const isOpen = openMenu === group.label;
+        const isOpen = openMenu?.label === group.label;
         const isMega = group.columns.length > 1;
         const totalItems = group.columns.reduce(
           (sum, col) => sum + col.items.length,
@@ -118,13 +121,25 @@ export function DesktopNavMenu() {
           <div
             key={group.label}
             className={`flex h-full items-center ${isMega ? "" : "relative"}`}
-            onMouseEnter={() => setOpenMenu(group.label)}
+            onMouseEnter={() => {
+              setOpenMenu((prev) =>
+                prev?.label === group.label && prev.source === "click"
+                  ? prev
+                  : { label: group.label, source: "hover" }
+              );
+            }}
             onMouseLeave={() => setOpenMenu(null)}
           >
             <button
               type="button"
               aria-expanded={isOpen}
-              onClick={() => setOpenMenu(isOpen ? null : group.label)}
+              onClick={() => {
+                setOpenMenu((prev) =>
+                  prev?.label === group.label && prev.source === "click"
+                    ? null
+                    : { label: group.label, source: "click" }
+                );
+              }}
               className={`${topLinkBase} gap-1 ${
                 isOpen || groupActive
                   ? "bg-tint-indigo/60 text-brand-primary"
