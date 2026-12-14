@@ -51,6 +51,27 @@ export interface SyncToSheetResult {
 const SHEETS_TIMEOUT_MS = 10_000;
 const DANGEROUS_FORMULA_PREFIX = /^[=+\-@\t\r]/;
 
+export function normalizeServiceAccountPrivateKey(raw?: string): string {
+  let value = (raw ?? "").trim();
+  if (
+    (value.startsWith('"') && value.endsWith('"')) ||
+    (value.startsWith("'") && value.endsWith("'"))
+  ) {
+    value = value.slice(1, -1).trim();
+  }
+  return value.replace(/\\r\\n/g, "\n").replace(/\r\n/g, "\n").replace(/\\n/g, "\n").trim();
+}
+
+export function isValidPrivateKeyPem(key: string): boolean {
+  const trimmed = key.trim();
+  return (
+    (trimmed.includes("-----BEGIN PRIVATE KEY-----") &&
+      trimmed.includes("-----END PRIVATE KEY-----")) ||
+    (trimmed.includes("-----BEGIN RSA PRIVATE KEY-----") &&
+      trimmed.includes("-----END RSA PRIVATE KEY-----"))
+  );
+}
+
 export function getGoogleSheetsConfig(): GoogleSheetsConfig {
   const rawPrivateKey = process.env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY ?? "";
   return {
@@ -64,7 +85,7 @@ export function getGoogleSheetsConfig(): GoogleSheetsConfig {
       DEFAULT_COMMERCE_SHEET_NAME,
     serviceAccountEmail:
       process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL?.trim() || "",
-    privateKey: rawPrivateKey.replace(/\\n/g, "\n").trim(),
+    privateKey: normalizeServiceAccountPrivateKey(rawPrivateKey),
   };
 }
 

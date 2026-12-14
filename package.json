@@ -12,7 +12,8 @@
     "test:e2e": "playwright test",
     "format": "prettier --write .",
     "seo:indexnow": "node scripts/submit-indexnow.mjs",
-    "db:migrate:dev": "node scripts/db-migrate-dev.mjs"
+    "db:migrate:dev": "node scripts/db-migrate-dev.mjs",
+    "sheets:verify": "node scripts/verify-google-sheets.mjs"
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs,json,css,md}": [
