@@ -23,10 +23,10 @@ export function FloatingWhatsAppButton() {
           pagePath: pathname,
         })
       }
-      className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#15803d] text-white shadow-lg ring-1 ring-black/10 transition-colors duration-150 hover:bg-[#166534] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 motion-reduce:transition-none sm:right-6 sm:bottom-[max(1.5rem,env(safe-area-inset-bottom))] sm:w-auto sm:gap-2 sm:px-4"
+      className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#15803d] text-white shadow-lg ring-1 ring-black/10 transition-colors duration-150 hover:bg-[#166534] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 motion-reduce:transition-none sm:right-5 sm:bottom-[max(1.25rem,env(safe-area-inset-bottom))] sm:h-11 sm:w-auto sm:gap-1.5 sm:px-3.5 sm:text-[13px]"
     >
-      <WhatsAppIcon className="h-5 w-5 shrink-0" />
-      <span className="hidden text-sm font-semibold sm:inline">WhatsApp</span>
+      <WhatsAppIcon className="h-5 w-5 shrink-0 sm:h-4 sm:w-4" />
+      <span className="hidden font-semibold sm:inline">WhatsApp</span>
     </a>
   );
 }
