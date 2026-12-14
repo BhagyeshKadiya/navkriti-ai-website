@@ -54,9 +54,9 @@ const CORE_PILLARS = [
 
 export function HeroSection() {
   return (
-    <section className="hero-ambient border-b border-border bg-surface-white py-16 lg:py-24">
+    <section className="hero-ambient border-b border-border bg-surface-white py-12 lg:py-16 xl:py-20">
       <div className="container-editorial">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 xl:gap-12">
           <div className="lg:col-span-6">
             <div className="animate-hero-in">
               <Badge variant="orange">

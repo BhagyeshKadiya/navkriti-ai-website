@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { businessConfig } from "../../src/lib/business-config";
-import { ALL_PUBLIC_ROUTES } from "../../src/lib/navigation";
+import { ALL_PUBLIC_ROUTES, NAV_GROUPS } from "../../src/lib/navigation";
 
 test.describe("All 67 public routes health, unique metadata & semantics", () => {
   for (const route of ALL_PUBLIC_ROUTES) {
@@ -54,14 +54,147 @@ test.describe("Permanent redirects for legacy and alias URLs", () => {
 });
 
 test.describe("Responsive layout & zero horizontal overflow", () => {
-  for (const width of [375, 768, 1024, 1440]) {
-    test(`Homepage has no horizontal scroll at ${width}px`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 });
+  const homeViewports = [
+    { width: 375, height: 812 },
+    { width: 768, height: 1024 },
+    { width: 1024, height: 768 },
+    { width: 1280, height: 720 },
+    { width: 1366, height: 768 },
+    { width: 1440, height: 900 },
+  ];
+
+  for (const vp of homeViewports) {
+    test(`Homepage has no horizontal scroll at ${vp.width}x${vp.height}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(vp);
       await page.goto("/", { waitUntil: "networkidle" });
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth
       );
       expect(overflow).toBe(false);
+    });
+  }
+
+  for (const route of ["/services", "/contact"]) {
+    for (const vp of [
+      { width: 1280, height: 720 },
+      { width: 1366, height: 768 },
+    ]) {
+      test(`${route} has no horizontal scroll at ${vp.width}x${vp.height}`, async ({
+        page,
+      }) => {
+        await page.setViewportSize(vp);
+        await page.goto(route, { waitUntil: "networkidle" });
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth > window.innerWidth
+        );
+        expect(overflow).toBe(false);
+      });
+    }
+  }
+});
+
+test.describe("Desktop navigation & dropdown scroller boundaries", () => {
+  test.beforeEach(({}, testInfo) => {
+    test.skip(
+      testInfo.project.name === "mobile-chrome",
+      "Desktop navigation menu is hidden on mobile viewports."
+    );
+  });
+
+  for (const vp of [
+    { width: 1280, height: 720 },
+    { width: 1366, height: 768 },
+  ]) {
+    test(`Header CTA and all 5 NAV_GROUPS panels fit cleanly without clipping or internal scrollbars at ${vp.width}x${vp.height}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(vp);
+      await page.goto("/", { waitUntil: "networkidle" });
+
+      const ctaLink = page
+        .locator("header")
+        .getByRole("link", { name: "Discuss Your Project" });
+      await expect(ctaLink).toBeVisible();
+      const ctaBox = await ctaLink.boundingBox();
+      expect(ctaBox).not.toBeNull();
+      if (ctaBox) {
+        expect(ctaBox.x).toBeGreaterThanOrEqual(0);
+        expect(ctaBox.x + ctaBox.width).toBeLessThanOrEqual(vp.width);
+      }
+
+      const nav = page.locator('header nav[aria-label="Primary navigation"]');
+      for (const group of NAV_GROUPS) {
+        const trigger = nav.getByRole("button", {
+          name: group.label,
+          exact: true,
+        });
+        await expect(trigger).toBeVisible();
+        await trigger.hover();
+        if ((await trigger.getAttribute("aria-expanded")) !== "true") {
+          await trigger.click();
+        }
+        await expect(trigger).toHaveAttribute("aria-expanded", "true");
+
+        const metrics = await nav.evaluate((navEl, overviewLabel) => {
+          const allEls = Array.from(navEl.querySelectorAll("*"));
+          const labelEl = allEls.find(
+            (el) =>
+              el.children.length === 0 &&
+              el.textContent?.trim() === overviewLabel
+          );
+          if (!labelEl) return null;
+
+          let panel: Element | null = labelEl;
+          let fallbackPanel: Element | null = null;
+          while (panel && panel !== navEl) {
+            const style = window.getComputedStyle(panel);
+            if (style.overflowY === "auto" || style.overflowY === "scroll") {
+              break;
+            }
+            const parent = panel.parentElement;
+            if (parent) {
+              const parentStyle = window.getComputedStyle(parent);
+              if (
+                parentStyle.position === "absolute" ||
+                parentStyle.position === "fixed"
+              ) {
+                fallbackPanel = panel;
+              }
+            }
+            panel = parent;
+          }
+
+          const target = panel && panel !== navEl ? panel : fallbackPanel;
+          if (!target) return null;
+
+          const rect = target.getBoundingClientRect();
+          return {
+            left: rect.left,
+            right: rect.right,
+            scrollHeight: target.scrollHeight,
+            clientHeight: target.clientHeight,
+            docScrollWidth: document.documentElement.scrollWidth,
+            innerWidth: window.innerWidth,
+          };
+        }, group.overviewLabel);
+
+        expect(metrics).not.toBeNull();
+        if (metrics) {
+          expect(metrics.left).toBeGreaterThanOrEqual(0);
+          expect(metrics.right).toBeLessThanOrEqual(metrics.innerWidth);
+          expect(metrics.scrollHeight).toBeLessThanOrEqual(
+            metrics.clientHeight
+          );
+          expect(metrics.docScrollWidth).toBeLessThanOrEqual(
+            metrics.innerWidth
+          );
+        }
+
+        await page.keyboard.press("Escape");
+        await expect(trigger).toHaveAttribute("aria-expanded", "false");
+      }
     });
   }
 });
