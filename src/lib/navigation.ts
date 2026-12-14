@@ -391,7 +391,6 @@ export const NAV_GROUPS: NavGroup[] = [
 export const DIRECT_NAV_LINKS: { label: string; href: string }[] = [
   { label: "Products & Solutions", href: "/products-solutions" },
   { label: "Insights", href: "/insights" },
-  { label: "Contact Us", href: "/contact" },
 ];
 
 export const LOCATION_SLUGS = ["silvassa", "gujarat", "mumbai"] as const;

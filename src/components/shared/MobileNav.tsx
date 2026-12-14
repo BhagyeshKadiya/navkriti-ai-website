@@ -40,9 +40,9 @@ export function MobileNav() {
         </SheetTrigger>
         <SheetContent
           side="right"
-          className="w-full max-w-sm overflow-y-auto bg-surface-white p-0"
+          className="data-[side=right]:w-full max-w-sm overflow-x-hidden overflow-y-auto bg-surface-white p-0"
         >
-          <SheetHeader className="border-b border-border py-5 pr-12 pl-6 text-left">
+          <SheetHeader className="border-b border-border py-5 pr-12 pl-5 text-left sm:pl-6">
             <SheetTitle className="sr-only">
               {businessConfig.name} Navigation
             </SheetTitle>
@@ -55,7 +55,7 @@ export function MobileNav() {
               className="h-7 w-auto object-contain object-left"
             />
           </SheetHeader>
-          <nav aria-label="Mobile navigation" className="flex flex-col p-6">
+          <nav aria-label="Mobile navigation" className="flex flex-col p-5 sm:p-6">
             <div className="flex flex-col divide-y divide-border">
               <Link
                 href="/"
